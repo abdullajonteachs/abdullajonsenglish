@@ -623,6 +623,46 @@
         .full-btn:hover {
             background: #ab3d0b;
         }
+        .quiz-opt-btn.locked-correct {
+            background: #dcfce7;
+            border-color: #15803d;
+            color: #14532d;
+            font-weight: 700;
+        }
+        .quiz-opt-btn.locked-wrong {
+            background: #fee2e2;
+            border-color: #dc2626;
+            color: #7f1d1d;
+            font-weight: 700;
+        }
+        .quiz-opt-btn.disabled-opt {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+        .match-tile {
+            width: 100%;
+            text-align: left;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid #d1d5db;
+            background: #faf9f5;
+            color: #111827;
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+            margin-bottom: 8px;
+        }
+        .match-tile.selected {
+            background: #fff1eb;
+            border-color: #c84b11;
+            color: #c84b11;
+        }
+        .match-tile.matched {
+            background: #dcfce7;
+            border-color: #15803d;
+            color: #15803d;
+            cursor: default;
+        }
     </style>
 </head>
 <body>
@@ -736,6 +776,7 @@
                 <button type="button" id="subQuizzesBtn" class="subnav-btn" onclick="switchLearnSub('quizzes')">✅ Quizzes</button>
                 <button type="button" id="subVideosBtn" class="subnav-btn" onclick="switchLearnSub('videos')">🎬 Videos</button>
                 <button type="button" id="subHomeworkBtn" class="subnav-btn" onclick="switchLearnSub('homework')">📩 Homework</button>
+                <button type="button" id="subGamesBtn" class="subnav-btn" onclick="switchLearnSub('games')">🎮 Word Games</button>
             </div>
 
             <!-- 1. LESSONS SUB-VIEW -->
@@ -773,251 +814,120 @@
             <div id="subQuizzes" class="learn-subview" style="display: none;">
                 <div class="hero-banner">
                     <div class="hero-top">
-                        <span class="hero-tag">Interactive Practice</span>
-                        <span class="hero-status"><span class="status-dot"></span> 25 Questions</span>
+                        <span class="hero-tag">Timed Practice &amp; Review</span>
+                        <span class="hero-status"><span class="status-dot"></span> 25 Questions · Timed</span>
                     </div>
                     <h1>Unit 1–5 Quizzes</h1>
-                    <p>Har bir mavzu bo'yicha 5 tadan test savoli va izoh</p>
+                    <p>Vaqtli test · Birinchi javob qulflanadi · Tugagach xato savollar qayta ishlanadi</p>
                 </div>
 
-                <!-- UNIT 1 -->
-                <div class="quiz-group-title">Unit 1: Present continuous (I am doing)</div>
-                <div class="quiz-card" id="u1_q1">
-                    <div class="quiz-q-text">1. Please don't make so much noise. I ______ to work.</div>
-                    <div class="quiz-opts">
-                        <button type="button" onclick="checkAnswer('u1_q1', false, 'Noto'g'ri. Ayni paytda davom etayotgan ish uchun am + V-ing ishlatiladi.')">A) try</button>
-                        <button type="button" onclick="checkAnswer('u1_q1', true, 'To'g'ri! Hozirgi jarayon uchun &quot;am trying&quot; ishlatiladi.')">B) am trying</button>
-                        <button type="button" onclick="checkAnswer('u1_q1', false, 'Noto'g'ri. &quot;I&quot; bilan &quot;am&quot; ishlatiladi.')">C) is trying</button>
+                <div class="panel-card" id="quizControlPanel">
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-bottom:14px;">
+                        <div>
+                            <div style="font-size:0.84rem; color:#6b7280; font-weight:700;">Test rejimi va vaqt</div>
+                            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+                                <button type="button" id="qModeAllBtn" class="filter-pill active" onclick="setQuizScope('all')">Barcha Unitlar (25 savol)</button>
+                                <button type="button" id="qModeU1Btn" class="filter-pill" onclick="setQuizScope('u1')">Unit 1</button>
+                                <button type="button" id="qModeU2Btn" class="filter-pill" onclick="setQuizScope('u2')">Unit 2</button>
+                                <button type="button" id="qModeU3Btn" class="filter-pill" onclick="setQuizScope('u3')">Unit 3</button>
+                                <button type="button" id="qModeU4Btn" class="filter-pill" onclick="setQuizScope('u4')">Unit 4</button>
+                                <button type="button" id="qModeU5Btn" class="filter-pill" onclick="setQuizScope('u5')">Unit 5</button>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                            <label for="quizDurationSelect" style="font-size:0.86rem; font-weight:700; color:#374151;">Vaqt:</label>
+                            <select id="quizDurationSelect" style="padding:8px 12px; border-radius:10px; border:1px solid #d1d5db; background:#fff; font-weight:700; color:#111827;">
+                                <option value="180">3 daqiqa</option>
+                                <option value="300" selected>5 daqiqa</option>
+                                <option value="600">10 daqiqa</option>
+                            </select>
+                            <button type="button" id="startQuizBtn" class="primary-btn" onclick="startTimedQuiz()">Testni boshlash</button>
+                            <button type="button" id="finishQuizBtn" class="filter-pill" onclick="finishQuizSession(false)" style="display:none;">Yakunlash</button>
+                        </div>
                     </div>
-                    <div class="quiz-msg"></div>
-                </div>
-                <div class="quiz-card" id="u1_q2">
-                    <div class="quiz-q-text">2. Where's Mark? He ______ a shower.</div>
-                    <div class="quiz-opts">
-                        <button type="button" onclick="checkAnswer('u1_q2', false, 'Noto'g'ri. Hozir bo'layotgan harakat uchun &quot;is having&quot; to'g'ri.')">A) has</button>
-                        <button type="button" onclick="checkAnswer('u1_q2', true, 'Barakalla! Ayni paytdagi harakat uchun &quot;is having&quot; ishlatiladi.')">B) is having</button>
-                        <button type="button" onclick="checkAnswer('u1_q2', false, 'Noto'g'ri. &quot;He&quot; uchun &quot;is&quot; ishlatiladi.')">C) are having</button>
+
+                    <div id="quizLiveBar" style="display:none; padding-top:12px; border-top:1px solid #f1efe8; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+                        <div style="font-weight:800; color:#111827;" id="quizSessionLabel">Asosiy test</div>
+                        <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
+                            <span id="quizAnsweredCounter" style="font-size:0.88rem; font-weight:700; color:#4b5563;">Javob berildi: 0 / 0</span>
+                            <span id="quizTimerBadge" style="background:#141210; color:#ffffff; padding:6px 13px; border-radius:999px; font-weight:800; font-size:0.92rem;">⏱ 05:00</span>
+                        </div>
                     </div>
-                    <div class="quiz-msg"></div>
-                </div>
-                <div class="quiz-card" id="u1_q3">
-                    <div class="quiz-q-text">3. Let's go out now. It ______ any more.</div>
-                    <div class="quiz-opts">
-                        <button type="button" onclick="checkAnswer('u1_q3', true, 'To'g'ri! Yomg'ir endi to'xtaganini aytish uchun &quot;isn't raining&quot; ishlatiladi.')">A) isn't raining</button>
-                        <button type="button" onclick="checkAnswer('u1_q3', false, 'Noto'g'ri. Inkorda &quot;isn't raining&quot; to'g'ri.')">B) doesn't rain</button>
-                        <button type="button" onclick="checkAnswer('u1_q3', false, 'Noto'g'ri. &quot;It&quot; bilan &quot;aren't&quot; ishlatilmaydi.')">C) aren't raining</button>
-                    </div>
-                    <div class="quiz-msg"></div>
-                </div>
-                <div class="quiz-card" id="u1_q4">
-                    <div class="quiz-q-text">4. Kate wants to work in Italy, so she ______ Italian.</div>
-                    <div class="quiz-opts">
-                        <button type="button" onclick="checkAnswer('u1_q4', false, 'Noto'g'ri. Shu kunlarda boshlangan jarayon uchun &quot;is learning&quot; mos.')">A) learns</button>
-                        <button type="button" onclick="checkAnswer('u1_q4', true, 'To'g'ri! Shu kunlardagi o'rganish jarayoni uchun &quot;is learning&quot; ishlatiladi.')">B) is learning</button>
-                        <button type="button" onclick="checkAnswer('u1_q4', false, 'Noto'g'ri. &quot;She&quot; bilan &quot;are&quot; ishlatilmaydi.')">C) are learning</button>
-                    </div>
-                    <div class="quiz-msg"></div>
-                </div>
-                <div class="quiz-card" id="u1_q5">
-                    <div class="quiz-q-text">5. Is your English ______ better?</div>
-                    <div class="quiz-opts">
-                        <button type="button" onclick="checkAnswer('u1_q5', true, 'Barakalla! Boshlangan o'zgarishni ifodalash uchun &quot;getting&quot; ishlatiladi.')">A) getting</button>
-                        <button type="button" onclick="checkAnswer('u1_q5', false, 'Noto'g'ri. &quot;Is ... -ing&quot; shaklida &quot;getting&quot; bo'ladi.')">B) get</button>
-                        <button type="button" onclick="checkAnswer('u1_q5', false, 'Noto'g'ri. O'zgarish jarayoni uchun &quot;getting&quot; to'g'ri.')">C) gets</button>
-                    </div>
-                    <div class="quiz-msg"></div>
                 </div>
 
-                <!-- UNIT 2 -->
-                <div class="quiz-group-title">Unit 2: Present simple (I do)</div>
-                <div class="quiz-card" id="u2_q1">
-                    <div class="quiz-q-text">1. The earth ______ round the sun.</div>
-                    <div class="quiz-opts">
-                        <button type="button" onclick="checkAnswer('u2_q1', false, 'Noto'g'ri. Umumiy haqiqat uchun Present Simple va &quot;the earth&quot; uchun &quot;goes&quot;.')">A) go</button>
-                        <button type="button" onclick="checkAnswer('u2_q1', true, 'To'g'ri! Umumiy haqiqat uchun &quot;goes&quot; ishlatiladi.')">B) goes</button>
-                        <button type="button" onclick="checkAnswer('u2_q1', false, 'Noto'g'ri. Doimiy/umumiy fakt uchun &quot;is going&quot; emas, &quot;goes&quot;.')">C) is going</button>
+                <div id="quizSummaryBox" class="panel-card" style="display:none;"></div>
+                <div id="quizContainer"></div>
+            </div>
+
+            <!-- 5. WORD GAMES SUB-VIEW -->
+            <div id="subGames" class="learn-subview" style="display: none;">
+                <div class="hero-banner">
+                    <div class="hero-top">
+                        <span class="hero-tag">Vocabulary &amp; Grammar Play</span>
+                        <span class="hero-status"><span class="status-dot"></span> Interactive Games</span>
                     </div>
-                    <div class="quiz-msg"></div>
-                </div>
-                <div class="quiz-card" id="u2_q2">
-                    <div class="quiz-q-text">2. I usually ______ away at weekends.</div>
-                    <div class="quiz-opts">
-                        <button type="button" onclick="checkAnswer('u2_q2', true, 'Barakalla! Odatiy harakat uchun &quot;I&quot; bilan &quot;go&quot; ishlatiladi.')">A) go</button>
-                        <button type="button" onclick="checkAnswer('u2_q2', false, 'Noto'g'ri. &quot;I&quot; bilan &quot;goes&quot; ishlatilmaydi.')">B) goes</button>
-                        <button type="button" onclick="checkAnswer('u2_q2', false, 'Noto'g'ri. Odatiy harakat uchun &quot;go&quot; to'g'ri.')">C) going</button>
-                    </div>
-                    <div class="quiz-msg"></div>
-                </div>
-                <div class="quiz-card" id="u2_q3">
-                    <div class="quiz-q-text">3. Where ______ you come from?</div>
-                    <div class="quiz-opts">
-                        <button type="button" onclick="checkAnswer('u2_q3', false, 'Noto'g'ri. &quot;You&quot; bilan so'roqda &quot;do&quot; ishlatiladi.')">A) does</button>
-                        <button type="button" onclick="checkAnswer('u2_q3', true, 'To'g'ri! &quot;You&quot; uchun so'roq shakli &quot;do&quot;.')">B) do</button>
-                        <button type="button" onclick="checkAnswer('u2_q3', false, 'Noto'g'ri. Asosiy fe'l &quot;come&quot; bo'lgani uchun &quot;are&quot; emas, &quot;do&quot;.')">C) are</button>
-                    </div>
-                    <div class="quiz-msg"></div>
-                </div>
-                <div class="quiz-card" id="u2_q4">
-                    <div class="quiz-q-text">4. Rice ______ grow in cold climates.</div>
-                    <div class="quiz-opts">
-                        <button type="button" onclick="checkAnswer('u2_q4', false, 'Noto'g'ri. &quot;Rice&quot; uchun inkor shakl &quot;doesn't&quot;.')">A) don't</button>
-                        <button type="button" onclick="checkAnswer('u2_q4', true, 'Barakalla! &quot;Rice&quot; bilan &quot;doesn't grow&quot; to'g'ri.')">B) doesn't</button>
-                        <button type="button" onclick="checkAnswer('u2_q4', false, 'Noto'g'ri. Inkorda &quot;doesn't&quot; ishlatiladi.')">C) isn't</button>
-                    </div>
-                    <div class="quiz-msg"></div>
-                </div>
-                <div class="quiz-card" id="u2_q5">
-                    <div class="quiz-q-text">5. How often ______ you go to the dentist?</div>
-                    <div class="quiz-opts">
-                        <button type="button" onclick="checkAnswer('u2_q5', true, 'To'g'ri! &quot;You&quot; bilan &quot;How often do you go...&quot; ishlatiladi.')">A) do</button>
-                        <button type="button" onclick="checkAnswer('u2_q5', false, 'Noto'g'ri. &quot;You&quot; uchun &quot;do&quot; to'g'ri.')">B) does</button>
-                        <button type="button" onclick="checkAnswer('u2_q5', false, 'Noto'g'ri. Fe'l &quot;go&quot; bo'lgani uchun &quot;do&quot; kerak.')">C) have</button>
-                    </div>
-                    <div class="quiz-msg"></div>
+                    <h1>So'z o'yinlari</h1>
+                    <p>So'z boyligi, fe'l shakllari va tarjimani o'yin orqali mustahkamlang</p>
                 </div>
 
-                <!-- UNIT 3 -->
-                <div class="quiz-group-title">Unit 3: Present continuous va Present simple 1</div>
-                <div class="quiz-card" id="u3_q1">
-                    <div class="quiz-q-text">1. The water ______ . Be careful!</div>
-                    <div class="quiz-opts">
-                        <button type="button" onclick="checkAnswer('u3_q1', false, 'Noto'g'ri. Hozir qaynayotganini aytish uchun &quot;is boiling&quot;.')">A) boils</button>
-                        <button type="button" onclick="checkAnswer('u3_q1', true, 'To'g'ri! Ayni paytda qaynayotgan holat uchun &quot;is boiling&quot;.')">B) is boiling</button>
-                        <button type="button" onclick="checkAnswer('u3_q1', false, 'Noto'g'ri. &quot;The water&quot; birlikda &quot;is boiling&quot; bo'ladi.')">C) are boiling</button>
-                    </div>
-                    <div class="quiz-msg"></div>
-                </div>
-                <div class="quiz-card" id="u3_q2">
-                    <div class="quiz-q-text">2. Water ______ at 100 degrees Celsius.</div>
-                    <div class="quiz-opts">
-                        <button type="button" onclick="checkAnswer('u3_q2', true, 'Barakalla! Umumiy ilmiy haqiqat uchun &quot;boils&quot; ishlatiladi.')">A) boils</button>
-                        <button type="button" onclick="checkAnswer('u3_q2', false, 'Noto'g'ri. Doimiy haqiqat uchun &quot;boils&quot; to'g'ri.')">B) is boiling</button>
-                        <button type="button" onclick="checkAnswer('u3_q2', false, 'Noto'g'ri. &quot;Water&quot; bilan &quot;boil&quot; emas, &quot;boils&quot;.')">C) boil</button>
-                    </div>
-                    <div class="quiz-msg"></div>
-                </div>
-                <div class="quiz-card" id="u3_q3">
-                    <div class="quiz-q-text">3. My parents ______ in London. They have lived there all their lives.</div>
-                    <div class="quiz-opts">
-                        <button type="button" onclick="checkAnswer('u3_q3', true, 'To'g'ri! Doimiy yashash joyi uchun &quot;live&quot; ishlatiladi.')">A) live</button>
-                        <button type="button" onclick="checkAnswer('u3_q3', false, 'Noto'g'ri. Doimiy holat uchun &quot;live&quot; mos.')">B) are living</button>
-                        <button type="button" onclick="checkAnswer('u3_q3', false, 'Noto'g'ri. &quot;My parents&quot; ko'plikda &quot;live&quot; bo'ladi.')">C) lives</button>
-                    </div>
-                    <div class="quiz-msg"></div>
-                </div>
-                <div class="quiz-card" id="u3_q4">
-                    <div class="quiz-q-text">4. I've lost my keys again. I ______ them.</div>
-                    <div class="quiz-opts">
-                        <button type="button" onclick="checkAnswer('u3_q4', false, 'Noto'g'ri. Tez-tez/me'yordan ortiq takrorlanish uchun &quot;am always losing&quot;.')">A) always lose</button>
-                        <button type="button" onclick="checkAnswer('u3_q4', true, 'Barakalla! Tez-tez takrorlanadigan noxush odat uchun &quot;am always losing&quot;.')">B) am always losing</button>
-                        <button type="button" onclick="checkAnswer('u3_q4', false, 'Noto'g'ri. &quot;I&quot; bilan &quot;am always losing&quot; to'g'ri.')">C) is always losing</button>
-                    </div>
-                    <div class="quiz-msg"></div>
-                </div>
-                <div class="quiz-card" id="u3_q5">
-                    <div class="quiz-q-text">5. I ______ to work by car every day.</div>
-                    <div class="quiz-opts">
-                        <button type="button" onclick="checkAnswer('u3_q5', true, 'To'g'ri! Har kungi odatiy harakat uchun &quot;always go&quot; ishlatiladi.')">A) always go</button>
-                        <button type="button" onclick="checkAnswer('u3_q5', false, 'Noto'g'ri. Oddiy kundalik odat uchun &quot;always go&quot; to'g'ri.')">B) am always going</button>
-                        <button type="button" onclick="checkAnswer('u3_q5', false, 'Noto'g'ri. &quot;I&quot; bilan &quot;goes&quot; ishlatilmaydi.')">C) always goes</button>
-                    </div>
-                    <div class="quiz-msg"></div>
+                <div class="subnav-row" style="margin-bottom:16px;">
+                    <button type="button" id="gameMatchBtn" class="subnav-btn active" onclick="switchGameTab('match')">🔗 Word Match (Tarjima juftligi)</button>
+                    <button type="button" id="gameScrambleBtn" class="subnav-btn" onclick="switchGameTab('scramble')">🔤 Letter Scramble (Harflarni tartibla)</button>
+                    <button type="button" id="gameTenseBtn" class="subnav-btn" onclick="switchGameTab('tense')">⚡ Verb Form Rush (Fe'l shakli)</button>
                 </div>
 
-                <!-- UNIT 4 -->
-                <div class="quiz-group-title">Unit 4: Present continuous va Present simple 2</div>
-                <div class="quiz-card" id="u4_q1">
-                    <div class="quiz-q-text">1. I'm hungry. I ______ something to eat.</div>
-                    <div class="quiz-opts">
-                        <button type="button" onclick="checkAnswer('u4_q1', true, 'To'g'ri! &quot;Want&quot; holat fe'li bo'lgani uchun &quot;want&quot; ishlatiladi.')">A) want</button>
-                        <button type="button" onclick="checkAnswer('u4_q1', false, 'Noto'g'ri. &quot;Want&quot; odatda Continuous da ishlatilmaydi.')">B) am wanting</button>
-                        <button type="button" onclick="checkAnswer('u4_q1', false, 'Noto'g'ri. &quot;I&quot; bilan &quot;wants&quot; ishlatilmaydi.')">C) wants</button>
+                <!-- Game 1: Word Match -->
+                <div id="gameMatchPanel" class="panel-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                        <div>
+                            <h3 style="color:#111827;">Word Match — Inglizcha so'z va o'zbekcha ma'nosi</h3>
+                            <p style="font-size:0.88rem; color:#6b7280;">Chapdan inglizcha so'zni va o'ngdan uning tarjimasini bosing.</p>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <span id="matchScoreText" style="font-weight:800; color:#15803d;">Ball: 0 / 6</span>
+                            <button type="button" class="filter-pill" onclick="initWordMatchGame()">Qayta aralashtirish</button>
+                        </div>
                     </div>
-                    <div class="quiz-msg"></div>
-                </div>
-                <div class="quiz-card" id="u4_q2">
-                    <div class="quiz-q-text">2. Do you ______ what I mean?</div>
-                    <div class="quiz-opts">
-                        <button type="button" onclick="checkAnswer('u4_q2', false, 'Noto'g'ri. &quot;Understand&quot; holat fe'li, &quot;understanding&quot; noto'g'ri.')">A) understanding</button>
-                        <button type="button" onclick="checkAnswer('u4_q2', true, 'Barakalla! &quot;Understand&quot; Present Simple da ishlatiladi.')">B) understand</button>
-                        <button type="button" onclick="checkAnswer('u4_q2', false, 'Noto'g'ri. &quot;Do you understand&quot; to'g'ri shakl.')">C) understands</button>
-                    </div>
-                    <div class="quiz-msg"></div>
-                </div>
-                <div class="quiz-card" id="u4_q3">
-                    <div class="quiz-q-text">3. I ______ Mary is Canadian, but I'm not sure.</div>
-                    <div class="quiz-opts">
-                        <button type="button" onclick="checkAnswer('u4_q3', true, 'To'g'ri! Fikr/taxmin bildirishda &quot;think&quot; Simple da ishlatiladi.')">A) think</button>
-                        <button type="button" onclick="checkAnswer('u4_q3', false, 'Noto'g'ri. Fikr bildirish uchun &quot;am thinking&quot; emas, &quot;think&quot;.')">B) am thinking</button>
-                        <button type="button" onclick="checkAnswer('u4_q3', false, 'Noto'g'ri. &quot;I&quot; bilan &quot;thinks&quot; ishlatilmaydi.')">C) thinks</button>
-                    </div>
-                    <div class="quiz-msg"></div>
-                </div>
-                <div class="quiz-card" id="u4_q4">
-                    <div class="quiz-q-text">4. I ______ about what happened.</div>
-                    <div class="quiz-opts">
-                        <button type="button" onclick="checkAnswer('u4_q4', false, 'Noto'g'ri. Hozir o'ylash jarayonida &quot;am thinking&quot; mos.')">A) am think</button>
-                        <button type="button" onclick="checkAnswer('u4_q4', true, 'Barakalla! O'ylash jarayonini ifodalash uchun &quot;am thinking&quot;.')">B) am thinking</button>
-                        <button type="button" onclick="checkAnswer('u4_q4', false, 'Noto'g'ri. Jarayon uchun &quot;am thinking&quot; to'g'ri.')">C) are thinking</button>
-                    </div>
-                    <div class="quiz-msg"></div>
-                </div>
-                <div class="quiz-card" id="u4_q5">
-                    <div class="quiz-q-text">5. I can't understand why he ______ so selfish right now.</div>
-                    <div class="quiz-opts">
-                        <button type="button" onclick="checkAnswer('u4_q5', false, 'Noto'g'ri. Hozirgi xatti-harakat uchun &quot;is being&quot; ishlatiladi.')">A) is</button>
-                        <button type="button" onclick="checkAnswer('u4_q5', true, 'To'g'ri! Hozirgi xulq-atvorni ko'rsatish uchun &quot;is being&quot;.')">B) is being</button>
-                        <button type="button" onclick="checkAnswer('u4_q5', false, 'Noto'g'ri. &quot;He&quot; bilan &quot;are being&quot; ishlatilmaydi.')">C) are being</button>
-                    </div>
-                    <div class="quiz-msg"></div>
+                    <div id="matchGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:18px;"></div>
+                    <div id="matchFeedback" class="status-text"></div>
                 </div>
 
-                <!-- UNIT 5 -->
-                <div class="quiz-group-title">Unit 5: Past simple (I did)</div>
-                <div class="quiz-card" id="u5_q1">
-                    <div class="quiz-q-text">1. Mozart ______ more than 600 pieces of music.</div>
-                    <div class="quiz-opts">
-                        <button type="button" onclick="checkAnswer('u5_q1', false, 'Noto'g'ri. &quot;Write&quot; noto'g'ri fe'l, o'tmish shakli &quot;wrote&quot;.')">A) write</button>
-                        <button type="button" onclick="checkAnswer('u5_q1', true, 'To'g'ri! &quot;Write&quot; fe'lining o'tgan zamon shakli &quot;wrote&quot;.')">B) wrote</button>
-                        <button type="button" onclick="checkAnswer('u5_q1', false, 'Noto'g'ri. O'tmish uchun &quot;wrote&quot; to'g'ri.')">C) writed</button>
+                <!-- Game 2: Letter Scramble -->
+                <div id="gameScramblePanel" class="panel-card" style="display:none;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                        <div>
+                            <h3 style="color:#111827;">Letter Scramble — Aralash harflardan so'z tuzing</h3>
+                            <p style="font-size:0.88rem; color:#6b7280;">Unit 1–5 darslaridagi tayanch so'z va fe'llarni toping.</p>
+                        </div>
+                        <span id="scrambleProgressText" style="font-weight:800; color:#111827;">So'z 1 / 6</span>
                     </div>
-                    <div class="quiz-msg"></div>
+                    <div style="background:#faf9f5; border:1px solid #ece9e0; border-radius:14px; padding:18px; margin-bottom:14px;">
+                        <div id="scrambleHint" style="font-size:0.9rem; font-weight:700; color:#c84b11; margin-bottom:8px;"></div>
+                        <div id="scrambleLetters" style="font-size:1.45rem; font-weight:900; letter-spacing:6px; color:#111827; margin-bottom:14px;"></div>
+                        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                            <input type="text" id="scrambleInput" placeholder="So'zni kiriting..." style="flex:1; min-width:180px; padding:10px 12px; border:1px solid #d1d5db; border-radius:10px; font-size:0.95rem;">
+                            <button type="button" class="primary-btn" onclick="checkScrambleWord()">Tekshirish</button>
+                            <button type="button" class="filter-pill" onclick="nextScrambleWord()">Keyingi so'z ›</button>
+                        </div>
+                    </div>
+                    <div id="scrambleFeedback" class="status-text"></div>
                 </div>
-                <div class="quiz-card" id="u5_q2">
-                    <div class="quiz-q-text">2. They invited us to their party, but we ______ to go.</div>
-                    <div class="quiz-opts">
-                        <button type="button" onclick="checkAnswer('u5_q2', true, 'Barakalla! &quot;Decide&quot; to'g'ri fe'l, o'tmish shakli &quot;decided&quot;.')">A) decided</button>
-                        <button type="button" onclick="checkAnswer('u5_q2', false, 'Noto'g'ri. O'tgan zamon uchun &quot;decided&quot; ishlatiladi.')">B) decide</button>
-                        <button type="button" onclick="checkAnswer('u5_q2', false, 'Noto'g'ri. &quot;Decided&quot; to'g'ri shakl.')">C) deciding</button>
+
+                <!-- Game 3: Verb Form Rush -->
+                <div id="gameTensePanel" class="panel-card" style="display:none;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                        <div>
+                            <h3 style="color:#111827;">Verb Form Rush — To'g'ri zamon shaklini tanlang</h3>
+                            <p style="font-size:0.88rem; color:#6b7280;">Present Continuous, Present Simple va Past Simple bo'yicha tezkor mashq.</p>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:12px;">
+                            <span id="rushScoreText" style="font-weight:800; color:#15803d;">Ball: 0</span>
+                            <button type="button" class="filter-pill" onclick="resetVerbRushGame()">Qayta boshlash</button>
+                        </div>
                     </div>
-                    <div class="quiz-msg"></div>
-                </div>
-                <div class="quiz-card" id="u5_q3">
-                    <div class="quiz-q-text">3. ______ you enjoy the party?</div>
-                    <div class="quiz-opts">
-                        <button type="button" onclick="checkAnswer('u5_q3', false, 'Noto'g'ri. O'tgan zamon so'rog'ida &quot;Did&quot; ishlatiladi.')">A) Do</button>
-                        <button type="button" onclick="checkAnswer('u5_q3', true, 'To'g'ri! Past Simple so'roq gapi &quot;Did you enjoy...&quot; bilan boshlanadi.')">B) Did</button>
-                        <button type="button" onclick="checkAnswer('u5_q3', false, 'Noto'g'ri. &quot;Did&quot; to'g'ri yordamchi fe'l.')">C) Were</button>
-                    </div>
-                    <div class="quiz-msg"></div>
-                </div>
-                <div class="quiz-card" id="u5_q4">
-                    <div class="quiz-q-text">4. I ______ buy anything because I didn't have any money.</div>
-                    <div class="quiz-opts">
-                        <button type="button" onclick="checkAnswer('u5_q4', false, 'Noto'g'ri. O'tgan zamon inkori uchun &quot;didn't&quot; ishlatiladi.')">A) don't</button>
-                        <button type="button" onclick="checkAnswer('u5_q4', true, 'Barakalla! &quot;I didn't buy&quot; to'g'ri shakl.')">B) didn't</button>
-                        <button type="button" onclick="checkAnswer('u5_q4', false, 'Noto'g'ri. &quot;Didn't&quot; dan keyin fe'l oddiy shaklda keladi.')">C) wasn't</button>
-                    </div>
-                    <div class="quiz-msg"></div>
-                </div>
-                <div class="quiz-card" id="u5_q5">
-                    <div class="quiz-q-text">5. They ______ late, and I ______ annoyed.</div>
-                    <div class="quiz-opts">
-                        <button type="button" onclick="checkAnswer('u5_q5', false, 'Noto'g'ri. &quot;They&quot; bilan &quot;were&quot;, &quot;I&quot; bilan &quot;was&quot; ishlatiladi.')">A) was / were</button>
-                        <button type="button" onclick="checkAnswer('u5_q5', true, 'To'g'ri! &quot;They were&quot; va &quot;I was&quot; to'g'ri.')">B) were / was</button>
-                        <button type="button" onclick="checkAnswer('u5_q5', false, 'Noto'g'ri. &quot;They were&quot; va &quot;I was&quot; mos.')">C) are / am</button>
-                    </div>
-                    <div class="quiz-msg"></div>
+                    <div id="rushCard" style="background:#faf9f5; border:1px solid #ece9e0; border-radius:14px; padding:18px;"></div>
+                    <div id="rushFeedback" class="status-text"></div>
                 </div>
             </div>
 
@@ -1352,13 +1262,15 @@
                 lessons: "subLessons",
                 quizzes: "subQuizzes",
                 videos: "subVideos",
-                homework: "subHomework"
+                homework: "subHomework",
+                games: "subGames"
             };
             const btnMap = {
                 lessons: "subLessonsBtn",
                 quizzes: "subQuizzesBtn",
                 videos: "subVideosBtn",
-                homework: "subHomeworkBtn"
+                homework: "subHomeworkBtn",
+                games: "subGamesBtn"
             };
 
             Object.keys(map).forEach(key => {
@@ -1538,6 +1450,443 @@
             msgEl.style.color = "#15803d";
         }
 
+        const QUIZ_BANK = [
+            // Unit 1
+            { id: "u1_q1", unit: "u1", unitLabel: "Unit 1: Present continuous (I am doing)", prompt: "1. Please don't make so much noise. I ______ to work.", options: ["A) try", "B) am trying", "C) is trying"], correctIdx: 1, explain: "Ayni paytda davom etayotgan ish uchun am + V-ing (am trying) ishlatiladi." },
+            { id: "u1_q2", unit: "u1", unitLabel: "Unit 1: Present continuous (I am doing)", prompt: "2. Where's Mark? He ______ a shower.", options: ["A) has", "B) is having", "C) are having"], correctIdx: 1, explain: "Hozir bo'layotgan harakat uchun 'is having' to'g'ri." },
+            { id: "u1_q3", unit: "u1", unitLabel: "Unit 1: Present continuous (I am doing)", prompt: "3. Let's go out now. It ______ any more.", options: ["A) isn't raining", "B) doesn't rain", "C) aren't raining"], correctIdx: 0, explain: "Yomg'ir endi to'xtaganini aytish uchun 'isn't raining' ishlatiladi." },
+            { id: "u1_q4", unit: "u1", unitLabel: "Unit 1: Present continuous (I am doing)", prompt: "4. Kate wants to work in Italy, so she ______ Italian.", options: ["A) learns", "B) is learning", "C) are learning"], correctIdx: 1, explain: "Shu kunlardagi o'rganish jarayoni uchun 'is learning' ishlatiladi." },
+            { id: "u1_q5", unit: "u1", unitLabel: "Unit 1: Present continuous (I am doing)", prompt: "5. Is your English ______ better?", options: ["A) getting", "B) get", "C) gets"], correctIdx: 0, explain: "Boshlangan o'zgarishni ifodalash uchun 'getting' ishlatiladi." },
+            // Unit 2
+            { id: "u2_q1", unit: "u2", unitLabel: "Unit 2: Present simple (I do)", prompt: "1. The earth ______ round the sun.", options: ["A) go", "B) goes", "C) is going"], correctIdx: 1, explain: "Umumiy haqiqat uchun 'goes' ishlatiladi." },
+            { id: "u2_q2", unit: "u2", unitLabel: "Unit 2: Present simple (I do)", prompt: "2. I usually ______ away at weekends.", options: ["A) go", "B) goes", "C) going"], correctIdx: 0, explain: "Odatiy harakat uchun 'I' bilan 'go' ishlatiladi." },
+            { id: "u2_q3", unit: "u2", unitLabel: "Unit 2: Present simple (I do)", prompt: "3. Where ______ you come from?", options: ["A) does", "B) do", "C) are"], correctIdx: 1, explain: "'You' uchun so'roq shakli 'do'." },
+            { id: "u2_q4", unit: "u2", unitLabel: "Unit 2: Present simple (I do)", prompt: "4. Rice ______ grow in cold climates.", options: ["A) don't", "B) doesn't", "C) isn't"], correctIdx: 1, explain: "'Rice' bilan 'doesn't grow' to'g'ri." },
+            { id: "u2_q5", unit: "u2", unitLabel: "Unit 2: Present simple (I do)", prompt: "5. How often ______ you go to the dentist?", options: ["A) do", "B) does", "C) have"], correctIdx: 0, explain: "'You' bilan 'How often do you go...' ishlatiladi." },
+            // Unit 3
+            { id: "u3_q1", unit: "u3", unitLabel: "Unit 3: Present continuous va Present simple 1", prompt: "1. The water ______ . Be careful!", options: ["A) boils", "B) is boiling", "C) are boiling"], correctIdx: 1, explain: "Ayni paytda qaynayotgan holat uchun 'is boiling'." },
+            { id: "u3_q2", unit: "u3", unitLabel: "Unit 3: Present continuous va Present simple 1", prompt: "2. Water ______ at 100 degrees Celsius.", options: ["A) boils", "B) is boiling", "C) boil"], correctIdx: 0, explain: "Umumiy ilmiy haqiqat uchun 'boils' ishlatiladi." },
+            { id: "u3_q3", unit: "u3", unitLabel: "Unit 3: Present continuous va Present simple 1", prompt: "3. My parents ______ in London. They have lived there all their lives.", options: ["A) live", "B) are living", "C) lives"], correctIdx: 0, explain: "Doimiy yashash joyi uchun 'live' ishlatiladi." },
+            { id: "u3_q4", unit: "u3", unitLabel: "Unit 3: Present continuous va Present simple 1", prompt: "4. I've lost my keys again. I ______ them.", options: ["A) always lose", "B) am always losing", "C) is always losing"], correctIdx: 1, explain: "Tez-tez takrorlanadigan noxush odat uchun 'am always losing'." },
+            { id: "u3_q5", unit: "u3", unitLabel: "Unit 3: Present continuous va Present simple 1", prompt: "5. I ______ to work by car every day.", options: ["A) always go", "B) am always going", "C) always goes"], correctIdx: 0, explain: "Har kungi odatiy harakat uchun 'always go' ishlatiladi." },
+            // Unit 4
+            { id: "u4_q1", unit: "u4", unitLabel: "Unit 4: Present continuous va Present simple 2", prompt: "1. I'm hungry. I ______ something to eat.", options: ["A) want", "B) am wanting", "C) wants"], correctIdx: 0, explain: "'Want' holat fe'li bo'lgani uchun 'want' ishlatiladi." },
+            { id: "u4_q2", unit: "u4", unitLabel: "Unit 4: Present continuous va Present simple 2", prompt: "2. Do you ______ what I mean?", options: ["A) understanding", "B) understand", "C) understands"], correctIdx: 1, explain: "'Understand' Present Simple da ishlatiladi." },
+            { id: "u4_q3", unit: "u4", unitLabel: "Unit 4: Present continuous va Present simple 2", prompt: "3. I ______ Mary is Canadian, but I'm not sure.", options: ["A) think", "B) am thinking", "C) thinks"], correctIdx: 0, explain: "Fikr/taxmin bildirishda 'think' Simple da ishlatiladi." },
+            { id: "u4_q4", unit: "u4", unitLabel: "Unit 4: Present continuous va Present simple 2", prompt: "4. I ______ about what happened.", options: ["A) am think", "B) am thinking", "C) are thinking"], correctIdx: 1, explain: "O'ylash jarayonini ifodalash uchun 'am thinking'." },
+            { id: "u4_q5", unit: "u4", unitLabel: "Unit 4: Present continuous va Present simple 2", prompt: "5. I can't understand why he ______ so selfish right now.", options: ["A) is", "B) is being", "C) are being"], correctIdx: 1, explain: "Hozirgi xulq-atvorni ko'rsatish uchun 'is being'." },
+            // Unit 5
+            { id: "u5_q1", unit: "u5", unitLabel: "Unit 5: Past simple (I did)", prompt: "1. Mozart ______ more than 600 pieces of music.", options: ["A) write", "B) wrote", "C) writed"], correctIdx: 1, explain: "'Write' fe'lining o'tgan zamon shakli 'wrote'." },
+            { id: "u5_q2", unit: "u5", unitLabel: "Unit 5: Past simple (I did)", prompt: "2. They invited us to their party, but we ______ to go.", options: ["A) decided", "B) decide", "C) deciding"], correctIdx: 0, explain: "'Decide' to'g'ri fe'l, o'tmish shakli 'decided'." },
+            { id: "u5_q3", unit: "u5", unitLabel: "Unit 5: Past simple (I did)", prompt: "3. ______ you enjoy the party?", options: ["A) Do", "B) Did", "C) Were"], correctIdx: 1, explain: "Past Simple so'roq gapi 'Did you enjoy...' bilan boshlanadi." },
+            { id: "u5_q4", unit: "u5", unitLabel: "Unit 5: Past simple (I did)", prompt: "4. I ______ buy anything because I didn't have any money.", options: ["A) don't", "B) didn't", "C) wasn't"], correctIdx: 1, explain: "'I didn't buy' to'g'ri shakl." },
+            { id: "u5_q5", unit: "u5", unitLabel: "Unit 5: Past simple (I did)", prompt: "5. They ______ late, and I ______ annoyed.", options: ["A) was / were", "B) were / was", "C) are / am"], correctIdx: 1, explain: "'They were' va 'I was' to'g'ri." }
+        ];
+
+        let quizScope = "all";
+        let activeQuizQuestions = [];
+        let quizAnswers = {};
+        let quizTimerInterval = null;
+        let quizSecondsLeft = 300;
+        let quizRunning = false;
+        let isRetryRound = false;
+
+        function setQuizScope(scope) {
+            if (quizRunning) return;
+            quizScope = scope;
+            const ids = ["all", "u1", "u2", "u3", "u4", "u5"];
+            const btnMap = {
+                all: "qModeAllBtn",
+                u1: "qModeU1Btn",
+                u2: "qModeU2Btn",
+                u3: "qModeU3Btn",
+                u4: "qModeU4Btn",
+                u5: "qModeU5Btn"
+            };
+            ids.forEach(k => {
+                document.getElementById(btnMap[k]).classList.toggle("active", k === scope);
+            });
+            preparePreviewQuestions();
+        }
+
+        function preparePreviewQuestions() {
+            isRetryRound = false;
+            quizAnswers = {};
+            activeQuizQuestions = quizScope === "all"
+                ? QUIZ_BANK.slice()
+                : QUIZ_BANK.filter(q => q.unit === quizScope);
+            document.getElementById("quizSummaryBox").style.display = "none";
+            renderQuizQuestions(false);
+            updateQuizCounter();
+        }
+
+        function startTimedQuiz() {
+            clearInterval(quizTimerInterval);
+            isRetryRound = false;
+            quizAnswers = {};
+            activeQuizQuestions = quizScope === "all"
+                ? QUIZ_BANK.slice()
+                : QUIZ_BANK.filter(q => q.unit === quizScope);
+
+            const sec = parseInt(document.getElementById("quizDurationSelect").value, 10) || 300;
+            quizSecondsLeft = sec;
+            quizRunning = true;
+
+            document.getElementById("startQuizBtn").style.display = "none";
+            document.getElementById("finishQuizBtn").style.display = "inline-block";
+            document.getElementById("quizDurationSelect").disabled = true;
+            document.getElementById("quizLiveBar").style.display = "flex";
+            document.getElementById("quizSessionLabel").textContent = "Asosiy vaqtli test (1-urinish qulflanadi)";
+            document.getElementById("quizSummaryBox").style.display = "none";
+
+            renderQuizQuestions(true);
+            updateTimerDisplay();
+            updateQuizCounter();
+
+            quizTimerInterval = setInterval(() => {
+                quizSecondsLeft -= 1;
+                updateTimerDisplay();
+                if (quizSecondsLeft <= 0) {
+                    finishQuizSession(true);
+                }
+            }, 1000);
+        }
+
+        function startWrongQuestionsRetry() {
+            const wrongQuestions = activeQuizQuestions.filter(q => {
+                const ans = quizAnswers[q.id];
+                return !ans || !ans.isCorrect;
+            });
+            if (!wrongQuestions.length) return;
+
+            clearInterval(quizTimerInterval);
+            isRetryRound = true;
+            quizAnswers = {};
+            activeQuizQuestions = wrongQuestions;
+            quizSecondsLeft = Math.max(60, wrongQuestions.length * 25);
+            quizRunning = true;
+
+            document.getElementById("startQuizBtn").style.display = "none";
+            document.getElementById("finishQuizBtn").style.display = "inline-block";
+            document.getElementById("quizLiveBar").style.display = "flex";
+            document.getElementById("quizSessionLabel").textContent = `Xato savollarni qayta ishlash (${wrongQuestions.length} ta savol)`;
+            document.getElementById("quizSummaryBox").style.display = "none";
+
+            renderQuizQuestions(true);
+            updateTimerDisplay();
+            updateQuizCounter();
+
+            quizTimerInterval = setInterval(() => {
+                quizSecondsLeft -= 1;
+                updateTimerDisplay();
+                if (quizSecondsLeft <= 0) {
+                    finishQuizSession(true);
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const m = Math.floor(Math.max(0, quizSecondsLeft) / 60);
+            const s = Math.max(0, quizSecondsLeft) % 60;
+            document.getElementById("quizTimerBadge").textContent = `⏱ ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+        }
+
+        function updateQuizCounter() {
+            const answered = Object.keys(quizAnswers).length;
+            document.getElementById("quizAnsweredCounter").textContent = `Javob berildi: ${answered} / ${activeQuizQuestions.length}`;
+        }
+
+        function renderQuizQuestions(interactive) {
+            const container = document.getElementById("quizContainer");
+            let lastUnit = "";
+            let html = "";
+
+            activeQuizQuestions.forEach(q => {
+                if (q.unit !== lastUnit) {
+                    lastUnit = q.unit;
+                    html += `<div class="quiz-group-title">${q.unitLabel}</div>`;
+                }
+                const ans = quizAnswers[q.id];
+                html += `<div class="quiz-card" id="card_${q.id}">`;
+                html += `<div class="quiz-q-text">${q.prompt}</div>`;
+                html += `<div class="quiz-opts">`;
+                q.options.forEach((optText, idx) => {
+                    let cls = "quiz-opt-btn";
+                    let disabledAttr = "";
+                    if (!interactive) {
+                        disabledAttr = "disabled";
+                        cls += " disabled-opt";
+                    } else if (ans) {
+                        disabledAttr = "disabled";
+                        if (idx === ans.chosenIdx) {
+                            cls += ans.isCorrect ? " locked-correct" : " locked-wrong";
+                        } else {
+                            cls += " disabled-opt";
+                        }
+                    }
+                    html += `<button type="button" class="${cls}" ${disabledAttr} onclick="lockFirstQuizAnswer('${q.id}', ${idx})">${optText}</button>`;
+                });
+                html += `</div>`;
+                let msgText = "";
+                let msgColor = "#4b5563";
+                if (!interactive && !quizRunning) {
+                    msgText = "Javob berish uchun yuqoridan 'Testni boshlash' tugmasini bosing.";
+                } else if (ans) {
+                    msgText = (ans.isCorrect ? "Javob qabul qilindi (To'g'ri). " : "Javob qabul qilindi (Noto'g'ri). ") + q.explain;
+                    msgColor = ans.isCorrect ? "#15803d" : "#dc2626";
+                }
+                html += `<div class="quiz-msg" style="color:${msgColor};">${msgText}</div>`;
+                html += `</div>`;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function lockFirstQuizAnswer(qId, chosenIdx) {
+            if (!quizRunning) return;
+            if (quizAnswers[qId]) return;
+            const q = activeQuizQuestions.find(item => item.id === qId);
+            if (!q) return;
+
+            const isCorrect = chosenIdx === q.correctIdx;
+            quizAnswers[qId] = { chosenIdx, isCorrect };
+            updateQuizCounter();
+            renderQuizQuestions(true);
+
+            if (Object.keys(quizAnswers).length === activeQuizQuestions.length) {
+                finishQuizSession(false);
+            }
+        }
+
+        function finishQuizSession(timedOut) {
+            clearInterval(quizTimerInterval);
+            quizRunning = false;
+            document.getElementById("startQuizBtn").style.display = "inline-block";
+            document.getElementById("finishQuizBtn").style.display = "none";
+            document.getElementById("quizDurationSelect").disabled = false;
+
+            renderQuizQuestions(false);
+
+            let correctCount = 0;
+            const wrongList = [];
+            activeQuizQuestions.forEach(q => {
+                const ans = quizAnswers[q.id];
+                if (ans && ans.isCorrect) {
+                    correctCount += 1;
+                } else {
+                    wrongList.push({ q, ans });
+                }
+            });
+
+            const summaryBox = document.getElementById("quizSummaryBox");
+            summaryBox.style.display = "block";
+            let wrongHtml = "";
+            if (wrongList.length > 0) {
+                wrongHtml = `
+                    <div style="margin-top:14px;">
+                        <div style="font-weight:800; color:#111827; margin-bottom:8px;">Xato yoki javobsiz qolgan savollar (${wrongList.length} ta):</div>
+                        ${wrongList.map(item => `
+                            <div style="padding:10px 12px; border:1px solid #fecaca; background:#fef2f2; border-radius:10px; margin-bottom:8px; font-size:0.9rem;">
+                                <div style="font-weight:700; color:#111827;">${item.q.prompt}</div>
+                                <div style="color:#dc2626; margin-top:3px;">Sizning javobingiz: ${item.ans ? item.q.options[item.ans.chosenIdx] : "Belgilanmagan"}</div>
+                                <div style="color:#15803d; font-weight:700; margin-top:2px;">To'g'ri javob: ${item.q.options[item.q.correctIdx]} — ${item.q.explain}</div>
+                            </div>
+                        `).join("")}
+                        <button type="button" class="primary-btn" style="margin-top:6px;" onclick="startWrongQuestionsRetry()">Xato savollarni qayta ishlash (${wrongList.length} ta)</button>
+                    </div>
+                `;
+            } else {
+                wrongHtml = `<div style="margin-top:10px; font-weight:700; color:#15803d;">Ajoyib! Barcha savollarni to'g'ri topdingiz!</div>`;
+            }
+
+            summaryBox.innerHTML = `
+                <h3 style="color:#111827; margin-bottom:6px;">${timedOut ? "Vaqt tugadi — Test yakunlandi" : (isRetryRound ? "Xato savollar mashqi yakunlandi" : "Test yakunlandi")}</h3>
+                <p style="font-weight:700; color:#374151;">Natija: <strong>${correctCount} / ${activeQuizQuestions.length}</strong> to'g'ri javob</p>
+                ${wrongHtml}
+            `;
+        }
+
+        const WORD_MATCH_PAIRS = [
+            { en: "always", uz: "har doim" },
+            { en: "usually", uz: "odatda" },
+            { en: "decide", uz: "qaror qilmoq" },
+            { en: "understand", uz: "tushunmoq" },
+            { en: "weather", uz: "ob-havo" },
+            { en: "journey", uz: "sayohat" }
+        ];
+        let selectedEnWord = null;
+        let selectedUzWord = null;
+        let matchedCount = 0;
+        let shuffledUzWords = [];
+
+        function switchGameTab(tab) {
+            document.getElementById("gameMatchPanel").style.display = tab === "match" ? "block" : "none";
+            document.getElementById("gameScramblePanel").style.display = tab === "scramble" ? "block" : "none";
+            document.getElementById("gameTensePanel").style.display = tab === "tense" ? "block" : "none";
+
+            document.getElementById("gameMatchBtn").classList.toggle("active", tab === "match");
+            document.getElementById("gameScrambleBtn").classList.toggle("active", tab === "scramble");
+            document.getElementById("gameTenseBtn").classList.toggle("active", tab === "tense");
+        }
+
+        function initWordMatchGame() {
+            selectedEnWord = null;
+            selectedUzWord = null;
+            matchedCount = 0;
+            shuffledUzWords = WORD_MATCH_PAIRS.map(p => p.uz).slice().sort(() => Math.random() - 0.5);
+            document.getElementById("matchScoreText").textContent = "Ball: 0 / " + WORD_MATCH_PAIRS.length;
+            document.getElementById("matchFeedback").textContent = "";
+            renderWordMatchBoard();
+        }
+
+        function renderWordMatchBoard() {
+            const grid = document.getElementById("matchGrid");
+            const leftHtml = WORD_MATCH_PAIRS.map(p => {
+                const isSel = selectedEnWord === p.en;
+                return `<button type="button" class="match-tile ${isSel ? "selected" : ""}" data-en="${p.en}" onclick="selectEnTile('${p.en}', this)">${p.en}</button>`;
+            }).join("");
+            const rightHtml = shuffledUzWords.map(uz => {
+                const isSel = selectedUzWord === uz;
+                return `<button type="button" class="match-tile ${isSel ? "selected" : ""}" data-uz="${uz}" onclick="selectUzTile('${uz.replace(/'/g, "\'")}', this)">${uz}</button>`;
+            }).join("");
+            grid.innerHTML = `<div>${leftHtml}</div><div>${rightHtml}</div>`;
+        }
+
+        function selectEnTile(enWord, btn) {
+            if (btn.classList.contains("matched")) return;
+            document.querySelectorAll("[data-en]").forEach(b => b.classList.remove("selected"));
+            btn.classList.add("selected");
+            selectedEnWord = enWord;
+            evaluateWordPair();
+        }
+
+        function selectUzTile(uzWord, btn) {
+            if (btn.classList.contains("matched")) return;
+            document.querySelectorAll("[data-uz]").forEach(b => b.classList.remove("selected"));
+            btn.classList.add("selected");
+            selectedUzWord = uzWord;
+            evaluateWordPair();
+        }
+
+        function evaluateWordPair() {
+            if (!selectedEnWord || !selectedUzWord) return;
+            const pair = WORD_MATCH_PAIRS.find(p => p.en === selectedEnWord);
+            const fb = document.getElementById("matchFeedback");
+            const enBtn = document.querySelector(`[data-en="${selectedEnWord}"]`);
+            const uzBtn = Array.from(document.querySelectorAll("[data-uz]")).find(b => b.dataset.uz === selectedUzWord);
+
+            if (pair && pair.uz === selectedUzWord) {
+                enBtn.classList.remove("selected");
+                uzBtn.classList.remove("selected");
+                enBtn.classList.add("matched");
+                uzBtn.classList.add("matched");
+                enBtn.disabled = true;
+                uzBtn.disabled = true;
+                matchedCount += 1;
+                document.getElementById("matchScoreText").textContent = `Ball: ${matchedCount} / ${WORD_MATCH_PAIRS.length}`;
+                fb.textContent = `To'g'ri juft: ${pair.en} — ${pair.uz}`;
+                fb.style.color = "#15803d";
+            } else {
+                fb.textContent = "Bu juft mos kelmadi, boshqa variantni sinab ko'ring.";
+                fb.style.color = "#dc2626";
+                setTimeout(() => {
+                    if (enBtn) enBtn.classList.remove("selected");
+                    if (uzBtn) uzBtn.classList.remove("selected");
+                }, 350);
+            }
+            selectedEnWord = null;
+            selectedUzWord = null;
+        }
+
+        const SCRAMBLE_WORDS = [
+            { word: "learning", hint: "Ma'nosi: o'rganish (Present Continuous misoli)" },
+            { word: "usually", hint: "Ma'nosi: odatda (Present Simple so'zi)" },
+            { word: "decided", hint: "Ma'nosi: qaror qildi (Past Simple fe'li)" },
+            { word: "boiling", hint: "Ma'nosi: qaynayotgan (Unit 3 misoli)" },
+            { word: "understand", hint: "Ma'nosi: tushunmoq (Holat fe'li)" },
+            { word: "yesterday", hint: "Ma'nosi: kecha (Past Simple vaqt ko'rsatkichi)" }
+        ];
+        let scrambleIdx = 0;
+
+        function shuffleWordLetters(w) {
+            const arr = w.split("");
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            const joined = arr.join(" ");
+            return joined.replace(/\s+/g, "") === w ? shuffleWordLetters(w) : joined;
+        }
+
+        function renderScrambleWord() {
+            const item = SCRAMBLE_WORDS[scrambleIdx];
+            document.getElementById("scrambleProgressText").textContent = `So'z ${scrambleIdx + 1} / ${SCRAMBLE_WORDS.length}`;
+            document.getElementById("scrambleHint").textContent = item.hint;
+            document.getElementById("scrambleLetters").textContent = shuffleWordLetters(item.word).toUpperCase();
+            document.getElementById("scrambleInput").value = "";
+            document.getElementById("scrambleFeedback").textContent = "";
+        }
+
+        function checkScrambleWord() {
+            const guess = document.getElementById("scrambleInput").value.trim().toLowerCase();
+            const target = SCRAMBLE_WORDS[scrambleIdx].word;
+            const fb = document.getElementById("scrambleFeedback");
+            if (guess === target) {
+                fb.textContent = `To'g'ri! So'z: "${target}".`;
+                fb.style.color = "#15803d";
+            } else {
+                fb.textContent = "Hali to'g'ri emas, harflarni qayta tekshiring.";
+                fb.style.color = "#dc2626";
+            }
+        }
+
+        function nextScrambleWord() {
+            scrambleIdx = (scrambleIdx + 1) % SCRAMBLE_WORDS.length;
+            renderScrambleWord();
+        }
+
+        const VERB_RUSH_ITEMS = [
+            { q: "Right now she ______ a letter.", opts: ["writes", "is writing", "wrote"], ans: 1, tip: "Right now -> Present Continuous (is writing)" },
+            { q: "He ______ coffee every morning.", opts: ["drinks", "is drinking", "drank"], ans: 0, tip: "Every morning -> Present Simple (drinks)" },
+            { q: "Last night we ______ a great movie.", opts: ["watch", "are watching", "watched"], ans: 2, tip: "Last night -> Past Simple (watched)" },
+            { q: "I ______ what you mean.", opts: ["know", "am knowing", "knew"], ans: 0, tip: "Know -> holat fe'li, Simple da ishlatiladi" }
+        ];
+        let rushIdx = 0;
+        let rushScore = 0;
+
+        function renderVerbRushItem() {
+            const item = VERB_RUSH_ITEMS[rushIdx];
+            document.getElementById("rushScoreText").textContent = `Ball: ${rushScore}`;
+            document.getElementById("rushCard").innerHTML = `
+                <div style="font-weight:800; font-size:1rem; color:#111827; margin-bottom:12px;">${rushIdx + 1}. ${item.q}</div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    ${item.opts.map((o, i) => `<button type="button" class="filter-pill" onclick="answerVerbRush(${i})">${o}</button>`).join("")}
+                </div>
+            `;
+        }
+
+        function answerVerbRush(idx) {
+            const item = VERB_RUSH_ITEMS[rushIdx];
+            const fb = document.getElementById("rushFeedback");
+            if (idx === item.ans) {
+                rushScore += 1;
+                fb.textContent = "To'g'ri! " + item.tip;
+                fb.style.color = "#15803d";
+            } else {
+                fb.textContent = "Noto'g'ri. " + item.tip;
+                fb.style.color = "#dc2626";
+            }
+            rushIdx = (rushIdx + 1) % VERB_RUSH_ITEMS.length;
+            renderVerbRushItem();
+        }
+
+        function resetVerbRushGame() {
+            rushIdx = 0;
+            rushScore = 0;
+            document.getElementById("rushFeedback").textContent = "";
+            renderVerbRushItem();
+        }
+
         (function initApp() {
             const user = getCurrentUsername();
             if (user) {
@@ -1545,6 +1894,10 @@
             } else {
                 lockWorkspace();
             }
+            preparePreviewQuestions();
+            initWordMatchGame();
+            renderScrambleWord();
+            renderVerbRushItem();
         })();
     </script>
 </body>
