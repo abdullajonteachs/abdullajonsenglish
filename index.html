@@ -1085,6 +1085,17 @@
             </div>
 
             <div class="panel-card">
+                <h3 style="margin-bottom:8px; color:#111827;">Firebase (bepul baza) ulanish manzili</h3>
+                <p style="font-size:0.88rem; color:#6b7280; margin-bottom:10px;">Firebase Realtime Database URL manzilini kiriting (masalan: https://sizning-proyekt-default-rtdb.firebaseio.com). Natijalar boshqa qurilmalardan ham shu yerga tushadi.</p>
+                <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                    <input type="text" id="firebaseDbUrlInput" placeholder="https://...-default-rtdb.firebaseio.com" style="flex:1; min-width:240px; padding:10px 12px; border:1px solid #d1d5db; border-radius:10px; font-size:0.92rem;">
+                    <button type="button" class="primary-btn" onclick="saveFirebaseUrlFromAdmin()">Bazani saqlash</button>
+                    <button type="button" class="filter-pill" onclick="pullCloudResultsNow()">Bazadan yuklash</button>
+                </div>
+                <div id="firebaseSyncMsg" class="status-text"></div>
+            </div>
+
+            <div class="panel-card">
                 <h3 style="margin-bottom:10px; color:#111827;">O'quvchilar va bajarilgan darslar</h3>
                 <div id="adminStudentsBox" style="overflow-x:auto;"></div>
             </div>
@@ -1110,8 +1121,57 @@
         const USERS_STORAGE_KEY = "abdullajons_users_v3";
         const SESSION_STORAGE_KEY = "abdullajons_session_v3";
         const RESULTS_STORAGE_KEY = "abdullajons_quiz_results_v2";
+        const CLOUD_ENDPOINT_STORAGE_KEY = "abdullajons_cloud_endpoint_v1";
         const TEACHER_USER = "abdullajons_admin";
         const TEACHER_ACCESS_CODE = "ABDULLAJON-ADMIN-991";
+
+        function getCloudEndpoint() {
+            return (localStorage.getItem(CLOUD_ENDPOINT_STORAGE_KEY) || "").trim();
+        }
+
+        function setCloudEndpointUrl(url) {
+            localStorage.setItem(CLOUD_ENDPOINT_STORAGE_KEY, (url || "").trim());
+        }
+
+        function normalizeFirebaseDbUrl(rawUrl) {
+            const clean = (rawUrl || "").trim().replace(/\/+$/, "");
+            if (!clean) return "";
+            if (clean.endsWith(".json")) return clean;
+            return clean + "/quiz_results.json";
+        }
+
+        async function syncResultToCloud(record) {
+            const endpoint = normalizeFirebaseDbUrl(getCloudEndpoint());
+            if (!endpoint) return false;
+            try {
+                const res = await fetch(endpoint, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(record)
+                });
+                return res.ok;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        async function fetchCloudResultsIfAvailable() {
+            const endpoint = normalizeFirebaseDbUrl(getCloudEndpoint());
+            if (!endpoint) return null;
+            try {
+                const res = await fetch(endpoint, { method: "GET" });
+                if (!res.ok) return null;
+                const data = await res.json();
+                if (!data) return [];
+                if (Array.isArray(data)) return data.filter(Boolean);
+                if (typeof data === "object") {
+                    return Object.values(data).filter(Boolean).reverse();
+                }
+                return [];
+            } catch (e) {
+                return null;
+            }
+        }
 
         const UNITS_DATA = [
             {
@@ -1355,6 +1415,7 @@
             document.getElementById("adminView").classList.toggle("active", tab === "admin");
             if (tab === "admin") {
                 renderAdminDashboard();
+                pullCloudResultsNow();
             }
         }
 
@@ -1843,6 +1904,7 @@
             const list = getQuizResults();
             list.unshift(record);
             localStorage.setItem(RESULTS_STORAGE_KEY, JSON.stringify(list));
+            syncResultToCloud(record);
             if (isTeacherAccount(getCurrentUsername())) {
                 renderAdminDashboard();
             }
@@ -1856,9 +1918,54 @@
             renderAdminDashboard();
         }
 
+        function saveFirebaseUrlFromAdmin() {
+            const input = document.getElementById("firebaseDbUrlInput");
+            const msg = document.getElementById("firebaseSyncMsg");
+            if (!input) return;
+            setCloudEndpointUrl(input.value);
+            if (msg) {
+                msg.textContent = getCloudEndpoint() ? "Firebase manzili saqlandi." : "Baza manzili tozalandi.";
+                msg.style.color = "#15803d";
+            }
+            pullCloudResultsNow();
+        }
+
+        async function pullCloudResultsNow() {
+            const msg = document.getElementById("firebaseSyncMsg");
+            const cloudList = await fetchCloudResultsIfAvailable();
+            if (!cloudList) {
+                if (msg && getCloudEndpoint()) {
+                    msg.textContent = "Bazadan o'qib bo'lmadi. Firebase URL va Rules ni tekshiring.";
+                    msg.style.color = "#dc2626";
+                }
+                return;
+            }
+            const localList = getQuizResults();
+            const seen = new Set();
+            const merged = [];
+            [...cloudList, ...localList].forEach(item => {
+                if (!item) return;
+                const key = `${item.username || ""}|${item.timestamp || ""}|${item.score || 0}|${item.total || 0}|${item.scope || ""}|${item.mode || ""}`;
+                if (!seen.has(key)) {
+                    seen.add(key);
+                    merged.push(item);
+                }
+            });
+            localStorage.setItem(RESULTS_STORAGE_KEY, JSON.stringify(merged));
+            if (msg) {
+                msg.textContent = `Baza bilan sinxronlandi (${merged.length} ta natija).`;
+                msg.style.color = "#15803d";
+            }
+            renderAdminDashboard();
+        }
+
         function renderAdminDashboard() {
             const studentsBox = document.getElementById("adminStudentsBox");
             const resultsBox = document.getElementById("adminResultsBox");
+            const urlInput = document.getElementById("firebaseDbUrlInput");
+            if (urlInput && document.activeElement !== urlInput) {
+                urlInput.value = getCloudEndpoint();
+            }
             if (!studentsBox || !resultsBox) return;
 
             const users = getUsers();
