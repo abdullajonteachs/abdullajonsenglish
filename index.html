@@ -663,6 +663,22 @@
             color: #15803d;
             cursor: default;
         }
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        .admin-table th, .admin-table td {
+            border-bottom: 1px solid #ece9e0;
+            padding: 10px 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+        .admin-table th {
+            background: #faf9f5;
+            color: #374151;
+            font-weight: 800;
+        }
     </style>
 </head>
 <body>
@@ -755,6 +771,7 @@
                 <div class="main-tabs">
                     <button type="button" id="tabLearnBtn" class="top-tab-btn active" onclick="switchTopTab('learn')">Learn</button>
                     <button type="button" id="tabMeBtn" class="top-tab-btn" onclick="switchTopTab('me')">Me</button>
+                    <button type="button" id="tabAdminBtn" class="top-tab-btn" onclick="switchTopTab('admin')" style="display:none;">Admin</button>
                 </div>
             </div>
 
@@ -1044,6 +1061,40 @@
             </div>
         </section>
 
+        <!-- ADMIN SECTION (Ustoz paneli) -->
+        <section id="adminView" class="view-section">
+            <div class="hero-banner">
+                <div class="hero-top">
+                    <span class="hero-tag">Teacher Dashboard</span>
+                    <span class="hero-status"><span class="status-dot"></span> Students &amp; Results</span>
+                </div>
+                <h1>Ustoz paneli</h1>
+                <p>O'quvchilar ro'yxati, faolligi va test natijalari</p>
+            </div>
+
+            <div class="panel-card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" id="adminFilterAllBtn" class="filter-pill active" onclick="setAdminResultFilter('all')">Barcha natijalar</button>
+                    <button type="button" id="adminFilterAllUnitsBtn" class="filter-pill" onclick="setAdminResultFilter('all_units')">Barcha Unitlar</button>
+                    <button type="button" id="adminFilterRetryBtn" class="filter-pill" onclick="setAdminResultFilter('retry')">Xato savollar mashqi</button>
+                </div>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" class="filter-pill" onclick="exportAdminResultsJson()">JSON yuklab olish</button>
+                    <button type="button" class="primary-btn" onclick="renderAdminDashboard()">Yangilash</button>
+                </div>
+            </div>
+
+            <div class="panel-card">
+                <h3 style="margin-bottom:10px; color:#111827;">O'quvchilar va bajarilgan darslar</h3>
+                <div id="adminStudentsBox" style="overflow-x:auto;"></div>
+            </div>
+
+            <div class="panel-card">
+                <h3 style="margin-bottom:10px; color:#111827;">Test natijalari</h3>
+                <div id="adminResultsBox" style="overflow-x:auto;"></div>
+            </div>
+        </section>
+
     </main>
 
     <script>
@@ -1056,8 +1107,11 @@
             "STUDENT2026"
         ];
 
-        const USERS_STORAGE_KEY = "abdullajons_users_v2";
-        const SESSION_STORAGE_KEY = "abdullajons_session_v2";
+        const USERS_STORAGE_KEY = "abdullajons_users_v3";
+        const SESSION_STORAGE_KEY = "abdullajons_session_v3";
+        const RESULTS_STORAGE_KEY = "abdullajons_quiz_results_v2";
+        const TEACHER_USER = "abdullajons_admin";
+        const TEACHER_ACCESS_CODE = "ABDULLAJON-ADMIN-991";
 
         const UNITS_DATA = [
             {
@@ -1147,7 +1201,7 @@
         }
 
         function getCurrentUsername() {
-            const active = sessionStorage.getItem(SESSION_STORAGE_KEY);
+            const active = localStorage.getItem(SESSION_STORAGE_KEY) || sessionStorage.getItem(SESSION_STORAGE_KEY);
             const users = getUsers();
             return active && users[active] ? active : null;
         }
@@ -1178,15 +1232,41 @@
             el.style.color = ok ? "#15803d" : "#dc2626";
         }
 
+        function isTeacherAccount(username) {
+            if (!username) return false;
+            const clean = username.trim().toLowerCase();
+            const users = getUsers();
+            return clean === TEACHER_USER && Boolean(users[clean] && users[clean].role === "teacher");
+        }
+
+        function recordUserLogin(username) {
+            const users = getUsers();
+            if (!users[username]) return;
+            users[username].lastLogin = new Date().toLocaleString("uz-UZ");
+            users[username].loginCount = (users[username].loginCount || 0) + 1;
+            saveUsers(users);
+        }
+
         function openWorkspace(username) {
+            recordUserLogin(username);
             document.getElementById("authGate").classList.add("hidden");
-            document.getElementById("navUsername").textContent = username;
+            const teacherMode = isTeacherAccount(username);
+            document.getElementById("navUsername").textContent = teacherMode ? `${username} (Ustoz)` : username;
             document.getElementById("newUsernameInput").value = username;
+            document.getElementById("tabAdminBtn").style.display = teacherMode ? "inline-block" : "none";
+            if (!teacherMode && document.getElementById("adminView").classList.contains("active")) {
+                switchTopTab("learn");
+            }
             renderUnits();
+            if (teacherMode) {
+                renderAdminDashboard();
+            }
         }
 
         function lockWorkspace() {
+            localStorage.removeItem(SESSION_STORAGE_KEY);
             sessionStorage.removeItem(SESSION_STORAGE_KEY);
+            document.getElementById("tabAdminBtn").style.display = "none";
             document.getElementById("gateLoginForm").reset();
             document.getElementById("gateMsg").textContent = "";
             switchGateMode("login");
@@ -1200,8 +1280,17 @@
             const password = document.getElementById("gateRegPass").value;
 
             const validUpper = VALID_ACCESS_CODES.map(c => c.toUpperCase());
-            if (!validUpper.includes(code)) {
+            const isTeacherCode = code === TEACHER_ACCESS_CODE;
+            if (!validUpper.includes(code) && !isTeacherCode) {
                 setGateMsg("Access code noto'g'ri.", false);
+                return;
+            }
+            if (isTeacherCode && username !== TEACHER_USER) {
+                setGateMsg("Ustoz kodi faqat maxsus ustoz username bilan ishlaydi.", false);
+                return;
+            }
+            if (!isTeacherCode && username === TEACHER_USER) {
+                setGateMsg("Bu username faqat ustoz uchun ajratilgan.", false);
                 return;
             }
             if (username.length < 3) {
@@ -1215,17 +1304,20 @@
 
             const users = getUsers();
             if (users[username]) {
-                setGateMsg("Bu username allaqachon band.", false);
+                setGateMsg("Bu username allaqachon band. Kirish bo'limidan kiring.", false);
                 return;
             }
 
             users[username] = {
                 passwordHash: hashPassword(password),
-                accessCode: code,
-                completedUnits: []
+                accessCode: isTeacherCode ? "PROTECTED" : code,
+                role: isTeacherCode ? "teacher" : "student",
+                completedUnits: [],
+                lastLogin: new Date().toLocaleString("uz-UZ"),
+                loginCount: 1
             };
             saveUsers(users);
-            sessionStorage.setItem(SESSION_STORAGE_KEY, username);
+            localStorage.setItem(SESSION_STORAGE_KEY, username);
             document.getElementById("gateRegisterForm").reset();
             openWorkspace(username);
         }
@@ -1242,6 +1334,7 @@
                 return;
             }
 
+            localStorage.setItem(SESSION_STORAGE_KEY, username);
             sessionStorage.setItem(SESSION_STORAGE_KEY, username);
             openWorkspace(username);
         }
@@ -1251,10 +1344,18 @@
         }
 
         function switchTopTab(tab) {
+            if (tab === "admin" && !isTeacherAccount(getCurrentUsername())) {
+                tab = "learn";
+            }
             document.getElementById("tabLearnBtn").classList.toggle("active", tab === "learn");
             document.getElementById("tabMeBtn").classList.toggle("active", tab === "me");
+            document.getElementById("tabAdminBtn").classList.toggle("active", tab === "admin");
             document.getElementById("learnView").classList.toggle("active", tab === "learn");
             document.getElementById("meView").classList.toggle("active", tab === "me");
+            document.getElementById("adminView").classList.toggle("active", tab === "admin");
+            if (tab === "admin") {
+                renderAdminDashboard();
+            }
         }
 
         function switchLearnSub(sub) {
@@ -1396,7 +1497,17 @@
             const msgEl = document.getElementById("usernameChangeMsg");
             if (!currentUser) return;
 
+            if (isTeacherAccount(currentUser)) {
+                msgEl.textContent = "Ustoz username o'zgartirilmaydi.";
+                msgEl.style.color = "#dc2626";
+                return;
+            }
             const nextUser = document.getElementById("newUsernameInput").value.trim().toLowerCase();
+            if (nextUser === TEACHER_USER) {
+                msgEl.textContent = "Bu username band.";
+                msgEl.style.color = "#dc2626";
+                return;
+            }
             if (nextUser.length < 3) {
                 msgEl.textContent = "Username kamida 3 belgidan iborat bo'lsin.";
                 msgEl.style.color = "#dc2626";
@@ -1414,6 +1525,7 @@
             delete users[currentUser];
             users[nextUser] = profile;
             saveUsers(users);
+            localStorage.setItem(SESSION_STORAGE_KEY, nextUser);
             sessionStorage.setItem(SESSION_STORAGE_KEY, nextUser);
             document.getElementById("navUsername").textContent = nextUser;
             msgEl.textContent = "Username muvaffaqiyatli o'zgartirildi.";
@@ -1699,11 +1811,147 @@
                 wrongHtml = `<div style="margin-top:10px; font-weight:700; color:#15803d;">Ajoyib! Barcha savollarni to'g'ri topdingiz!</div>`;
             }
 
+            saveQuizResultRecord({
+                username: getCurrentUsername() || "mehmon",
+                scope: quizScope,
+                mode: isRetryRound ? "retry" : "main",
+                timedOut: Boolean(timedOut),
+                score: correctCount,
+                total: activeQuizQuestions.length,
+                wrongQuestions: wrongList.map(item => item.q.prompt),
+                timestamp: new Date().toLocaleString("uz-UZ")
+            });
+
             summaryBox.innerHTML = `
                 <h3 style="color:#111827; margin-bottom:6px;">${timedOut ? "Vaqt tugadi — Test yakunlandi" : (isRetryRound ? "Xato savollar mashqi yakunlandi" : "Test yakunlandi")}</h3>
                 <p style="font-weight:700; color:#374151;">Natija: <strong>${correctCount} / ${activeQuizQuestions.length}</strong> to'g'ri javob</p>
                 ${wrongHtml}
             `;
+        }
+
+        let adminResultFilter = "all";
+
+        function getQuizResults() {
+            try {
+                return JSON.parse(localStorage.getItem(RESULTS_STORAGE_KEY) || "[]");
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveQuizResultRecord(record) {
+            const list = getQuizResults();
+            list.unshift(record);
+            localStorage.setItem(RESULTS_STORAGE_KEY, JSON.stringify(list));
+            if (isTeacherAccount(getCurrentUsername())) {
+                renderAdminDashboard();
+            }
+        }
+
+        function setAdminResultFilter(f) {
+            adminResultFilter = f;
+            document.getElementById("adminFilterAllBtn").classList.toggle("active", f === "all");
+            document.getElementById("adminFilterAllUnitsBtn").classList.toggle("active", f === "all_units");
+            document.getElementById("adminFilterRetryBtn").classList.toggle("active", f === "retry");
+            renderAdminDashboard();
+        }
+
+        function renderAdminDashboard() {
+            const studentsBox = document.getElementById("adminStudentsBox");
+            const resultsBox = document.getElementById("adminResultsBox");
+            if (!studentsBox || !resultsBox) return;
+
+            const users = getUsers();
+            const studentEntries = Object.entries(users).filter(([, info]) => info.role !== "teacher");
+
+            if (!studentEntries.length) {
+                studentsBox.innerHTML = `<p style="color:#6b7280; font-size:0.9rem;">Hali o'quvchi akkountlari ro'yxatdan o'tmagan.</p>`;
+            } else {
+                studentsBox.innerHTML = `
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>O'quvchi</th>
+                                <th>Kod</th>
+                                <th>Bajarilgan Unitlar</th>
+                                <th>Kirishlar soni</th>
+                                <th>Oxirgi kirish</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${studentEntries.map(([uname, info]) => {
+                                const doneUnits = (info.completedUnits || []).length;
+                                return `
+                                    <tr>
+                                        <td><strong>${uname}</strong></td>
+                                        <td>${info.accessCode || "-"}</td>
+                                        <td>${doneUnits} / 5</td>
+                                        <td>${info.loginCount || 1}</td>
+                                        <td>${info.lastLogin || "-"}</td>
+                                    </tr>
+                                `;
+                            }).join("")}
+                        </tbody>
+                    </table>
+                `;
+            }
+
+            const allResults = getQuizResults();
+            const filtered = allResults.filter(r => {
+                if (adminResultFilter === "all_units") return r.scope === "all" && r.mode !== "retry";
+                if (adminResultFilter === "retry") return r.mode === "retry";
+                return true;
+            });
+
+            if (!filtered.length) {
+                resultsBox.innerHTML = `<p style="color:#6b7280; font-size:0.9rem;">Tanlangan filtr bo'yicha test natijalari yo'q.</p>`;
+            } else {
+                resultsBox.innerHTML = `
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>O'quvchi</th>
+                                <th>Bo'lim / Rejim</th>
+                                <th>Natija</th>
+                                <th>Xato savollar</th>
+                                <th>Sana / Vaqt</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${filtered.map(r => {
+                                const modeLabel = r.mode === "retry" ? "Xato mashqi" : (r.scope === "all" ? "Barcha Unitlar" : r.scope.toUpperCase());
+                                const wrongSummary = (r.wrongQuestions && r.wrongQuestions.length)
+                                    ? r.wrongQuestions.join("; ")
+                                    : "Xato yo'q";
+                                return `
+                                    <tr>
+                                        <td><strong>${r.username}</strong></td>
+                                        <td>${modeLabel}${r.timedOut ? " (Vaqt tugagan)" : ""}</td>
+                                        <td><strong>${r.score} / ${r.total}</strong></td>
+                                        <td>${wrongSummary}</td>
+                                        <td>${r.timestamp || "-"}</td>
+                                    </tr>
+                                `;
+                            }).join("")}
+                        </tbody>
+                    </table>
+                `;
+            }
+        }
+
+        function exportAdminResultsJson() {
+            const payload = {
+                exportedAt: new Date().toISOString(),
+                users: getUsers(),
+                results: getQuizResults()
+            };
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "abdullajons-english-results.json";
+            a.click();
+            URL.revokeObjectURL(url);
         }
 
         const WORD_MATCH_PAIRS = [
