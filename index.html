@@ -16,7 +16,7 @@
             overflow-x: hidden;
         }
         body {
-            background: linear-gradient(180deg, #f4f8fc 0%, #f9f8f4 42%, #f5f7fa 100%);
+            background: linear-gradient(180deg, #0f172a 0%, #1e293b 48%, #0f172a 100%);
             color: #1f2937;
             line-height: 1.5;
             min-height: 100vh;
@@ -53,10 +53,9 @@
         }
         .snow-layer {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
+            inset: 0;
+            width: 100%;
+            height: 100%;
             pointer-events: none;
             z-index: 9998;
             overflow: hidden;
@@ -66,10 +65,11 @@
         }
         .snowflake {
             position: absolute;
-            top: -12px;
-            color: rgba(255, 255, 255, 0.88);
-            text-shadow: 0 1px 3px rgba(15, 23, 42, 0.18);
+            top: -20px;
+            color: #ffffff;
+            text-shadow: 0 0 6px rgba(186, 230, 253, 0.9), 0 1px 4px rgba(2, 6, 23, 0.65);
             user-select: none;
+            will-change: transform, opacity;
             animation: snowFall linear infinite;
         }
         @keyframes snowFall {
