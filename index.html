@@ -53,9 +53,12 @@
         }
         .snow-layer {
             position: fixed;
-            inset: 0;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
             pointer-events: none;
-            z-index: 50;
+            z-index: 9998;
             overflow: hidden;
         }
         .snow-layer.hidden-snow {
@@ -863,7 +866,7 @@
                             <span class="hero-tag">❄️ Qish &amp; Yangi Yil 2027</span>
                         </div>
                         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-                            <button type="button" id="snowToggleBtn" class="winter-pill" onclick="toggleSnowEffect()">❄️ Qor: Yonilgan</button>
+                            <button type="button" id="snowToggleBtn" class="winter-pill" onclick="toggleSnowEffect()">❄️ Qor: Yoniq</button>
                             <span class="hero-status"><span class="status-dot"></span> Active course</span>
                         </div>
                     </div>
@@ -1258,14 +1261,14 @@
             if (!layer) return;
             layer.innerHTML = "";
             const flakes = ["❄", "❅", "❆", "•"];
-            for (let i = 0; i < 22; i++) {
+            for (let i = 0; i < 45; i++) {
                 const el = document.createElement("span");
                 el.className = "snowflake";
                 el.textContent = flakes[i % flakes.length];
-                el.style.left = `${Math.round((i * 4.7) % 98)}%`;
-                el.style.fontSize = `${10 + (i % 4) * 4}px`;
-                el.style.animationDuration = `${8 + (i % 6) * 2.2}s`;
-                el.style.animationDelay = `${-((i % 7) * 1.4)}s`;
+                el.style.left = `${Math.round((i * 2.25) % 99)}%`;
+                el.style.fontSize = `${10 + (i % 5) * 4}px`;
+                el.style.animationDuration = `${6 + (i % 7) * 2}s`;
+                el.style.animationDelay = `${-((i % 10) * 1.1)}s`;
                 layer.appendChild(el);
             }
             const saved = localStorage.getItem(SNOW_STORAGE_KEY);
@@ -1277,7 +1280,7 @@
             const layer = document.getElementById("snowLayer");
             const btn = document.getElementById("snowToggleBtn");
             if (layer) layer.classList.toggle("hidden-snow", !enabled);
-            if (btn) btn.textContent = enabled ? "❄️ Qor: Yonilgan" : "❄️ Qor: O'chiq";
+            if (btn) btn.textContent = enabled ? "❄️ Qor: Yoniq" : "❄️ Qor: O'chiq";
             localStorage.setItem(SNOW_STORAGE_KEY, String(enabled));
         }
 
