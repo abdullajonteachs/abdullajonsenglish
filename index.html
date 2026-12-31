@@ -5,6 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Abdullajon's English</title>
     <style>
+        :root {
+            --bg-top: #0b132b;
+            --bg-mid: #1c2541;
+            --bg-bot: #2b4c7e;
+            --surface: rgba(255, 255, 255, 0.96);
+            --surface-soft: #f8fafc;
+            --ink: #0f172a;
+            --muted: #475569;
+            --border: rgba(148, 163, 184, 0.28);
+            --accent: #ea580c;
+            --accent-2: #2563eb;
+            --accent-glow: rgba(234, 88, 12, 0.28);
+            --success: #16a34a;
+        }
         * {
             box-sizing: border-box;
             margin: 0;
@@ -16,10 +30,77 @@
             overflow-x: hidden;
         }
         body {
-            background: linear-gradient(180deg, #60a5fa 0%, #93c5fd 48%, #bae6fd 100%);
-            color: #1f2937;
-            line-height: 1.5;
+            background: radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.22), transparent 42%),
+                        radial-gradient(circle at 85% 18%, rgba(251, 146, 60, 0.22), transparent 45%),
+                        linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+            color: var(--ink);
+            line-height: 1.55;
             min-height: 100vh;
+            position: relative;
+        }
+
+        /* Animated ambient blobs */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .ambient-blob {
+            position: absolute;
+            border-radius: 999px;
+            filter: blur(70px);
+            opacity: 0.42;
+            will-change: transform;
+        }
+        .blob-1 {
+            width: 360px;
+            height: 360px;
+            background: #38bdf8;
+            top: -80px;
+            left: -60px;
+            animation: floatBlobA 16s ease-in-out infinite alternate;
+        }
+        .blob-2 {
+            width: 420px;
+            height: 420px;
+            background: #f97316;
+            bottom: -120px;
+            right: -80px;
+            animation: floatBlobB 20s ease-in-out infinite alternate;
+        }
+        .blob-3 {
+            width: 260px;
+            height: 260px;
+            background: #818cf8;
+            top: 42%;
+            left: 55%;
+            animation: floatBlobA 14s ease-in-out infinite alternate-reverse;
+        }
+        .ambient-bg.paused .ambient-blob {
+            animation-play-state: paused;
+        }
+        @keyframes floatBlobA {
+            0% { transform: translate(0px, 0px) scale(1); }
+            100% { transform: translate(45px, 32px) scale(1.12); }
+        }
+        @keyframes floatBlobB {
+            0% { transform: translate(0px, 0px) scale(1); }
+            100% { transform: translate(-48px, -36px) scale(1.1); }
+        }
+        @keyframes panelReveal {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.55); }
+            50% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0); }
+        }
+
+        .topbar, main.page-wrap, .auth-gate {
+            position: relative;
+            z-index: 2;
         }
         .topbar-inner, .page-wrap, .panel-card, .hero-banner, .unit-row, .quiz-card {
             min-width: 0;
@@ -31,10 +112,10 @@
             .brand-link span { font-size: 0.95rem; }
             .top-tab-btn { padding: 6px 10px; font-size: 0.86rem; }
             .page-wrap { padding: 14px 12px 44px; }
-            .hero-banner { padding: 18px 16px; border-radius: 14px; }
-            .hero-banner h1 { font-size: 1.45rem; }
-            .panel-card { padding: 14px 14px; border-radius: 12px; }
-            .unit-row { padding: 12px 14px; gap: 10px; }
+            .hero-banner { padding: 20px 16px; border-radius: 16px; }
+            .hero-banner h1 { font-size: 1.48rem; }
+            .panel-card { padding: 15px 14px; border-radius: 14px; }
+            .unit-row { padding: 13px 14px; gap: 10px; }
             .unit-row-left { gap: 10px; }
             .subnav-btn { padding: 8px 12px; font-size: 0.86rem; }
         }
@@ -42,14 +123,20 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: rgba(255, 255, 255, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.35);
+            background: rgba(255, 255, 255, 0.16);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.34);
             color: #ffffff;
-            padding: 4px 11px;
+            padding: 5px 12px;
             border-radius: 999px;
             font-size: 0.78rem;
             font-weight: 700;
             cursor: pointer;
+            transition: transform 0.18s ease, background 0.18s ease;
+        }
+        .winter-pill:hover {
+            background: rgba(255, 255, 255, 0.26);
+            transform: translateY(-1px);
         }
         .snow-layer {
             position: fixed;
@@ -75,18 +162,23 @@
             50% { transform: translateY(50vh) translateX(14px); opacity: 1; }
             100% { transform: translateY(105vh) translateX(-10px); opacity: 0.25; }
         }
+
+        /* Modern glass topbar */
         .topbar {
-            background: #ffffff;
-            border-bottom: 1px solid #eceae2;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
             position: sticky;
             top: 0;
             z-index: 100;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.08);
         }
         .topbar-inner {
             max-width: 1140px;
             margin: 0 auto;
             padding: 0 20px;
-            height: 60px;
+            height: 62px;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -97,63 +189,111 @@
             display: flex;
             align-items: center;
             gap: 10px;
-            color: #111827;
+            color: #0f172a;
             font-weight: 800;
             font-size: 1.08rem;
             cursor: pointer;
+            transition: transform 0.18s ease;
         }
-        .logo-svg { width: 34px; height: 34px; flex-shrink: 0; }
+        .brand-link:hover { transform: translateY(-1px); }
+        .logo-svg {
+            width: 35px;
+            height: 35px;
+            flex-shrink: 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28);
+        }
         .main-tabs { display: flex; align-items: center; gap: 6px; }
         .top-tab-btn {
             background: transparent;
             border: none;
-            padding: 8px 14px;
-            border-radius: 9px;
-            font-size: 0.95rem;
-            font-weight: 600;
-            color: #4b5563;
-            cursor: pointer;
-        }
-        .top-tab-btn:hover { background: #f3f1ea; color: #111827; }
-        .top-tab-btn.active { background: #efede6; color: #111827; }
-        .nav-right { display: flex; align-items: center; gap: 16px; font-size: 0.92rem; }
-        .user-display { color: #374151; font-weight: 600; }
-        .logout-link {
-            background: none;
-            border: none;
-            color: #111827;
+            padding: 8px 15px;
+            border-radius: 10px;
+            font-size: 0.94rem;
             font-weight: 700;
-            font-size: 0.92rem;
+            color: #475569;
             cursor: pointer;
+            transition: all 0.18s ease;
         }
-        .logout-link:hover { text-decoration: underline; }
+        .top-tab-btn:hover { background: #f1f5f9; color: #0f172a; transform: translateY(-1px); }
+        .top-tab-btn.active {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.18);
+        }
+        .nav-right { display: flex; align-items: center; gap: 14px; font-size: 0.92rem; }
+        .user-display {
+            color: #0f172a;
+            font-weight: 700;
+            background: #f1f5f9;
+            padding: 5px 12px;
+            border-radius: 999px;
+        }
+        .logout-link {
+            background: #fff1eb;
+            border: 1px solid rgba(234, 88, 12, 0.25);
+            color: #c84b11;
+            padding: 6px 12px;
+            border-radius: 9px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .logout-link:hover { background: #c84b11; color: #ffffff; }
+
         .page-wrap { max-width: 1140px; margin: 0 auto; padding: 24px 20px 60px; }
         .view-section { display: none; }
-        .view-section.active { display: block; }
+        .view-section.active { display: block; animation: panelReveal 0.3s ease; }
+
         .subnav-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
         .subnav-btn {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            padding: 10px 16px;
-            border-radius: 12px;
-            border: 1px solid #e5e2d9;
-            background: #ffffff;
-            color: #1f2937;
-            font-size: 0.94rem;
+            padding: 10px 17px;
+            border-radius: 13px;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            color: #0f172a;
+            font-size: 0.93rem;
             font-weight: 700;
             cursor: pointer;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+            transition: all 0.2s ease;
         }
-        .subnav-btn:hover { border-color: #cbd5e1; background: #faf9f5; }
-        .subnav-btn.active { background: #c84b11; border-color: #c84b11; color: #ffffff; }
-        .hero-banner {
-            background: linear-gradient(95deg, #c84b11 0%, #b8420d 100%);
+        .subnav-btn:hover { transform: translateY(-2px); background: #ffffff; }
+        .subnav-btn.active {
+            background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+            border-color: transparent;
             color: #ffffff;
-            border-radius: 18px;
-            padding: 26px 28px;
+            box-shadow: 0 8px 20px var(--accent-glow);
+        }
+
+        /* Vibrant hero banner */
+        .hero-banner {
+            background: linear-gradient(125deg, #ea580c 0%, #c84b11 45%, #7c2d12 100%);
+            color: #ffffff;
+            border-radius: 20px;
+            padding: 28px 30px;
             margin-bottom: 18px;
-            box-shadow: 0 6px 20px rgba(184, 66, 13, 0.16);
+            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.28);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            position: relative;
+            overflow: hidden;
+            animation: panelReveal 0.35s ease;
+        }
+        .hero-banner::after {
+            content: "";
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            right: -60px;
+            top: -80px;
+            border-radius: 999px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.22), transparent 70%);
+            pointer-events: none;
         }
         .hero-top {
             display: flex;
@@ -161,13 +301,17 @@
             justify-content: space-between;
             gap: 12px;
             flex-wrap: wrap;
-            margin-bottom: 12px;
+            margin-bottom: 14px;
+            position: relative;
+            z-index: 1;
         }
         .hero-tag {
             display: inline-block;
             background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255, 255, 255, 0.25);
             color: #ffffff;
-            padding: 4px 12px;
+            padding: 4px 13px;
             border-radius: 999px;
             font-size: 0.8rem;
             font-weight: 700;
@@ -175,106 +319,183 @@
         .hero-status {
             display: inline-flex;
             align-items: center;
-            gap: 7px;
-            background: #141210;
+            gap: 8px;
+            background: rgba(15, 23, 42, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.16);
             color: #ffffff;
-            padding: 5px 12px;
+            padding: 5px 13px;
             border-radius: 999px;
             font-size: 0.8rem;
             font-weight: 700;
         }
-        .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; }
-        .hero-banner h1 { font-size: 2rem; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.02em; }
-        .hero-banner p { font-size: 0.96rem; opacity: 0.94; }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            animation: pulseGlow 2s infinite;
+        }
+        .hero-banner h1 {
+            font-size: 2.05rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+            letter-spacing: -0.02em;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-banner p {
+            font-size: 0.97rem;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
         .panel-card {
-            background: #ffffff;
-            border: 1px solid #ece9e0;
-            border-radius: 16px;
+            background: var(--surface);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            border-radius: 18px;
             padding: 20px 22px;
             margin-bottom: 16px;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+            box-shadow: 0 10px 26px rgba(15, 23, 42, 0.14);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
-        .level-pills, .filter-row { display: flex; gap: 8px; flex-wrap: wrap; }
+        .panel-card:hover {
+            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.18);
+        }
+
+        .level-pills, .filter-row { display: flex; gap: 9px; flex-wrap: wrap; }
         .level-pill {
-            padding: 8px 16px;
-            border-radius: 10px;
-            border: 1px solid #e2dfd5;
-            background: #ffffff;
-            color: #374151;
+            padding: 9px 16px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            color: #334155;
             font-weight: 700;
             font-size: 0.88rem;
             cursor: pointer;
+            transition: all 0.18s ease;
         }
-        .level-pill.active { background: #141210; border-color: #141210; color: #ffffff; }
+        .level-pill:hover {
+            transform: translateY(-2px);
+            border-color: #cbd5e1;
+            background: #ffffff;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+        }
+        .level-pill.active {
+            background: linear-gradient(135deg, #0f172a 0%, #2563eb 180%);
+            border-color: transparent;
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+        }
+
         .progress-head {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            font-size: 0.92rem;
+            font-size: 0.93rem;
             margin-bottom: 10px;
         }
-        .progress-label { color: #4b5563; font-weight: 600; }
-        .progress-count { color: #111827; font-weight: 800; }
+        .progress-label { color: #475569; font-weight: 700; }
+        .progress-count { color: #0f172a; font-weight: 800; }
         .progress-track {
-            height: 8px;
-            background: #eceae2;
+            height: 10px;
+            background: #e2e8f0;
             border-radius: 999px;
             overflow: hidden;
             margin-bottom: 14px;
         }
         .progress-fill {
             height: 100%;
-            background: #15803d;
+            background: linear-gradient(90deg, #16a34a 0%, #22c55e 55%, #0ea5e9 100%);
             width: 0%;
             border-radius: 999px;
-            transition: width 0.25s ease;
+            transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
         }
+
         .filter-pill {
-            padding: 7px 14px;
+            padding: 7px 15px;
             border-radius: 999px;
-            border: 1px solid #e2dfd5;
-            background: #ffffff;
-            color: #374151;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            color: #334155;
             font-size: 0.86rem;
             font-weight: 700;
             cursor: pointer;
+            transition: all 0.18s ease;
         }
-        .filter-pill.active { background: #141210; border-color: #141210; color: #ffffff; }
-        .unit-list { display: flex; flex-direction: column; gap: 10px; }
+        .filter-pill:hover { background: #ffffff; transform: translateY(-1px); }
+        .filter-pill.active {
+            background: #0f172a;
+            border-color: #0f172a;
+            color: #ffffff;
+        }
+
+        .unit-list { display: flex; flex-direction: column; gap: 11px; }
         .unit-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 16px;
             padding: 16px 20px;
-            background: #ffffff;
-            border: 1px solid #ece9e0;
-            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.96);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            border-left: 4px solid #ea580c;
+            border-radius: 15px;
             cursor: pointer;
-            transition: border-color 0.15s, transform 0.15s;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.1);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-left-color 0.2s ease;
+            animation: panelReveal 0.28s ease both;
         }
-        .unit-row:hover { border-color: #cbd5e1; transform: translateY(-1px); }
-        .unit-row-left { display: flex; align-items: center; gap: 18px; }
-        .unit-num { font-size: 1.05rem; font-weight: 800; color: #6b7280; min-width: 28px; text-align: center; }
-        .unit-title { font-size: 1rem; font-weight: 700; color: #111827; }
-        .unit-sub { font-size: 0.86rem; color: #6b7280; margin-top: 2px; }
+        .unit-row:hover {
+            border-left-color: #2563eb;
+            transform: translateY(-2px) translateX(2px);
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.16);
+        }
+        .unit-row-left { display: flex; align-items: center; gap: 16px; }
+        .unit-num {
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: #ea580c;
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .unit-title { font-size: 1.02rem; font-weight: 800; color: #0f172a; }
+        .unit-sub { font-size: 0.86rem; color: #64748b; margin-top: 2px; }
         .unit-row-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
         .badge-pill {
-            padding: 5px 11px;
+            padding: 6px 12px;
             border-radius: 999px;
             font-size: 0.8rem;
             font-weight: 700;
-            background: #fff1eb;
-            color: #c84b11;
+            background: #fff7ed;
+            color: #c2410c;
+            border: 1px solid #fed7aa;
         }
-        .badge-pill.done { background: #dcfce7; color: #15803d; }
-        .chevron { color: #9ca3af; font-size: 1.1rem; font-weight: 700; }
+        .badge-pill.done {
+            background: #dcfce7;
+            color: #15803d;
+            border-color: #86efac;
+        }
+        .chevron { color: #64748b; font-size: 1.2rem; font-weight: 800; transition: transform 0.2s ease; }
+        .unit-row:hover .chevron { transform: translateX(3px); color: #0f172a; }
+
         .lesson-detail-box {
-            margin-top: 18px;
-            background: #ffffff;
-            border: 1px solid #e5e2d9;
-            border-radius: 16px;
-            padding: 22px 24px;
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.98);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            padding: 24px 26px;
+            box-shadow: 0 16px 36px rgba(15, 23, 42, 0.22);
+            animation: panelReveal 0.3s ease;
         }
         .lesson-detail-header {
             display: flex;
@@ -282,32 +503,35 @@
             align-items: center;
             gap: 12px;
             flex-wrap: wrap;
-            margin-bottom: 12px;
-            padding-bottom: 10px;
-            border-bottom: 1px solid #f1efe8;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #e2e8f0;
         }
-        .lesson-detail-header h3 { font-size: 1.2rem; color: #111827; }
+        .lesson-detail-header h3 { font-size: 1.24rem; color: #0f172a; font-weight: 800; }
         .mark-done-btn {
-            background: #15803d;
+            background: linear-gradient(135deg, #16a34a, #15803d);
             color: #ffffff;
             border: none;
-            padding: 8px 14px;
-            border-radius: 10px;
-            font-size: 0.86rem;
+            padding: 9px 16px;
+            border-radius: 11px;
+            font-size: 0.88rem;
             font-weight: 700;
             cursor: pointer;
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.28);
+            transition: transform 0.18s ease, filter 0.18s ease;
         }
-        .mark-done-btn:hover { background: #166534; }
+        .mark-done-btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+
         .video-panel {
             margin: 12px 0 16px;
             background: #f8fafc;
             border: 1px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 14px 16px;
+            border-radius: 14px;
+            padding: 15px 17px;
         }
         .video-panel-title {
             font-weight: 800;
-            color: #111827;
+            color: #0f172a;
             margin-bottom: 10px;
             display: flex;
             align-items: center;
@@ -320,7 +544,7 @@
             padding-bottom: 56.25%;
             height: 0;
             overflow: hidden;
-            border-radius: 10px;
+            border-radius: 12px;
             background: #0f172a;
         }
         .video-embed-wrap iframe {
@@ -333,134 +557,118 @@
         .video-empty-slot {
             padding: 14px;
             border: 1px dashed #cbd5e1;
-            border-radius: 10px;
+            border-radius: 11px;
             background: #ffffff;
             color: #475569;
             font-size: 0.9rem;
         }
         .formula-chip {
             display: inline-block;
-            background: #f4f7fb;
-            border: 1px solid #dbeafe;
-            color: #1e3a8a;
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-weight: 700;
+            background: linear-gradient(135deg, #eff6ff, #e0f2fe);
+            border: 1px solid #bae6fd;
+            color: #0369a1;
+            padding: 7px 14px;
+            border-radius: 10px;
+            font-weight: 800;
             font-size: 0.92rem;
             margin: 8px 0 12px;
         }
         .rule-rich-content {
-            color: #374151;
+            color: #334155;
             font-size: 0.96rem;
             line-height: 1.65;
             margin-top: 8px;
         }
         .rule-rich-content p { margin-bottom: 10px; }
-        .rule-rich-content ul { padding-left: 20px; margin-bottom: 12px; }
-        .rule-rich-content li { margin-bottom: 5px; }
-        .rule-note {
-            background: #fffbeb;
-            border-left: 4px solid #d97706;
-            padding: 10px 14px;
-            border-radius: 8px;
-            margin: 12px 0;
-            font-size: 0.92rem;
-            color: #78350f;
-        }
         .example-list { padding-left: 20px; margin-top: 6px; }
-        .example-list li { margin-bottom: 6px; color: #374151; }
+        .example-list li { margin-bottom: 6px; color: #334155; }
         .vocab-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 10px;
-            margin-top: 8px;
+            gap: 11px;
+            margin-top: 10px;
         }
         .vocab-item {
-            background: #faf9f5;
-            border: 1px solid #ece9e0;
-            border-radius: 10px;
-            padding: 10px 12px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 11px 14px;
+            transition: transform 0.18s ease, border-color 0.18s ease;
         }
-        .vocab-en { font-weight: 800; color: #111827; }
-        .vocab-uz { font-size: 0.88rem; color: #4b5563; }
+        .vocab-item:hover { transform: translateY(-2px); border-color: #93c5fd; }
+        .vocab-en { font-weight: 800; color: #0f172a; }
+        .vocab-uz { font-size: 0.88rem; color: #475569; }
         .quiz-card {
-            background: #ffffff;
-            border: 1px solid #ece9e0;
-            border-radius: 14px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 15px;
             padding: 16px 18px;
             margin-bottom: 12px;
         }
-        .quiz-q-text { font-weight: 700; margin-bottom: 10px; color: #111827; }
-        .quiz-opts { display: flex; flex-direction: column; gap: 7px; }
+        .quiz-q-text { font-weight: 700; margin-bottom: 10px; color: #0f172a; }
+        .quiz-opts { display: flex; flex-direction: column; gap: 8px; }
         .quiz-opt-btn {
             text-align: left;
             padding: 10px 14px;
-            border-radius: 10px;
-            border: 1px solid #d1d5db;
-            background: #faf9f5;
-            color: #1f2937;
+            border-radius: 11px;
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: #1e293b;
             font-size: 0.94rem;
+            font-weight: 600;
             cursor: pointer;
+            transition: all 0.16s ease;
         }
-        .quiz-opt-btn:hover { background: #f1efe8; border-color: #9ca3af; }
-        .quiz-opt-btn.locked-correct { background: #dcfce7; border-color: #15803d; color: #14532d; font-weight: 700; }
+        .quiz-opt-btn:hover { background: #eff6ff; border-color: #60a5fa; transform: translateX(2px); }
+        .quiz-opt-btn.locked-correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
         .quiz-opt-btn.locked-wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; font-weight: 700; }
-        .quiz-opt-btn.disabled-opt { opacity: 0.7; cursor: default; }
+        .quiz-opt-btn.disabled-opt { opacity: 0.72; cursor: default; }
         .quiz-msg { margin-top: 8px; font-size: 0.9rem; font-weight: 700; }
-        .match-tile {
-            width: 100%;
-            text-align: left;
-            padding: 10px 14px;
-            border-radius: 10px;
-            border: 1px solid #d1d5db;
-            background: #faf9f5;
-            color: #111827;
-            font-weight: 700;
-            font-size: 0.92rem;
-            cursor: pointer;
-            margin-bottom: 8px;
-        }
-        .match-tile.selected { background: #fff1eb; border-color: #c84b11; color: #c84b11; }
-        .match-tile.matched { background: #dcfce7; border-color: #15803d; color: #15803d; cursor: default; }
+
         .tg-link-btn {
             display: inline-block;
-            margin-top: 12px;
-            background: #0088cc;
+            margin-top: 14px;
+            background: linear-gradient(135deg, #0ea5e9, #0284c7);
             color: #ffffff;
             text-decoration: none;
             padding: 11px 22px;
-            border-radius: 10px;
+            border-radius: 11px;
             font-weight: 700;
             font-size: 0.95rem;
+            box-shadow: 0 6px 16px rgba(2, 132, 199, 0.3);
+            transition: transform 0.18s ease;
         }
-        .tg-link-btn:hover { background: #0077b5; }
+        .tg-link-btn:hover { transform: translateY(-2px); }
         .me-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
         .field-group { margin-bottom: 14px; }
-        .field-group label { display: block; font-size: 0.88rem; font-weight: 700; color: #374151; margin-bottom: 5px; }
+        .field-group label { display: block; font-size: 0.88rem; font-weight: 700; color: #334155; margin-bottom: 5px; }
         .field-group input, .field-group select {
             width: 100%;
             padding: 10px 12px;
-            border: 1px solid #d1d5db;
-            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 11px;
             font-size: 0.95rem;
             background: #ffffff;
         }
         .primary-btn {
-            background: #c84b11;
+            background: linear-gradient(135deg, #ea580c, #c2410c);
             color: #ffffff;
             border: none;
             padding: 10px 18px;
-            border-radius: 10px;
+            border-radius: 11px;
             font-weight: 700;
             font-size: 0.92rem;
             cursor: pointer;
+            box-shadow: 0 6px 16px var(--accent-glow);
+            transition: transform 0.18s ease;
         }
-        .primary-btn:hover { background: #ab3d0b; }
+        .primary-btn:hover { transform: translateY(-1px); }
         .status-text { margin-top: 10px; font-size: 0.88rem; font-weight: 700; min-height: 20px; }
+
         .auth-gate {
             position: fixed;
             inset: 0;
-            background: #f4f2ec;
+            background: linear-gradient(145deg, #0b132b, #1e293b);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -471,55 +679,58 @@
         .auth-box {
             width: 100%;
             max-width: 420px;
-            background: #ffffff;
-            border: 1px solid #e5e2d9;
-            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.97);
+            border: 1px solid rgba(255, 255, 255, 0.75);
+            border-radius: 20px;
             padding: 26px 24px;
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+            animation: panelReveal 0.32s ease;
         }
         .auth-box-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
-        .auth-box-head h2 { font-size: 1.25rem; color: #111827; }
-        .auth-box-head p { font-size: 0.86rem; color: #6b7280; }
+        .auth-box-head h2 { font-size: 1.25rem; color: #0f172a; font-weight: 800; }
+        .auth-box-head p { font-size: 0.86rem; color: #64748b; }
         .mode-switch {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 6px;
-            background: #f3f1ea;
+            background: #f1f5f9;
             padding: 4px;
-            border-radius: 11px;
+            border-radius: 12px;
             margin-bottom: 16px;
         }
         .mode-btn {
             border: none;
             background: transparent;
             padding: 8px;
-            border-radius: 8px;
+            border-radius: 9px;
             font-weight: 700;
             font-size: 0.9rem;
-            color: #4b5563;
+            color: #475569;
             cursor: pointer;
         }
-        .mode-btn.active { background: #ffffff; color: #111827; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+        .mode-btn.active { background: #ffffff; color: #0f172a; box-shadow: 0 2px 6px rgba(15,23,42,0.1); }
         .auth-form { display: none; }
         .auth-form.active { display: block; }
         .full-btn {
             width: 100%;
             padding: 11px;
             border: none;
-            border-radius: 10px;
-            background: #c84b11;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #ea580c, #c2410c);
             color: #ffffff;
             font-weight: 700;
             font-size: 0.96rem;
             cursor: pointer;
+            box-shadow: 0 6px 16px var(--accent-glow);
         }
-        .full-btn:hover { background: #ab3d0b; }
+
         .result-box {
             margin-top: 16px;
             padding: 16px 18px;
-            border-radius: 14px;
-            background: #f8fafc;
-            border: 1px solid #cbd5e1;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #f8fafc, #eff6ff);
+            border: 1px solid #bfdbfe;
+            animation: panelReveal 0.25s ease;
         }
         .result-stats {
             display: flex;
@@ -533,7 +744,7 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 5px 11px;
+            padding: 5px 12px;
             border-radius: 999px;
             background: #ffffff;
             border: 1px solid #e2e8f0;
@@ -556,8 +767,8 @@
         .level-summary-card {
             margin-top: 14px;
             padding: 14px 16px;
-            border-radius: 12px;
-            background: #fffbeb;
+            border-radius: 13px;
+            background: linear-gradient(135deg, #fffbeb, #fef3c7);
             border: 1px solid #fde68a;
             display: flex;
             align-items: center;
@@ -572,6 +783,11 @@
     </style>
 </head>
 <body>
+    <div id="ambientBg" class="ambient-bg" aria-hidden="true">
+        <div class="ambient-blob blob-1"></div>
+        <div class="ambient-blob blob-2"></div>
+        <div class="ambient-blob blob-3"></div>
+    </div>
     <div id="snowLayer" class="snow-layer" aria-hidden="true"></div>
 
     <div id="authGate" class="auth-gate">
@@ -655,7 +871,6 @@
         <section id="learnView" class="view-section active">
             <div class="subnav-row">
                 <button type="button" id="subLessonsBtn" class="subnav-btn active" onclick="switchLearnSub('lessons')">📚 Darajalar &amp; Unitlar</button>
-                <button type="button" id="subGamesBtn" class="subnav-btn" onclick="switchLearnSub('games')">🎮 So'z o'yinlari</button>
                 <button type="button" id="subHomeworkBtn" class="subnav-btn" onclick="switchLearnSub('homework')">📩 Telegram &amp; Vazifa</button>
             </div>
 
@@ -667,6 +882,7 @@
                             <span class="hero-tag">A0 – C1 Yo'l xaritasi</span>
                         </div>
                         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                            <button type="button" id="animToggleBtn" class="winter-pill" onclick="toggleMotionEffect()">✨ Animatsiya: Yoniq</button>
                             <button type="button" id="snowToggleBtn" class="winter-pill" onclick="toggleSnowEffect()">❄️ Qor: Yoniq</button>
                             <span class="hero-status"><span class="status-dot"></span> Bosqichma-bosqich</span>
                         </div>
@@ -676,7 +892,7 @@
                 </div>
 
                 <div class="panel-card">
-                    <div style="font-size:0.86rem; font-weight:800; color:#374151; margin-bottom:10px;">Bosqichni tanlang:</div>
+                    <div style="font-size:0.86rem; font-weight:800; color:#334155; margin-bottom:10px;">Bosqichni tanlang:</div>
                     <div class="level-pills" id="levelSelector">
                         <button type="button" class="level-pill active" data-level="A0" onclick="selectLevel('A0')">A0 · Starter <span class="level-medal-inline" data-level-medal="A0"></span></button>
                         <button type="button" class="level-pill" data-level="A1" onclick="selectLevel('A1')">A1 · Beginner <span class="level-medal-inline" data-level-medal="A1"></span></button>
@@ -707,32 +923,6 @@
                 <div id="lessonDetailBox" class="lesson-detail-box" style="display:none;"></div>
             </div>
 
-            <div id="subGames" class="learn-subview" style="display:none;">
-                <div class="hero-banner">
-                    <div class="hero-top">
-                        <span class="hero-tag">Amaliyot</span>
-                        <span class="hero-status"><span class="status-dot"></span> So'z o'yinlari</span>
-                    </div>
-                    <h1>So'z o'yinlari</h1>
-                    <p>So'z tarjimalarini juftlang va so'z boyligini mustahkamlang</p>
-                </div>
-
-                <div class="panel-card">
-                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-                        <div>
-                            <h3 style="color:#111827;">Word Match — Inglizcha va o'zbekcha juftlik</h3>
-                            <p style="font-size:0.88rem; color:#6b7280;">Chapdan so'zni, o'ngdan uning ma'nosini bosing.</p>
-                        </div>
-                        <div style="display:flex; align-items:center; gap:12px;">
-                            <span id="matchScoreText" style="font-weight:800; color:#15803d;">Ball: 0 / 6</span>
-                            <button type="button" class="filter-pill" onclick="initWordMatchGame()">Qayta boshlash</button>
-                        </div>
-                    </div>
-                    <div id="matchGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:18px;"></div>
-                    <div id="matchFeedback" class="status-text"></div>
-                </div>
-            </div>
-
             <div id="subHomework" class="learn-subview" style="display:none;">
                 <div class="hero-banner">
                     <div class="hero-top">
@@ -744,8 +934,8 @@
                 </div>
 
                 <div class="panel-card" style="text-align:center;">
-                    <h3 style="margin-bottom:8px; color:#111827;">Abdullajon's English Telegram guruhi</h3>
-                    <p style="color:#4b5563;">Darslar bo'yicha savol bersangiz yoki vazifa yuborsangiz bo'ladi.</p>
+                    <h3 style="margin-bottom:8px; color:#0f172a;">Abdullajon's English Telegram guruhi</h3>
+                    <p style="color:#475569;">Darslar bo'yicha savol bersangiz yoki vazifa yuborsangiz bo'ladi.</p>
                     <a href="https://t.me/abdullajons_english777" target="_blank" class="tg-link-btn">Telegram guruhga o'tish</a>
                 </div>
             </div>
@@ -763,7 +953,7 @@
 
             <div class="me-grid">
                 <div class="panel-card">
-                    <h3 style="margin-bottom:12px; color:#111827;">Username o'zgartirish</h3>
+                    <h3 style="margin-bottom:12px; color:#0f172a;">Username o'zgartirish</h3>
                     <form onsubmit="handleChangeUsername(event)">
                         <div class="field-group">
                             <label for="newUsernameInput">Yangi Username</label>
@@ -775,7 +965,7 @@
                 </div>
 
                 <div class="panel-card">
-                    <h3 style="margin-bottom:12px; color:#111827;">Parol o'zgartirish</h3>
+                    <h3 style="margin-bottom:12px; color:#0f172a;">Parol o'zgartirish</h3>
                     <form onsubmit="handleChangePassword(event)">
                         <div class="field-group">
                             <label for="currentPasswordInput">Joriy parol</label>
@@ -821,6 +1011,7 @@
         const USERS_STORAGE_KEY = "abdullajons_users_v3";
         const SESSION_STORAGE_KEY = "abdullajons_session_v3";
         const SNOW_STORAGE_KEY = "abdullajons_snow_enabled_v1";
+        const MOTION_STORAGE_KEY = "abdullajons_motion_enabled_v1";
         const TEACHER_USER = "abdullajon_admin";
         const TEACHER_ACCESS_CODE = "ABDULLAJON-TEACHER-2027";
         const JOURNAL_STORAGE_KEY = "abdullajons_teacher_journal_v1";
@@ -917,7 +1108,6 @@
         ];
 
         const BASE_UNITS = [
-            // ================= A0 (8 ta mavzu — har birida 5 ta test) =================
             {
                 id: 1, level: "A0", title: "Alphabet & Sounds",
                 videoUrl: "https://youtu.be/3ivpcynGQwA?si=E0BX0EqYe5_a8ARe",
@@ -1038,8 +1228,6 @@
                     { q: "'Cold' so'zining tarjimasi?", opts: ["issiq", "sovuq", "katta"], ans: 1 }
                 ]
             },
-
-            // ================= A1 (8 ta mavzu — har birida 5 ta test) =================
             {
                 id: 9, level: "A1", title: "To Be (am / is / are)",
                 videoUrl: "",
@@ -1160,8 +1348,6 @@
                     { q: "'I ___ speak Uzbek.'", opts: ["can", "am can", "can to"], ans: 0 }
                 ]
             },
-
-            // ================= A2 (8 ta mavzu — har birida 5 ta test) =================
             {
                 id: 17, level: "A2", title: "Past Simple (Regular & Irregular Verbs)",
                 videoUrl: "",
@@ -1282,8 +1468,6 @@
                     { q: "'Price' ma'nosi nima?", opts: ["narx", "sumka", "do'kon"], ans: 0 }
                 ]
             },
-
-            // ================= B1 (8 ta mavzu — har birida 5 ta test) =================
             {
                 id: 25, level: "B1", title: "Present Perfect (I have done)",
                 videoUrl: "",
@@ -1404,8 +1588,6 @@
                     { q: "Bog'lovchi so'zlar nutqda nima uchun kerak?", opts: ["Fikrni izchil bog'lashga", "Faqat son yozishga", "Faqat alifboga"], ans: 0 }
                 ]
             },
-
-            // ================= B2 (8 ta mavzu — har birida 5 ta test) =================
             {
                 id: 33, level: "B2", title: "Narrative Tenses (Past Simple, Past Continuous, Past Perfect)",
                 videoUrl: "",
@@ -1526,8 +1708,6 @@
                     { q: "'On the other hand' qachon ishlatiladi?", opts: ["Boshqa nuqtai nazarni ko'rsatishda", "Soat aytishda", "Son sanashda"], ans: 0 }
                 ]
             },
-
-            // ================= C1 (8 ta mavzu — har birida 5 ta test) =================
             {
                 id: 41, level: "C1", title: "Advanced Tense Nuances & Continuous Aspect",
                 videoUrl: "",
@@ -1655,6 +1835,24 @@
         let selectedUnitId = null;
         let activeQuizSession = { unitId: null, startTime: 0, answers: {} };
 
+        function applyMotionState(enabled) {
+            const bg = document.getElementById("ambientBg");
+            const btn = document.getElementById("animToggleBtn");
+            if (bg) bg.classList.toggle("paused", !enabled);
+            if (btn) btn.textContent = enabled ? "✨ Animatsiya: Yoniq" : "✨ Animatsiya: O'chiq";
+            localStorage.setItem(MOTION_STORAGE_KEY, String(enabled));
+        }
+
+        function toggleMotionEffect() {
+            const cur = localStorage.getItem(MOTION_STORAGE_KEY);
+            applyMotionState(!(cur === null ? true : cur === "true"));
+        }
+
+        function initMotionState() {
+            const saved = localStorage.getItem(MOTION_STORAGE_KEY);
+            applyMotionState(saved === null ? true : saved === "true");
+        }
+
         function getSavedResults() {
             try { return JSON.parse(localStorage.getItem(RESULTS_STORAGE_KEY) || "{}"); }
             catch (e) { return {}; }
@@ -1781,8 +1979,8 @@
                         summaryEl.innerHTML = `
                             <div class="level-summary-card">
                                 <div>
-                                    <div style="font-weight:800; color:#111827;">${lvl} daraja umumiy yakuni: ${avgPct}%</div>
-                                    <div style="font-size:0.86rem; color:#4b5563;">Test topshirilgan darslar: ${completedTests} / ${lvlUnits.length} · 90%+ Oltin, 70–89% Kumush, 50–69% Bronza</div>
+                                    <div style="font-weight:800; color:#0f172a;">${lvl} daraja umumiy yakuni: ${avgPct}%</div>
+                                    <div style="font-size:0.86rem; color:#475569;">Test topshirilgan darslar: ${completedTests} / ${lvlUnits.length} · 90%+ Oltin, 70–89% Kumush, 50–69% Bronza</div>
                                 </div>
                                 <span class="medal-chip ${medal.tier}">${medal.label}</span>
                             </div>
@@ -1818,9 +2016,9 @@
                     total += 1;
                     if (checked) done += 1;
                     return `
-                        <label style="display:flex; align-items:center; gap:12px; padding:10px 12px; border:1px solid #ece9e0; border-radius:10px; margin-bottom:8px; cursor:pointer; background:${checked ? '#f0fdf4' : '#ffffff'};">
+                        <label style="display:flex; align-items:center; gap:12px; padding:10px 12px; border:1px solid #e2e8f0; border-radius:11px; margin-bottom:8px; cursor:pointer; background:${checked ? '#f0fdf4' : '#ffffff'};">
                             <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleJournalItem('${key}', this.checked)" style="width:18px; height:18px; accent-color:#15803d; cursor:pointer;">
-                            <span style="font-weight:700; color:${checked ? '#15803d' : '#111827'}; text-decoration:${checked ? 'line-through' : 'none'};">
+                            <span style="font-weight:700; color:${checked ? '#15803d' : '#0f172a'}; text-decoration:${checked ? 'line-through' : 'none'};">
                                 ${lIdx + 1}. ${title}
                             </span>
                         </label>
@@ -1829,7 +2027,7 @@
 
                 return `
                     <div class="panel-card">
-                        <h3 style="margin-bottom:12px; color:#111827;">${group.level}</h3>
+                        <h3 style="margin-bottom:12px; color:#0f172a;">${group.level}</h3>
                         ${rows}
                     </div>
                 `;
@@ -1997,8 +2195,8 @@
             const videoHtml = renderUnitVideoBlock(unit);
 
             const vocabHtml = unit.vocab.length ? `
-                <div style="margin-top:18px; padding-top:14px; border-top:1px solid #f1efe8;">
-                    <div style="font-weight:800; color:#111827;">2. Dars so'zlari (${unit.vocab.length} ta)</div>
+                <div style="margin-top:18px; padding-top:14px; border-top:1px solid #e2e8f0;">
+                    <div style="font-weight:800; color:#0f172a;">2. Dars so'zlari (${unit.vocab.length} ta)</div>
                     <div class="vocab-grid">
                         ${unit.vocab.map(v => `<div class="vocab-item"><div class="vocab-en">${v.en}</div><div class="vocab-uz">${v.uz}</div></div>`).join("")}
                     </div>
@@ -2006,8 +2204,8 @@
             ` : "";
 
             const quizHtml = unit.quiz.length ? `
-                <div style="margin-top:18px; padding-top:14px; border-top:1px solid #f1efe8;">
-                    <div style="font-weight:800; color:#111827; margin-bottom:10px;">3. Sinov testi (${unit.quiz.length} ta savol)</div>
+                <div style="margin-top:18px; padding-top:14px; border-top:1px solid #e2e8f0;">
+                    <div style="font-weight:800; color:#0f172a; margin-bottom:10px;">3. Sinov testi (${unit.quiz.length} ta savol)</div>
                     ${unit.quiz.map((item, idx) => `
                         <div class="quiz-card">
                             <div class="quiz-q-text">${idx + 1}. ${item.q}</div>
@@ -2032,10 +2230,10 @@
                 </div>
                 ${videoHtml}
                 <div style="margin-top:8px;">
-                    <div style="font-weight:800; color:#111827;">1. Batafsil qoida va misollar</div>
+                    <div style="font-weight:800; color:#0f172a;">1. Batafsil qoida va misollar</div>
                     <div class="formula-chip">${unit.formula}</div>
                     <div class="rule-rich-content">${unit.rule}</div>
-                    <div style="font-weight:700; color:#111827; margin-top:12px;">Amaliy misollar:</div>
+                    <div style="font-weight:700; color:#0f172a; margin-top:12px;">Amaliy misollar:</div>
                     <ul class="example-list">${unit.examples.map(ex => `<li>${ex}</li>`).join("")}</ul>
                 </div>
                 ${vocabHtml}
@@ -2106,7 +2304,7 @@
 
             const container = document.getElementById("unitList");
             if (!filtered.length) {
-                container.innerHTML = `<div class="panel-card" style="text-align:center;color:#6b7280;">Bu bosqichda hali dars joylanmagan.</div>`;
+                container.innerHTML = `<div class="panel-card" style="text-align:center;color:#64748b;">Bu bosqichda hali dars joylanmagan.</div>`;
                 renderAllLevelSummaries();
                 return;
             }
@@ -2119,7 +2317,7 @@
                     ? `${u.formula} · Test: ${r.percent}% (${formatDuration(r.seconds || 0)}) ${medal && medal.short ? medal.short : ""}`
                     : u.formula;
                 return `
-                    <div class="unit-row" onclick="openUnitDetail(${u.id})">
+                    <div class="unit-row" style="animation-delay:${Math.min(i * 35, 240)}ms" onclick="openUnitDetail(${u.id})">
                         <div class="unit-row-left">
                             <span class="unit-num">${i + 1}</span>
                             <div>
@@ -2215,8 +2413,8 @@
         }
 
         function switchLearnSub(sub) {
-            const map = { lessons: "subLessons", games: "subGames", homework: "subHomework" };
-            const btnMap = { lessons: "subLessonsBtn", games: "subGamesBtn", homework: "subHomeworkBtn" };
+            const map = { lessons: "subLessons", homework: "subHomework" };
+            const btnMap = { lessons: "subLessonsBtn", homework: "subHomeworkBtn" };
             Object.keys(map).forEach(k => {
                 document.getElementById(map[k]).style.display = k === sub ? "block" : "none";
                 document.getElementById(btnMap[k]).classList.toggle("active", k === sub);
@@ -2273,71 +2471,11 @@
             msg.style.color = "#15803d";
         }
 
-        const WORD_MATCH_PAIRS = [
-            { en: "apple", uz: "olma" },
-            { en: "book", uz: "kitob" },
-            { en: "ten", uz: "o'n" },
-            { en: "hello", uz: "salom" },
-            { en: "name", uz: "ism" },
-            { en: "sound", uz: "tovush" }
-        ];
-        let selectedEnWord = null, selectedUzWord = null, matchedCount = 0, shuffledUzWords = [];
-
-        function initWordMatchGame() {
-            selectedEnWord = null;
-            selectedUzWord = null;
-            matchedCount = 0;
-            shuffledUzWords = WORD_MATCH_PAIRS.map(p => p.uz).slice().sort(() => Math.random() - 0.5);
-            document.getElementById("matchScoreText").textContent = `Ball: 0 / ${WORD_MATCH_PAIRS.length}`;
-            document.getElementById("matchFeedback").textContent = "";
-            document.getElementById("matchGrid").innerHTML = `
-                <div>${WORD_MATCH_PAIRS.map(p => `<button type="button" class="match-tile" data-en="${p.en}" onclick="selectEnTile('${p.en}', this)">${p.en}</button>`).join("")}</div>
-                <div>${shuffledUzWords.map(uz => `<button type="button" class="match-tile" data-uz="${uz}" onclick="selectUzTile('${uz.replace(/'/g, "\\'")}', this)">${uz}</button>`).join("")}</div>
-            `;
-        }
-
-        function selectEnTile(en, btn) {
-            if (btn.classList.contains("matched")) return;
-            document.querySelectorAll("[data-en]").forEach(b => b.classList.remove("selected"));
-            btn.classList.add("selected");
-            selectedEnWord = en;
-            evaluateWordPair();
-        }
-
-        function selectUzTile(uz, btn) {
-            if (btn.classList.contains("matched")) return;
-            document.querySelectorAll("[data-uz]").forEach(b => b.classList.remove("selected"));
-            btn.classList.add("selected");
-            selectedUzWord = uz;
-            evaluateWordPair();
-        }
-
-        function evaluateWordPair() {
-            if (!selectedEnWord || !selectedUzWord) return;
-            const pair = WORD_MATCH_PAIRS.find(p => p.en === selectedEnWord);
-            const fb = document.getElementById("matchFeedback");
-            const enBtn = document.querySelector(`[data-en="${selectedEnWord}"]`);
-            const uzBtn = Array.from(document.querySelectorAll("[data-uz]")).find(b => b.dataset.uz === selectedUzWord);
-            if (pair && pair.uz === selectedUzWord) {
-                [enBtn, uzBtn].forEach(b => { b.classList.remove("selected"); b.classList.add("matched"); b.disabled = true; });
-                matchedCount += 1;
-                document.getElementById("matchScoreText").textContent = `Ball: ${matchedCount} / ${WORD_MATCH_PAIRS.length}`;
-                fb.textContent = `To'g'ri: ${pair.en} — ${pair.uz}`;
-                fb.style.color = "#15803d";
-            } else {
-                fb.textContent = "Mos kelmadi, qayta urinib ko'ring.";
-                fb.style.color = "#dc2626";
-                setTimeout(() => { [enBtn, uzBtn].forEach(b => b && b.classList.remove("selected")); }, 350);
-            }
-            selectedEnWord = null;
-            selectedUzWord = null;
-        }
-
         (function initApp() {
+            initMotionState();
             initWinterSnow();
             const user = getCurrentUsername();
             if (user) openWorkspace(user); else lockWorkspace();
-            initWordMatchGame();
             renderAllLevelSummaries();
         })();
     </script>
