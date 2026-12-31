@@ -2532,8 +2532,15 @@
         const SUPABASE_KEY_KEY = "abdullajons_supabase_key_v1";
         const CLOUD_DB_URL_KEY = "abdullajons_cloud_db_url_v1";
 
+        function normalizeSupabaseBaseUrl(raw) {
+            return (raw || "")
+                .trim()
+                .replace(/\/rest\/v1\/?$/i, "")
+                .replace(/\/+$/, "");
+        }
+
         function getSupabaseConfig() {
-            const url = (localStorage.getItem(SUPABASE_URL_KEY) || "").trim().replace(/\/+$/, "");
+            const url = normalizeSupabaseBaseUrl(localStorage.getItem(SUPABASE_URL_KEY) || "");
             const key = (localStorage.getItem(SUPABASE_KEY_KEY) || "").trim();
             return { url, key };
         }
@@ -2566,7 +2573,7 @@
             const urlInput = document.getElementById("supabaseUrlInput");
             const keyInput = document.getElementById("supabaseKeyInput");
             const msg = document.getElementById("cloudDbMsg");
-            const rawUrl = (urlInput ? urlInput.value : "").trim().replace(/\/+$/, "");
+            const rawUrl = normalizeSupabaseBaseUrl(urlInput ? urlInput.value : "");
             const rawKey = (keyInput ? keyInput.value : "").trim();
 
             if (!rawUrl || !/^https?:\/\//i.test(rawUrl)) {
