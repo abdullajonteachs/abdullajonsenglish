@@ -11,11 +11,68 @@
             padding: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
         body {
-            background-color: #f9f8f4;
+            background: linear-gradient(180deg, #f4f8fc 0%, #f9f8f4 42%, #f5f7fa 100%);
             color: #1f2937;
-            line-height: 1.55;
+            line-height: 1.5;
             min-height: 100vh;
+        }
+        .topbar-inner, .page-wrap, .panel-card, .hero-banner, .unit-row, .quiz-card {
+            min-width: 0;
+            max-width: 100%;
+        }
+        @media (max-width: 640px) {
+            .topbar-inner { padding: 0 12px; gap: 8px; }
+            .nav-left { gap: 10px; }
+            .brand-link span { font-size: 0.95rem; }
+            .top-tab-btn { padding: 6px 10px; font-size: 0.86rem; }
+            .page-wrap { padding: 14px 12px 44px; }
+            .hero-banner { padding: 18px 16px; border-radius: 14px; }
+            .hero-banner h1 { font-size: 1.45rem; }
+            .panel-card { padding: 14px 14px; border-radius: 12px; }
+            .unit-row { padding: 12px 14px; gap: 10px; }
+            .unit-row-left { gap: 10px; }
+            .subnav-btn { padding: 8px 12px; font-size: 0.86rem; }
+        }
+        .winter-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            color: #ffffff;
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .snow-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 50;
+            overflow: hidden;
+        }
+        .snow-layer.hidden-snow {
+            display: none;
+        }
+        .snowflake {
+            position: absolute;
+            top: -12px;
+            color: rgba(255, 255, 255, 0.88);
+            text-shadow: 0 1px 3px rgba(15, 23, 42, 0.18);
+            user-select: none;
+            animation: snowFall linear infinite;
+        }
+        @keyframes snowFall {
+            0% { transform: translateY(-16px) translateX(0px); opacity: 0.9; }
+            50% { transform: translateY(50vh) translateX(14px); opacity: 1; }
+            100% { transform: translateY(105vh) translateX(-10px); opacity: 0.25; }
         }
 
         /* Top Navbar (rasmdagidek yengil, toza uslub) */
@@ -682,6 +739,7 @@
     </style>
 </head>
 <body>
+    <div id="snowLayer" class="snow-layer" aria-hidden="true"></div>
 
     <!-- AUTH SCREEN (Har safar kirganda login/parol so'raydi) -->
     <div id="authGate" class="auth-gate">
@@ -728,7 +786,7 @@
             <form id="gateRegisterForm" class="auth-form" onsubmit="handleGateRegister(event)">
                 <div class="field-group">
                     <label for="gateCode">Access Code</label>
-                    <input type="text" id="gateCode" required placeholder="Masalan: ENGWITA1211">
+                    <input type="text" id="gateCode" required>
                 </div>
                 <div class="field-group">
                     <label for="gateRegUser">Yangi Username</label>
@@ -800,11 +858,17 @@
             <div id="subLessons" class="learn-subview">
                 <div class="hero-banner">
                     <div class="hero-top">
-                        <span class="hero-tag">Abdullajon's English</span>
-                        <span class="hero-status"><span class="status-dot"></span> Active course</span>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                            <span class="hero-tag">Abdullajon's English</span>
+                            <span class="hero-tag">❄️ Qish &amp; Yangi Yil 2027</span>
+                        </div>
+                        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+                            <button type="button" id="snowToggleBtn" class="winter-pill" onclick="toggleSnowEffect()">❄️ Qor: Yonilgan</button>
+                            <span class="hero-status"><span class="status-dot"></span> Active course</span>
+                        </div>
                     </div>
                     <h1>5 ta asosiy Grammar Unit</h1>
-                    <p>Present continuous, Present simple va Past simple mavzulari · O'zbekcha tushuntirish va misollar</p>
+                    <p>🎄 Yangi yil muborak! · Present continuous, Present simple va Past simple · Ixcham va qulay darslar</p>
                 </div>
 
                 <div class="panel-card">
@@ -860,7 +924,7 @@
                                 <option value="600">10 daqiqa</option>
                             </select>
                             <button type="button" id="startQuizBtn" class="primary-btn" onclick="startTimedQuiz()">Testni boshlash</button>
-                            <button type="button" id="finishQuizBtn" class="filter-pill" onclick="finishQuizSession(false)" style="display:none;">Yakunlash</button>
+                            
                         </div>
                     </div>
 
@@ -1065,33 +1129,109 @@
         <section id="adminView" class="view-section">
             <div class="hero-banner">
                 <div class="hero-top">
-                    <span class="hero-tag">Teacher Dashboard</span>
-                    <span class="hero-status"><span class="status-dot"></span> Students &amp; Results</span>
+                    <span class="hero-tag">❄️ Yangi Yil 2027 · Ustoz</span>
+                    <span class="hero-status"><span class="status-dot"></span> Admin</span>
                 </div>
                 <h1>Ustoz paneli</h1>
-                <p>O'quvchilar ro'yxati, faolligi va test natijalari</p>
+                <p>Yangi lesson qo'shish, darsga videodars yuklash va yangi quiz yaratish</p>
             </div>
 
-            <div class="panel-card" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                    <button type="button" id="adminFilterAllBtn" class="filter-pill active" onclick="setAdminResultFilter('all')">Barcha natijalar</button>
-                    <button type="button" id="adminFilterAllUnitsBtn" class="filter-pill" onclick="setAdminResultFilter('all_units')">Barcha Unitlar</button>
-                    <button type="button" id="adminFilterRetryBtn" class="filter-pill" onclick="setAdminResultFilter('retry')">Xato savollar mashqi</button>
+            <div class="me-grid">
+                <div class="panel-card">
+                    <h3 style="margin-bottom:12px; color:#111827;">➕ Yangi Lesson qo'shish</h3>
+                    <form onsubmit="handleAddCustomLesson(event)">
+                        <div class="field-group">
+                            <label for="newLessonTitle">Lesson nomi</label>
+                            <input type="text" id="newLessonTitle" required placeholder="Masalan: Present Perfect (I have done)">
+                        </div>
+                        <div class="field-group">
+                            <label for="newLessonFormula">Formula</label>
+                            <input type="text" id="newLessonFormula" required placeholder="Masalan: have / has + V3">
+                        </div>
+                        <div class="field-group">
+                            <label for="newLessonRule">Qoida (tushuntirish)</label>
+                            <input type="text" id="newLessonRule" required placeholder="Qisqacha qoida">
+                        </div>
+                        <div class="field-group">
+                            <label for="newLessonExamples">Misollar (har birini yangi qator yoki ; bilan ajrating)</label>
+                            <input type="text" id="newLessonExamples" placeholder="I have finished my work.; She has visited London.">
+                        </div>
+                        <div class="field-group">
+                            <label for="newLessonVideoUrl">Videodars havolasi (ixtiyoriy, YouTube yoki video link)</label>
+                            <input type="text" id="newLessonVideoUrl" placeholder="https://www.youtube.com/watch?v=... yoki .mp4 link">
+                        </div>
+                        <button type="submit" class="primary-btn">Lesson qo'shish</button>
+                    </form>
+                    <div id="addLessonMsg" class="status-text"></div>
                 </div>
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                    <button type="button" class="filter-pill" onclick="exportAdminResultsJson()">JSON yuklab olish</button>
-                    <button type="button" class="primary-btn" onclick="renderAdminDashboard()">Yangilash</button>
+
+                <div class="panel-card">
+                    <h3 style="margin-bottom:12px; color:#111827;">🎬 Videodars yuklash (Lessons bo'limiga)</h3>
+                    <form onsubmit="handleUploadLessonVideo(event)">
+                        <div class="field-group">
+                            <label for="videoTargetUnitSelect">Qaysi Lesson ga yuklansin?</label>
+                            <select id="videoTargetUnitSelect" style="width:100%; padding:10px 12px; border:1px solid #d1d5db; border-radius:10px; background:#fff; font-size:0.95rem;"></select>
+                        </div>
+                        <div class="field-group">
+                            <label for="videoLessonTitleInput">Video sarlavhasi</label>
+                            <input type="text" id="videoLessonTitleInput" placeholder="Masalan: Unit 1 tushuntirish videosi">
+                        </div>
+                        <div class="field-group">
+                            <label for="videoUrlInput">YouTube / Video havolasi</label>
+                            <input type="text" id="videoUrlInput" placeholder="https://youtu.be/... yoki https://.../video.mp4">
+                        </div>
+                        <div class="field-group">
+                            <label for="videoFileInput">Yoki qurilmadan video fayl tanlang</label>
+                            <input type="file" id="videoFileInput" accept="video/*">
+                        </div>
+                        <button type="submit" class="primary-btn">Videodarsni biriktirish</button>
+                    </form>
+                    <div id="uploadVideoMsg" class="status-text"></div>
                 </div>
             </div>
 
             <div class="panel-card">
-                <h3 style="margin-bottom:10px; color:#111827;">O'quvchilar va bajarilgan darslar</h3>
-                <div id="adminStudentsBox" style="overflow-x:auto;"></div>
-            </div>
-
-            <div class="panel-card">
-                <h3 style="margin-bottom:10px; color:#111827;">Test natijalari</h3>
-                <div id="adminResultsBox" style="overflow-x:auto;"></div>
+                <h3 style="margin-bottom:12px; color:#111827;">✅ Yangi Quiz savol qo'shish</h3>
+                <form onsubmit="handleAddCustomQuiz(event)">
+                    <div class="me-grid">
+                        <div class="field-group">
+                            <label for="newQuizUnitSelect">Unitni tanlang</label>
+                            <select id="newQuizUnitSelect" style="width:100%; padding:10px 12px; border:1px solid #d1d5db; border-radius:10px; background:#fff; font-size:0.95rem;"></select>
+                        </div>
+                        <div class="field-group">
+                            <label for="newQuizCorrectSelect">To'g'ri javob</label>
+                            <select id="newQuizCorrectSelect" style="width:100%; padding:10px 12px; border:1px solid #d1d5db; border-radius:10px; background:#fff; font-size:0.95rem;">
+                                <option value="0">A variant</option>
+                                <option value="1">B variant</option>
+                                <option value="2">C variant</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label for="newQuizPrompt">Savol matni</label>
+                        <input type="text" id="newQuizPrompt" required placeholder="Masalan: They ______ to Tashkent yesterday.">
+                    </div>
+                    <div class="me-grid">
+                        <div class="field-group">
+                            <label for="newQuizOptA">A variant</label>
+                            <input type="text" id="newQuizOptA" required placeholder="go">
+                        </div>
+                        <div class="field-group">
+                            <label for="newQuizOptB">B variant</label>
+                            <input type="text" id="newQuizOptB" required placeholder="went">
+                        </div>
+                        <div class="field-group">
+                            <label for="newQuizOptC">C variant</label>
+                            <input type="text" id="newQuizOptC" required placeholder="going">
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <label for="newQuizExplain">Izoh (ixtiyoriy)</label>
+                        <input type="text" id="newQuizExplain" placeholder="Qisqacha tushuntirish">
+                    </div>
+                    <button type="submit" class="primary-btn">Quiz savol qo'shish</button>
+                </form>
+                <div id="addQuizMsg" class="status-text"></div>
             </div>
         </section>
 
@@ -1109,9 +1249,43 @@
 
         const USERS_STORAGE_KEY = "abdullajons_users_v3";
         const SESSION_STORAGE_KEY = "abdullajons_session_v3";
-        const RESULTS_STORAGE_KEY = "abdullajons_quiz_results_v2";
-        const TEACHER_USER = "abdullajons_admin";
-        const TEACHER_ACCESS_CODE = "ABDULLAJON-ADMIN-991";
+        const SNOW_STORAGE_KEY = "abdullajons_snow_enabled_v1";
+        const TEACHER_USER = "abdullajon_admin";
+        const TEACHER_ACCESS_CODE = "ABDULLAJON-TEACHER-2027";
+
+        function initWinterSnow() {
+            const layer = document.getElementById("snowLayer");
+            if (!layer) return;
+            layer.innerHTML = "";
+            const flakes = ["❄", "❅", "❆", "•"];
+            for (let i = 0; i < 22; i++) {
+                const el = document.createElement("span");
+                el.className = "snowflake";
+                el.textContent = flakes[i % flakes.length];
+                el.style.left = `${Math.round((i * 4.7) % 98)}%`;
+                el.style.fontSize = `${10 + (i % 4) * 4}px`;
+                el.style.animationDuration = `${8 + (i % 6) * 2.2}s`;
+                el.style.animationDelay = `${-((i % 7) * 1.4)}s`;
+                layer.appendChild(el);
+            }
+            const saved = localStorage.getItem(SNOW_STORAGE_KEY);
+            const enabled = saved === null ? true : saved === "true";
+            applySnowState(enabled);
+        }
+
+        function applySnowState(enabled) {
+            const layer = document.getElementById("snowLayer");
+            const btn = document.getElementById("snowToggleBtn");
+            if (layer) layer.classList.toggle("hidden-snow", !enabled);
+            if (btn) btn.textContent = enabled ? "❄️ Qor: Yonilgan" : "❄️ Qor: O'chiq";
+            localStorage.setItem(SNOW_STORAGE_KEY, String(enabled));
+        }
+
+        function toggleSnowEffect() {
+            const current = localStorage.getItem(SNOW_STORAGE_KEY);
+            const isOn = current === null ? true : current === "true";
+            applySnowState(!isOn);
+        }
 
         const UNITS_DATA = [
             {
@@ -1176,8 +1350,217 @@
             }
         ];
 
+        const CUSTOM_UNITS_KEY = "abdullajons_custom_units_v1";
+        const CUSTOM_QUIZZES_KEY = "abdullajons_custom_quizzes_v1";
         let currentUnitFilter = "all";
         let selectedUnitId = null;
+
+        function getCustomUnits() {
+            try {
+                return JSON.parse(localStorage.getItem(CUSTOM_UNITS_KEY) || "[]");
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveCustomUnits(list) {
+            localStorage.setItem(CUSTOM_UNITS_KEY, JSON.stringify(list));
+        }
+
+        function getAllUnits() {
+            return [...UNITS_DATA, ...getCustomUnits()];
+        }
+
+        function getCustomQuizzes() {
+            try {
+                return JSON.parse(localStorage.getItem(CUSTOM_QUIZZES_KEY) || "[]");
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveCustomQuizzes(list) {
+            localStorage.setItem(CUSTOM_QUIZZES_KEY, JSON.stringify(list));
+        }
+
+        function getAllQuizBank() {
+            return [...QUIZ_BANK, ...getCustomQuizzes()];
+        }
+
+        function toEmbedVideoUrl(rawUrl) {
+            const url = (rawUrl || "").trim();
+            if (!url) return "";
+            const ytWatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+            if (ytWatch) {
+                return `https://www.youtube.com/embed/${ytWatch[1]}`;
+            }
+            const ytEmbed = url.match(/youtube\.com\/embed\/([A-Za-z0-9_-]{6,})/);
+            if (ytEmbed) {
+                return `https://www.youtube.com/embed/${ytEmbed[1]}`;
+            }
+            return url;
+        }
+
+        function isDirectVideoFile(url) {
+            return /\.(mp4|webm|ogg)(\?.*)?$/i.test(url || "") || (url || "").startsWith("data:video/");
+        }
+
+        function renderLessonVideoBlock(unit) {
+            const raw = (unit.videoUrl || "").trim();
+            if (!raw) return "";
+            const title = unit.videoTitle || `Unit ${unit.id} videodars`;
+            if (isDirectVideoFile(raw)) {
+                return `
+                    <div style="margin-top:14px; padding-top:12px; border-top:1px solid #f1efe8;">
+                        <div style="font-weight:800; color:#111827; margin-bottom:8px;">🎬 ${title}</div>
+                        <video controls src="${raw}" style="width:100%; max-height:340px; border-radius:12px; background:#000;"></video>
+                    </div>
+                `;
+            }
+            const embed = toEmbedVideoUrl(raw);
+            return `
+                <div style="margin-top:14px; padding-top:12px; border-top:1px solid #f1efe8;">
+                    <div style="font-weight:800; color:#111827; margin-bottom:8px;">🎬 ${title}</div>
+                    <iframe src="${embed}" style="width:100%; height:280px; border:none; border-radius:12px;" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+            `;
+        }
+
+        function populateAdminUnitSelects() {
+            const units = getAllUnits();
+            const vSel = document.getElementById("videoTargetUnitSelect");
+            const qSel = document.getElementById("newQuizUnitSelect");
+            if (vSel) {
+                vSel.innerHTML = units.map(u => `<option value="${u.id}">Unit ${u.id}: ${u.title}</option>`).join("");
+            }
+            if (qSel) {
+                qSel.innerHTML = units.map(u => `<option value="u${u.id}">Unit ${u.id}: ${u.title}</option>`).join("");
+            }
+        }
+
+        function handleAddCustomLesson(event) {
+            event.preventDefault();
+            const msg = document.getElementById("addLessonMsg");
+            const title = document.getElementById("newLessonTitle").value.trim();
+            const formula = document.getElementById("newLessonFormula").value.trim();
+            const rule = document.getElementById("newLessonRule").value.trim();
+            const exRaw = document.getElementById("newLessonExamples").value.trim();
+            const videoUrl = document.getElementById("newLessonVideoUrl").value.trim();
+
+            if (!title || !formula || !rule) return;
+
+            const allUnits = getAllUnits();
+            const maxId = allUnits.reduce((m, u) => Math.max(m, Number(u.id) || 0), 0);
+            const examples = exRaw
+                ? exRaw.split(/\n|;/).map(s => s.trim()).filter(Boolean)
+                : [`${title} (${formula})`];
+
+            const newUnit = {
+                id: maxId + 1,
+                title,
+                formula,
+                rule,
+                badge: "Yangi dars",
+                examples,
+                videoUrl,
+                videoTitle: `${title} — Videodars`
+            };
+
+            const customList = getCustomUnits();
+            customList.push(newUnit);
+            saveCustomUnits(customList);
+
+            event.target.reset();
+            renderUnits();
+            populateAdminUnitSelects();
+            msg.textContent = `Unit ${newUnit.id} qo'shildi.`;
+            msg.style.color = "#15803d";
+        }
+
+        function handleUploadLessonVideo(event) {
+            event.preventDefault();
+            const msg = document.getElementById("uploadVideoMsg");
+            const unitId = Number(document.getElementById("videoTargetUnitSelect").value);
+            const videoTitle = document.getElementById("videoLessonTitleInput").value.trim() || `Unit ${unitId} videodars`;
+            const urlInput = document.getElementById("videoUrlInput").value.trim();
+            const fileInput = document.getElementById("videoFileInput");
+            const file = fileInput && fileInput.files && fileInput.files[0];
+
+            const applyToUnit = (finalUrl) => {
+                if (!finalUrl) {
+                    msg.textContent = "Video havolasi kiriting yoki video fayl tanlang.";
+                    msg.style.color = "#dc2626";
+                    return;
+                }
+                const baseIdx = UNITS_DATA.findIndex(u => u.id === unitId);
+                if (baseIdx !== -1) {
+                    UNITS_DATA[baseIdx].videoUrl = finalUrl;
+                    UNITS_DATA[baseIdx].videoTitle = videoTitle;
+                } else {
+                    const customList = getCustomUnits();
+                    const cIdx = customList.findIndex(u => Number(u.id) === unitId);
+                    if (cIdx !== -1) {
+                        customList[cIdx].videoUrl = finalUrl;
+                        customList[cIdx].videoTitle = videoTitle;
+                        saveCustomUnits(customList);
+                    }
+                }
+                if (selectedUnitId === unitId) {
+                    openUnitDetail(unitId);
+                }
+                msg.textContent = `Videodars Unit ${unitId} ga biriktirildi.`;
+                msg.style.color = "#15803d";
+            };
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = () => applyToUnit(String(reader.result || ""));
+                reader.readAsDataURL(file);
+            } else {
+                applyToUnit(urlInput);
+            }
+        }
+
+        function handleAddCustomQuiz(event) {
+            event.preventDefault();
+            const msg = document.getElementById("addQuizMsg");
+            const unitKey = document.getElementById("newQuizUnitSelect").value;
+            const correctIdx = Number(document.getElementById("newQuizCorrectSelect").value) || 0;
+            const promptText = document.getElementById("newQuizPrompt").value.trim();
+            const optA = document.getElementById("newQuizOptA").value.trim();
+            const optB = document.getElementById("newQuizOptB").value.trim();
+            const optC = document.getElementById("newQuizOptC").value.trim();
+            const explain = document.getElementById("newQuizExplain").value.trim() || "Ustoz qo'shgan test savoli.";
+
+            if (!promptText || !optA || !optB || !optC) return;
+
+            const unitNum = Number(unitKey.replace(/^u/, ""));
+            const unitObj = getAllUnits().find(u => Number(u.id) === unitNum);
+            const unitLabel = unitObj ? `Unit ${unitObj.id}: ${unitObj.title}` : unitKey.toUpperCase();
+            const existingCount = getAllQuizBank().filter(q => q.unit === unitKey).length;
+
+            const newQ = {
+                id: `${unitKey}_custom_${Date.now()}`,
+                unit: unitKey,
+                unitLabel,
+                prompt: `${existingCount + 1}. ${promptText}`,
+                options: [`A) ${optA}`, `B) ${optB}`, `C) ${optC}`],
+                correctIdx,
+                explain
+            };
+
+            const customQ = getCustomQuizzes();
+            customQ.push(newQ);
+            saveCustomQuizzes(customQ);
+
+            event.target.reset();
+            populateAdminUnitSelects();
+            if (!quizRunning) {
+                preparePreviewQuestions();
+            }
+            msg.textContent = `${unitLabel} bo'limiga yangi savol qo'shildi.`;
+            msg.style.color = "#15803d";
+        }
 
         function getUsers() {
             try {
@@ -1239,16 +1622,7 @@
             return clean === TEACHER_USER && Boolean(users[clean] && users[clean].role === "teacher");
         }
 
-        function recordUserLogin(username) {
-            const users = getUsers();
-            if (!users[username]) return;
-            users[username].lastLogin = new Date().toLocaleString("uz-UZ");
-            users[username].loginCount = (users[username].loginCount || 0) + 1;
-            saveUsers(users);
-        }
-
         function openWorkspace(username) {
-            recordUserLogin(username);
             document.getElementById("authGate").classList.add("hidden");
             const teacherMode = isTeacherAccount(username);
             document.getElementById("navUsername").textContent = teacherMode ? `${username} (Ustoz)` : username;
@@ -1258,9 +1632,7 @@
                 switchTopTab("learn");
             }
             renderUnits();
-            if (teacherMode) {
-                renderAdminDashboard();
-            }
+            populateAdminUnitSelects();
         }
 
         function lockWorkspace() {
@@ -1310,11 +1682,8 @@
 
             users[username] = {
                 passwordHash: hashPassword(password),
-                accessCode: isTeacherCode ? "PROTECTED" : code,
                 role: isTeacherCode ? "teacher" : "student",
-                completedUnits: [],
-                lastLogin: new Date().toLocaleString("uz-UZ"),
-                loginCount: 1
+                completedUnits: []
             };
             saveUsers(users);
             localStorage.setItem(SESSION_STORAGE_KEY, username);
@@ -1353,9 +1722,6 @@
             document.getElementById("learnView").classList.toggle("active", tab === "learn");
             document.getElementById("meView").classList.toggle("active", tab === "me");
             document.getElementById("adminView").classList.toggle("active", tab === "admin");
-            if (tab === "admin") {
-                renderAdminDashboard();
-            }
         }
 
         function switchLearnSub(sub) {
@@ -1415,7 +1781,7 @@
 
         function openUnitDetail(unitId) {
             selectedUnitId = unitId;
-            const unit = UNITS_DATA.find(u => u.id === unitId);
+            const unit = getAllUnits().find(u => Number(u.id) === Number(unitId));
             if (!unit) return;
             const isDone = getCompletedUnits().includes(unitId);
             const box = document.getElementById("lessonDetailBox");
@@ -1433,18 +1799,23 @@
                 <ul class="example-list">
                     ${unit.examples.map(ex => `<li>${ex}</li>`).join("")}
                 </ul>
+                ${renderLessonVideoBlock(unit)}
             `;
         }
 
         function renderUnits() {
+            const allUnits = getAllUnits();
             const doneList = getCompletedUnits();
-            const total = UNITS_DATA.length;
-            const doneCount = doneList.length;
+            const total = allUnits.length;
+            const doneCount = doneList.filter(id => allUnits.some(u => Number(u.id) === Number(id))).length;
 
             document.getElementById("lessonProgressText").textContent = `${doneCount} / ${total} done`;
-            document.getElementById("lessonProgressBar").style.width = `${Math.round((doneCount / total) * 100)}%`;
+            document.getElementById("lessonProgressBar").style.width = `${Math.round((doneCount / Math.max(1, total)) * 100)}%`;
 
-            const filtered = UNITS_DATA.filter(u => {
+            const filterBtnAll = document.getElementById("filterAll");
+            if (filterBtnAll) filterBtnAll.textContent = `All (${total})`;
+
+            const filtered = allUnits.filter(u => {
                 const isDone = doneList.includes(u.id);
                 if (currentUnitFilter === "done") return isDone;
                 if (currentUnitFilter === "not_done") return !isDone;
@@ -1475,13 +1846,6 @@
                     </div>
                 `;
             }).join("");
-        }
-
-        function checkAnswer(questionId, isCorrect, message) {
-            const box = document.getElementById(questionId);
-            const msg = box.querySelector(".quiz-msg");
-            msg.textContent = message;
-            msg.style.color = isCorrect ? "#15803d" : "#dc2626";
         }
 
         function showLevel(levelId, btnEl) {
@@ -1624,9 +1988,10 @@
         function preparePreviewQuestions() {
             isRetryRound = false;
             quizAnswers = {};
+            const bank = getAllQuizBank();
             activeQuizQuestions = quizScope === "all"
-                ? QUIZ_BANK.slice()
-                : QUIZ_BANK.filter(q => q.unit === quizScope);
+                ? bank.slice()
+                : bank.filter(q => q.unit === quizScope);
             document.getElementById("quizSummaryBox").style.display = "none";
             renderQuizQuestions(false);
             updateQuizCounter();
@@ -1636,16 +2001,16 @@
             clearInterval(quizTimerInterval);
             isRetryRound = false;
             quizAnswers = {};
+            const bank = getAllQuizBank();
             activeQuizQuestions = quizScope === "all"
-                ? QUIZ_BANK.slice()
-                : QUIZ_BANK.filter(q => q.unit === quizScope);
+                ? bank.slice()
+                : bank.filter(q => q.unit === quizScope);
 
             const sec = parseInt(document.getElementById("quizDurationSelect").value, 10) || 300;
             quizSecondsLeft = sec;
             quizRunning = true;
 
             document.getElementById("startQuizBtn").style.display = "none";
-            document.getElementById("finishQuizBtn").style.display = "inline-block";
             document.getElementById("quizDurationSelect").disabled = true;
             document.getElementById("quizLiveBar").style.display = "flex";
             document.getElementById("quizSessionLabel").textContent = "Asosiy vaqtli test (1-urinish qulflanadi)";
@@ -1751,6 +2116,13 @@
                 html += `</div>`;
             });
 
+            if (quizRunning && activeQuizQuestions.length > 0) {
+                html += `
+                    <div style="margin-top:16px; display:flex; justify-content:flex-end;">
+                        <button type="button" id="finishQuizBtn" class="primary-btn" onclick="finishQuizSession(false)">Yakunlash</button>
+                    </div>
+                `;
+            }
             container.innerHTML = html;
         }
 
@@ -1774,7 +2146,6 @@
             clearInterval(quizTimerInterval);
             quizRunning = false;
             document.getElementById("startQuizBtn").style.display = "inline-block";
-            document.getElementById("finishQuizBtn").style.display = "none";
             document.getElementById("quizDurationSelect").disabled = false;
 
             renderQuizQuestions(false);
@@ -1811,147 +2182,11 @@
                 wrongHtml = `<div style="margin-top:10px; font-weight:700; color:#15803d;">Ajoyib! Barcha savollarni to'g'ri topdingiz!</div>`;
             }
 
-            saveQuizResultRecord({
-                username: getCurrentUsername() || "mehmon",
-                scope: quizScope,
-                mode: isRetryRound ? "retry" : "main",
-                timedOut: Boolean(timedOut),
-                score: correctCount,
-                total: activeQuizQuestions.length,
-                wrongQuestions: wrongList.map(item => item.q.prompt),
-                timestamp: new Date().toLocaleString("uz-UZ")
-            });
-
             summaryBox.innerHTML = `
                 <h3 style="color:#111827; margin-bottom:6px;">${timedOut ? "Vaqt tugadi — Test yakunlandi" : (isRetryRound ? "Xato savollar mashqi yakunlandi" : "Test yakunlandi")}</h3>
                 <p style="font-weight:700; color:#374151;">Natija: <strong>${correctCount} / ${activeQuizQuestions.length}</strong> to'g'ri javob</p>
                 ${wrongHtml}
             `;
-        }
-
-        let adminResultFilter = "all";
-
-        function getQuizResults() {
-            try {
-                return JSON.parse(localStorage.getItem(RESULTS_STORAGE_KEY) || "[]");
-            } catch (e) {
-                return [];
-            }
-        }
-
-        function saveQuizResultRecord(record) {
-            const list = getQuizResults();
-            list.unshift(record);
-            localStorage.setItem(RESULTS_STORAGE_KEY, JSON.stringify(list));
-            if (isTeacherAccount(getCurrentUsername())) {
-                renderAdminDashboard();
-            }
-        }
-
-        function setAdminResultFilter(f) {
-            adminResultFilter = f;
-            document.getElementById("adminFilterAllBtn").classList.toggle("active", f === "all");
-            document.getElementById("adminFilterAllUnitsBtn").classList.toggle("active", f === "all_units");
-            document.getElementById("adminFilterRetryBtn").classList.toggle("active", f === "retry");
-            renderAdminDashboard();
-        }
-
-        function renderAdminDashboard() {
-            const studentsBox = document.getElementById("adminStudentsBox");
-            const resultsBox = document.getElementById("adminResultsBox");
-            if (!studentsBox || !resultsBox) return;
-
-            const users = getUsers();
-            const studentEntries = Object.entries(users).filter(([, info]) => info.role !== "teacher");
-
-            if (!studentEntries.length) {
-                studentsBox.innerHTML = `<p style="color:#6b7280; font-size:0.9rem;">Hali o'quvchi akkountlari ro'yxatdan o'tmagan.</p>`;
-            } else {
-                studentsBox.innerHTML = `
-                    <table class="admin-table">
-                        <thead>
-                            <tr>
-                                <th>O'quvchi</th>
-                                <th>Kod</th>
-                                <th>Bajarilgan Unitlar</th>
-                                <th>Kirishlar soni</th>
-                                <th>Oxirgi kirish</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${studentEntries.map(([uname, info]) => {
-                                const doneUnits = (info.completedUnits || []).length;
-                                return `
-                                    <tr>
-                                        <td><strong>${uname}</strong></td>
-                                        <td>${info.accessCode || "-"}</td>
-                                        <td>${doneUnits} / 5</td>
-                                        <td>${info.loginCount || 1}</td>
-                                        <td>${info.lastLogin || "-"}</td>
-                                    </tr>
-                                `;
-                            }).join("")}
-                        </tbody>
-                    </table>
-                `;
-            }
-
-            const allResults = getQuizResults();
-            const filtered = allResults.filter(r => {
-                if (adminResultFilter === "all_units") return r.scope === "all" && r.mode !== "retry";
-                if (adminResultFilter === "retry") return r.mode === "retry";
-                return true;
-            });
-
-            if (!filtered.length) {
-                resultsBox.innerHTML = `<p style="color:#6b7280; font-size:0.9rem;">Tanlangan filtr bo'yicha test natijalari yo'q.</p>`;
-            } else {
-                resultsBox.innerHTML = `
-                    <table class="admin-table">
-                        <thead>
-                            <tr>
-                                <th>O'quvchi</th>
-                                <th>Bo'lim / Rejim</th>
-                                <th>Natija</th>
-                                <th>Xato savollar</th>
-                                <th>Sana / Vaqt</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            ${filtered.map(r => {
-                                const modeLabel = r.mode === "retry" ? "Xato mashqi" : (r.scope === "all" ? "Barcha Unitlar" : r.scope.toUpperCase());
-                                const wrongSummary = (r.wrongQuestions && r.wrongQuestions.length)
-                                    ? r.wrongQuestions.join("; ")
-                                    : "Xato yo'q";
-                                return `
-                                    <tr>
-                                        <td><strong>${r.username}</strong></td>
-                                        <td>${modeLabel}${r.timedOut ? " (Vaqt tugagan)" : ""}</td>
-                                        <td><strong>${r.score} / ${r.total}</strong></td>
-                                        <td>${wrongSummary}</td>
-                                        <td>${r.timestamp || "-"}</td>
-                                    </tr>
-                                `;
-                            }).join("")}
-                        </tbody>
-                    </table>
-                `;
-            }
-        }
-
-        function exportAdminResultsJson() {
-            const payload = {
-                exportedAt: new Date().toISOString(),
-                users: getUsers(),
-                results: getQuizResults()
-            };
-            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = "abdullajons-english-results.json";
-            a.click();
-            URL.revokeObjectURL(url);
         }
 
         const WORD_MATCH_PAIRS = [
@@ -2136,6 +2371,7 @@
         }
 
         (function initApp() {
+            initWinterSnow();
             const user = getCurrentUsername();
             if (user) {
                 openWorkspace(user);
@@ -2146,6 +2382,7 @@
             initWordMatchGame();
             renderScrambleWord();
             renderVerbRushItem();
+            populateAdminUnitSelects();
         })();
     </script>
 </body>
