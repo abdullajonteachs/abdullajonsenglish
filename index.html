@@ -106,17 +106,48 @@
             max-width: 100%;
         }
         @media (max-width: 640px) {
-            .topbar-inner { padding: 0 12px; gap: 8px; }
-            .nav-left { gap: 10px; }
-            .brand-link span { font-size: 0.95rem; }
-            .top-tab-btn { padding: 6px 10px; font-size: 0.86rem; }
-            .page-wrap { padding: 14px 12px 44px; }
-            .hero-banner { padding: 20px 16px; border-radius: 16px; }
-            .hero-banner h1 { font-size: 1.48rem; }
-            .panel-card { padding: 15px 14px; border-radius: 14px; }
-            .unit-row { padding: 13px 14px; gap: 10px; }
-            .unit-row-left { gap: 10px; }
-            .subnav-btn { padding: 8px 12px; font-size: 0.86rem; }
+            .topbar-inner {
+                height: auto;
+                min-height: 58px;
+                padding: 8px 12px;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+            .nav-left {
+                width: 100%;
+                justify-content: space-between;
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+            .nav-right {
+                width: 100%;
+                justify-content: space-between;
+                gap: 6px;
+                flex-wrap: wrap;
+                font-size: 0.82rem;
+            }
+            .brand-link span { font-size: 0.94rem; }
+            .logo-svg { width: 30px; height: 30px; }
+            .main-tabs { gap: 4px; }
+            .top-tab-btn { padding: 6px 10px; font-size: 0.84rem; }
+            .streak-badge, .user-display, .logout-link {
+                padding: 4px 9px;
+                font-size: 0.78rem;
+            }
+            .page-wrap { padding: 12px 12px 44px; }
+            .hero-banner { padding: 18px 16px; border-radius: 16px; }
+            .hero-banner h1 { font-size: 1.42rem; line-height: 1.2; }
+            .hero-top { gap: 8px; }
+            .winter-pill, .hero-tag, .hero-status {
+                font-size: 0.75rem;
+                padding: 4px 10px;
+            }
+            .panel-card { padding: 14px 13px; border-radius: 14px; }
+            .unit-row { padding: 13px 14px; gap: 10px; flex-wrap: wrap; }
+            .unit-row-left { gap: 10px; min-width: 0; }
+            .unit-row-right { width: 100%; justify-content: flex-end; }
+            .subnav-row { gap: 8px; }
+            .subnav-btn { padding: 8px 12px; font-size: 0.86rem; flex: 1 1 auto; justify-content: center; }
         }
         .winter-pill {
             display: inline-flex;
