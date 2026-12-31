@@ -485,7 +485,7 @@
                 </svg>
                 <div>
                     <h2>Abdullajon's English</h2>
-                    <p>Ingliz tili platformasi (A0 – B1)</p>
+                    <p>Ingliz tili platformasi (A0 – C1)</p>
                 </div>
             </div>
 
@@ -568,7 +568,7 @@
                     <div class="hero-top">
                         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
                             <span class="hero-tag">Faqat Ingliz Tili</span>
-                            <span class="hero-tag">A0 – B1 Yo'l xaritasi</span>
+                            <span class="hero-tag">A0 – C1 Yo'l xaritasi</span>
                         </div>
                         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
                             <button type="button" id="snowToggleBtn" class="winter-pill" onclick="toggleSnowEffect()">❄️ Qor: Yoniq</button>
@@ -576,7 +576,7 @@
                         </div>
                     </div>
                     <h1 id="currentLevelTitle">A0 — Starter (Noldan boshlash)</h1>
-                    <p id="currentLevelDesc">Darajani tanlang, Unit ichidagi video, qoida, so'zlar va mini-testni ketma-ket bajaring.</p>
+                    <p id="currentLevelDesc">Darajani tanlang, Unit ichidagi qoida, so'zlar va mini-testni ketma-ket bajaring.</p>
                 </div>
 
                 <!-- Daraja tanlash paneli -->
@@ -587,6 +587,8 @@
                         <button type="button" class="level-pill" data-level="A1" onclick="selectLevel('A1')">A1 · Beginner</button>
                         <button type="button" class="level-pill" data-level="A2" onclick="selectLevel('A2')">A2 · Elementary</button>
                         <button type="button" class="level-pill" data-level="B1" onclick="selectLevel('B1')">B1 · Intermediate</button>
+                        <button type="button" class="level-pill" data-level="B2" onclick="selectLevel('B2')">B2 · Upper-Intermediate</button>
+                        <button type="button" class="level-pill" data-level="C1" onclick="selectLevel('C1')">C1 · Advanced</button>
                     </div>
                 </div>
 
@@ -609,7 +611,7 @@
                 <!-- Unit ro'yxati -->
                 <div id="unitList" class="unit-list"></div>
 
-                <!-- Tanlangan Unit ichi: Video + Qoida + So'zlar + Mini-test -->
+                <!-- Tanlangan Unit ichi: Qoida + So'zlar + Mini-test -->
                 <div id="lessonDetailBox" class="lesson-detail-box" style="display:none;"></div>
             </div>
 
@@ -706,7 +708,7 @@
             <div class="hero-banner">
                 <div class="hero-top">
                     <span class="hero-tag">Ustoz jurnali</span>
-                    <span class="hero-status"><span class="status-dot"></span> 32 ta dars rejasi</span>
+                    <span class="hero-status"><span class="status-dot"></span> 48 ta dars rejasi</span>
                 </div>
                 <h1>O'qituvchi jurnali</h1>
                 <p>index.html ga joylagan darslaringizni checkbox orqali belgilab boring</p>
@@ -715,7 +717,7 @@
             <div class="panel-card">
                 <div class="progress-head">
                     <span class="progress-label">Jami saytga joylangan darslar:</span>
-                    <span id="journalProgressText" class="progress-count">0 / 32 joylandi</span>
+                    <span id="journalProgressText" class="progress-count">0 / 48 joylandi</span>
                 </div>
                 <div class="progress-track">
                     <div id="journalProgressBar" class="progress-fill"></div>
@@ -727,7 +729,7 @@
     </main>
 
     <script>
-        const VALID_ACCESS_CODES = ["ENGWITA1211", "ABDULLA-A0", "ABDULLA-A1", "ABDULLA-A2", "ABDULLA-B1", "STUDENT2026"];
+        const VALID_ACCESS_CODES = ["ENGWITA1211", "ABDULLA-A0", "ABDULLA-A1", "ABDULLA-A2", "ABDULLA-B1", "ABDULLA-B2", "ABDULLA-C1", "STUDENT2026"];
         const USERS_STORAGE_KEY = "abdullajons_users_v3";
         const SESSION_STORAGE_KEY = "abdullajons_session_v3";
         const SNOW_STORAGE_KEY = "abdullajons_snow_enabled_v1";
@@ -739,7 +741,9 @@
             A0: { title: "A0 — Starter (Noldan boshlash)", desc: "Alifbo, sonlar, salomlashish va eng birinchi asosiy so'zlar (zamonlarsiz)." },
             A1: { title: "A1 — Beginner (Boshlang'ich)", desc: "Kundalik gaplar, hozirgi zamon va oddiy muloqot." },
             A2: { title: "A2 — Elementary (O'rtadan quyi)", desc: "O'tgan va kelasi zamonlar, taqqoslash va hayotiy vaziyatlar." },
-            B1: { title: "B1 — Intermediate (O'rta daraja)", desc: "Murakkabroq zamonlar, shart gaplar va erkinroq ifoda." }
+            B1: { title: "B1 — Intermediate (O'rta daraja)", desc: "Murakkabroq zamonlar, shart gaplar va erkinroq ifoda." },
+            B2: { title: "B2 — Upper-Intermediate (Yuqori o'rta daraja)", desc: "Murakkab zamonlar, bilvosita nutq, shart gaplar va aniq ifoda." },
+            C1: { title: "C1 — Advanced (Yuqori daraja)", desc: "Nozik zamon farqlari, inversiya, akademik uslub va batafsil tahlil." }
         };
 
         const CURRICULUM_JOURNAL = [
@@ -794,6 +798,32 @@
                     "Phrasal Verbs in Daily Life",
                     "Speaking Tips & Linking Words"
                 ]
+            },
+            {
+                level: "B2 — Upper-Intermediate (Murakkab zamonlar va ifoda aniqligi)",
+                lessons: [
+                    "Narrative Tenses (Past Simple, Past Continuous, Past Perfect)",
+                    "Used to, Would & Be/Get Used to",
+                    "Future Forms & Future Continuous / Future Perfect",
+                    "Third & Mixed Conditionals",
+                    "Reported Speech (Statements, Questions, Commands)",
+                    "Relative Clauses (Defining & Non-defining)",
+                    "Wish & If Only (Regrets and Wishes)",
+                    "Academic & Opinion Vocabulary / Discourse Markers"
+                ]
+            },
+            {
+                level: "C1 — Advanced (Yuqori daraja, uslub va nozik ma'nolar)",
+                lessons: [
+                    "Advanced Tense Nuances & Continuous Aspect",
+                    "Inversion & Emphasis (Not only..., Seldom..., Had I known...)",
+                    "Cleft Sentences & Hedging Language",
+                    "Participle Clauses & Gerund/Infinitive Shifts",
+                    "Subjunctive & Formal/Legal Expressions",
+                    "Collocations, Idioms & Nuanced Vocabulary",
+                    "Cohesion, Register & Tone (Formal vs. Informal)",
+                    "Argumentation, Nuance & Critical Reading/Speaking"
+                ]
             }
         ];
 
@@ -804,8 +834,6 @@
                 title: "Alphabet & Sounds",
                 formula: "A–Z harflari va talaffuzi",
                 rule: "Ingliz alifbosida 26 ta harf bor. So'zlarni to'g'ri o'qish va yozish uchun harf nomlari va asosiy tovushlarni bilish kerak.",
-                videoUrl: "https://www.youtube.com/watch?v=um3YrKRfsr0",
-                videoTitle: "A0 · Alphabet videodars",
                 examples: ["Apple — olma", "Book — kitob", "Cat — mushuk"],
                 vocab: [
                     { en: "letter", uz: "harf" },
@@ -822,8 +850,6 @@
                 title: "Numbers 1–20 & 20–100",
                 formula: "One, two, three... twenty",
                 rule: "Sanoq sonlar miqdor, yosh, vaqt va narxlarni aytishda ishlatiladi.",
-                videoUrl: "https://www.youtube.com/watch?v=VYeBYn970a8",
-                videoTitle: "A0 · Numbers videodars",
                 examples: ["I have two brothers.", "She is ten years old."],
                 vocab: [
                     { en: "one", uz: "bir" },
@@ -840,8 +866,6 @@
                 title: "Greetings & Introductions",
                 formula: "Hello! My name is ...",
                 rule: "Tanishish va salomlashishda rasmiy va norasmiy iboralar ishlatiladi.",
-                videoUrl: "https://www.youtube.com/watch?v=amxeGGNwwzE",
-                videoTitle: "A0 · Greetings videodars",
                 examples: ["Hello! Nice to meet you.", "Hi, I'm Abdullajon."],
                 vocab: [
                     { en: "hello", uz: "salom" },
@@ -948,26 +972,6 @@
             }));
         }
 
-        function toEmbedVideoUrl(rawUrl) {
-            const url = (rawUrl || "").trim();
-            if (!url || url.includes("VIDEO_ID")) return "";
-            const m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/);
-            return m ? `https://www.youtube.com/embed/${m[1]}` : url;
-        }
-
-        function renderLessonVideoBlock(unit) {
-            const embed = toEmbedVideoUrl(unit.videoUrl);
-            if (!embed) {
-                return `<div style="margin-top:14px; padding:12px; background:#faf9f5; border-radius:10px; color:#6b7280; font-size:0.9rem;">🎬 Bu Unit uchun videodars hali joylanmagan.</div>`;
-            }
-            return `
-                <div style="margin-top:14px; padding-top:12px; border-top:1px solid #f1efe8;">
-                    <div style="font-weight:800; color:#111827; margin-bottom:8px;">1. Videodars — ${unit.videoTitle}</div>
-                    <iframe src="${embed}" style="width:100%; height:280px; border:none; border-radius:12px;" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                </div>
-            `;
-        }
-
         function selectLevel(level) {
             currentLevel = level;
             selectedUnitId = null;
@@ -1038,7 +1042,7 @@
 
             const vocabHtml = unit.vocab.length ? `
                 <div style="margin-top:16px; padding-top:12px; border-top:1px solid #f1efe8;">
-                    <div style="font-weight:800; color:#111827;">3. Dars so'zlari</div>
+                    <div style="font-weight:800; color:#111827;">2. Dars so'zlari</div>
                     <div class="vocab-grid">
                         ${unit.vocab.map(v => `<div class="vocab-item"><div class="vocab-en">${v.en}</div><div class="vocab-uz">${v.uz}</div></div>`).join("")}
                     </div>
@@ -1047,7 +1051,7 @@
 
             const quizHtml = unit.quiz.length ? `
                 <div style="margin-top:16px; padding-top:12px; border-top:1px solid #f1efe8;">
-                    <div style="font-weight:800; color:#111827; margin-bottom:8px;">4. Mini-test</div>
+                    <div style="font-weight:800; color:#111827; margin-bottom:8px;">3. Mini-test</div>
                     ${unit.quiz.map((item, idx) => `
                         <div class="quiz-card">
                             <div class="quiz-q-text">${idx + 1}. ${item.q}</div>
@@ -1069,9 +1073,8 @@
                         ${isDone ? "✓ Bajarilgan" : "Bajarildi deb belgilash"}
                     </button>
                 </div>
-                ${renderLessonVideoBlock(unit)}
-                <div style="margin-top:16px; padding-top:12px; border-top:1px solid #f1efe8;">
-                    <div style="font-weight:800; color:#111827;">2. Qisqa qoida va misollar</div>
+                <div style="margin-top:8px;">
+                    <div style="font-weight:800; color:#111827;">1. Qisqa qoida va misollar</div>
                     <p style="margin-top:6px;">${unit.rule}</p>
                     <div class="formula-chip">${unit.formula}</div>
                     <ul class="example-list">${unit.examples.map(ex => `<li>${ex}</li>`).join("")}</ul>
@@ -1119,14 +1122,13 @@
 
             container.innerHTML = filtered.map((u, i) => {
                 const isDone = doneList.includes(u.id);
-                const hasVideo = Boolean(toEmbedVideoUrl(u.videoUrl));
                 return `
                     <div class="unit-row" onclick="openUnitDetail(${u.id})">
                         <div class="unit-row-left">
                             <span class="unit-num">${i + 1}</span>
                             <div>
                                 <div class="unit-title">${u.title}</div>
-                                <div class="unit-sub">${u.formula}${hasVideo ? " · 🎬 Video bor" : ""}</div>
+                                <div class="unit-sub">${u.formula}</div>
                             </div>
                         </div>
                         <div class="unit-row-right">
