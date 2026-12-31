@@ -892,6 +892,19 @@
                 <div id="unitList" class="unit-list"></div>
 
                 <div id="lessonDetailBox" class="lesson-detail-box" style="display: none;"></div>
+
+                <div class="panel-card" style="margin-top:14px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+                        <div>
+                            <div style="font-weight:800; color:#111827; font-size:0.95rem;">📥 Ustoz yuborgan yangi dars/quiz/video faylini yuklash</div>
+                            <div style="font-size:0.84rem; color:#6b7280;">Agar ustozdan .json kontent fayli olgan bo'lsangiz, shu yerdan yuklab yangi materiallarni ko'ring.</div>
+                        </div>
+                        <label class="filter-pill" style="cursor:pointer;">
+                            ⬆️ Kontent faylini tanlash (.json)
+                            <input type="file" accept=".json,application/json" style="display:none;" onchange="handleContentFileUpload(event)">
+                        </label>
+                    </div>
+                </div>
             </div>
 
             <!-- 2. QUIZZES SUB-VIEW -->
@@ -1236,6 +1249,44 @@
                 </form>
                 <div id="addQuizMsg" class="status-text"></div>
             </div>
+
+            <div class="panel-card">
+                <h3 style="margin-bottom:8px; color:#111827;">📦 Kontentni fayl orqali ulashish (Backend-siz)</h3>
+                <p style="font-size:0.88rem; color:#4b5563; margin-bottom:12px;">
+                    Backend ishlatmasdan, qo'shilgan lesson, quiz va videolarni bitta <strong>.json</strong> fayl qilib yuklab oling va o'quvchilarga yuboring. O'quvchilar esa faylni yuklab, hamma yangi materiallarni ko'ra oladi.
+                </p>
+                <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+                    <button type="button" class="primary-btn" onclick="downloadContentFile()">⬇️ Kontent faylini yuklab olish (.json)</button>
+                    <label class="filter-pill" style="cursor:pointer;">
+                        ⬆️ Fayldan yuklash (.json)
+                        <input type="file" id="contentFileInput" accept=".json,application/json" style="display:none;" onchange="handleContentFileUpload(event)">
+                    </label>
+                </div>
+                <div id="bundleSyncMsg" class="status-text"></div>
+            </div>
+
+            <div class="panel-card">
+                <h3 style="margin-bottom:8px; color:#111827;">🗄️ Supabase baza ulanishi (site_content)</h3>
+                <p style="font-size:0.88rem; color:#4b5563; margin-bottom:12px;">
+                    <strong>Project URL</strong> va <strong>Publishable key</strong> (`sb_publishable_...`) ni kiritsangiz, dars, test va videolar Supabase’dagi <code>site_content</code> jadvaliga saqlanadi va sahifa ochilganda avtomatik yuklanadi.
+                </p>
+                <div class="me-grid">
+                    <div class="field-group">
+                        <label for="supabaseUrlInput">Supabase Project URL</label>
+                        <input type="text" id="supabaseUrlInput" placeholder="https://your-project-ref.supabase.co">
+                    </div>
+                    <div class="field-group">
+                        <label for="supabaseKeyInput">Publishable API Key</label>
+                        <input type="text" id="supabaseKeyInput" placeholder="sb_publishable_...">
+                    </div>
+                </div>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button type="button" class="primary-btn" onclick="saveCloudDbConfig()">Bazani ulash va saqlash</button>
+                    <button type="button" class="filter-pill" onclick="pushContentToCloud()">⬆️ Kontentni bazaga yuborish</button>
+                    <button type="button" class="filter-pill" onclick="pullContentFromCloud(true)">⬇️ Bazadan yuklash</button>
+                </div>
+                <div id="cloudDbMsg" class="status-text"></div>
+            </div>
         </section>
 
     </main>
@@ -1355,6 +1406,7 @@
 
         const CUSTOM_UNITS_KEY = "abdullajons_custom_units_v1";
         const CUSTOM_QUIZZES_KEY = "abdullajons_custom_quizzes_v1";
+        const UNIT_VIDEOS_KEY = "abdullajons_unit_videos_v1";
         let currentUnitFilter = "all";
         let selectedUnitId = null;
 
@@ -1370,8 +1422,28 @@
             localStorage.setItem(CUSTOM_UNITS_KEY, JSON.stringify(list));
         }
 
+        function getUnitVideoMap() {
+            try {
+                return JSON.parse(localStorage.getItem(UNIT_VIDEOS_KEY) || "{}");
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveUnitVideoMap(map) {
+            localStorage.setItem(UNIT_VIDEOS_KEY, JSON.stringify(map));
+        }
+
         function getAllUnits() {
-            return [...UNITS_DATA, ...getCustomUnits()];
+            const videoMap = getUnitVideoMap();
+            const merged = [...UNITS_DATA, ...getCustomUnits()].map(u => {
+                const v = videoMap[String(u.id)];
+                if (v && v.videoUrl) {
+                    return { ...u, videoUrl: v.videoUrl, videoTitle: v.videoTitle || u.videoTitle || `Unit ${u.id} videodars` };
+                }
+                return { ...u };
+            });
+            return merged;
         }
 
         function getCustomQuizzes() {
@@ -1388,6 +1460,48 @@
 
         function getAllQuizBank() {
             return [...QUIZ_BANK, ...getCustomQuizzes()];
+        }
+
+        function exportSharedContentBundle() {
+            return {
+                version: 1,
+                customUnits: getCustomUnits(),
+                customQuizzes: getCustomQuizzes(),
+                unitVideos: getUnitVideoMap()
+            };
+        }
+
+        function importSharedContentBundle(bundle) {
+            if (!bundle || typeof bundle !== "object") return false;
+            if (Array.isArray(bundle.customUnits)) {
+                const existing = getCustomUnits();
+                const byId = new Map(existing.map(u => [String(u.id), u]));
+                bundle.customUnits.forEach(u => {
+                    if (u && u.id != null) byId.set(String(u.id), u);
+                });
+                saveCustomUnits(Array.from(byId.values()));
+            }
+            if (Array.isArray(bundle.customQuizzes)) {
+                const existingQ = getCustomQuizzes();
+                const byQid = new Map(existingQ.map(q => [String(q.id), q]));
+                bundle.customQuizzes.forEach(q => {
+                    if (q && q.id != null) byQid.set(String(q.id), q);
+                });
+                saveCustomQuizzes(Array.from(byQid.values()));
+            }
+            if (bundle.unitVideos && typeof bundle.unitVideos === "object") {
+                const mergedVid = { ...getUnitVideoMap(), ...bundle.unitVideos };
+                saveUnitVideoMap(mergedVid);
+            }
+            renderUnits();
+            populateAdminUnitSelects();
+            if (!quizRunning) {
+                preparePreviewQuestions();
+            }
+            if (selectedUnitId != null) {
+                openUnitDetail(selectedUnitId);
+            }
+            return true;
         }
 
         function toEmbedVideoUrl(rawUrl) {
@@ -1472,6 +1586,11 @@
             const customList = getCustomUnits();
             customList.push(newUnit);
             saveCustomUnits(customList);
+            if (videoUrl) {
+                const vMap = getUnitVideoMap();
+                vMap[String(newUnit.id)] = { videoUrl, videoTitle: newUnit.videoTitle };
+                saveUnitVideoMap(vMap);
+            }
 
             event.target.reset();
             renderUnits();
@@ -1495,23 +1614,14 @@
                     msg.style.color = "#dc2626";
                     return;
                 }
-                const baseIdx = UNITS_DATA.findIndex(u => u.id === unitId);
-                if (baseIdx !== -1) {
-                    UNITS_DATA[baseIdx].videoUrl = finalUrl;
-                    UNITS_DATA[baseIdx].videoTitle = videoTitle;
-                } else {
-                    const customList = getCustomUnits();
-                    const cIdx = customList.findIndex(u => Number(u.id) === unitId);
-                    if (cIdx !== -1) {
-                        customList[cIdx].videoUrl = finalUrl;
-                        customList[cIdx].videoTitle = videoTitle;
-                        saveCustomUnits(customList);
-                    }
-                }
+                const vMap = getUnitVideoMap();
+                vMap[String(unitId)] = { videoUrl: finalUrl, videoTitle };
+                saveUnitVideoMap(vMap);
+
                 if (selectedUnitId === unitId) {
                     openUnitDetail(unitId);
                 }
-                msg.textContent = `Videodars Unit ${unitId} ga biriktirildi.`;
+                msg.textContent = `Videodars Unit ${unitId} ga biriktirildi (shu brauzerdagi barcha foydalanuvchilarga ko'rinadi).`;
                 msg.style.color = "#15803d";
             };
 
@@ -2373,6 +2483,250 @@
             renderVerbRushItem();
         }
 
+
+        function downloadContentFile() {
+            const msg = document.getElementById("bundleSyncMsg");
+            const dataStr = JSON.stringify(exportSharedContentBundle(), null, 2);
+            const blob = new Blob([dataStr], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "abdullajons-english-kontent.json";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            if (msg) {
+                msg.textContent = "abdullajons-english-kontent.json fayli yuklab olindi.";
+                msg.style.color = "#15803d";
+            }
+        }
+
+        function handleContentFileUpload(event) {
+            const msg = document.getElementById("bundleSyncMsg");
+            const file = event && event.target && event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const parsed = JSON.parse(String(reader.result || "{}"));
+                    if (importSharedContentBundle(parsed)) {
+                        if (msg) {
+                            msg.textContent = "Fayldagi lesson, quiz va videolar muvaffaqiyatli qo'shildi.";
+                            msg.style.color = "#15803d";
+                        }
+                    }
+                } catch (err) {
+                    if (msg) {
+                        msg.textContent = "Fayl formati noto'g'ri (.json fayl tanlang).";
+                        msg.style.color = "#dc2626";
+                    }
+                }
+                event.target.value = "";
+            };
+            reader.readAsText(file, "utf-8");
+        }
+
+
+        const SUPABASE_URL_KEY = "abdullajons_supabase_url_v1";
+        const SUPABASE_KEY_KEY = "abdullajons_supabase_key_v1";
+        const CLOUD_DB_URL_KEY = "abdullajons_cloud_db_url_v1";
+
+        function getSupabaseConfig() {
+            const url = (localStorage.getItem(SUPABASE_URL_KEY) || "").trim().replace(/\/+$/, "");
+            const key = (localStorage.getItem(SUPABASE_KEY_KEY) || "").trim();
+            return { url, key };
+        }
+
+        function getCloudDbUrl() {
+            const { url } = getSupabaseConfig();
+            if (url) return url;
+            return (localStorage.getItem(CLOUD_DB_URL_KEY) || "").trim().replace(/\/+$/, "");
+        }
+
+        function initCloudDbSync() {
+            const { url, key } = getSupabaseConfig();
+            const urlInput = document.getElementById("supabaseUrlInput");
+            const keyInput = document.getElementById("supabaseKeyInput");
+            const legacyInput = document.getElementById("cloudDbUrlInput");
+            if (urlInput && url) urlInput.value = url;
+            if (keyInput && key) keyInput.value = key;
+            if (legacyInput) {
+                const leg = (localStorage.getItem(CLOUD_DB_URL_KEY) || "").trim();
+                if (leg) legacyInput.value = leg;
+            }
+            if (url && key) {
+                pullContentFromCloud(false);
+            } else if (getCloudDbUrl()) {
+                pullContentFromCloud(false);
+            }
+        }
+
+        function saveCloudDbConfig() {
+            const urlInput = document.getElementById("supabaseUrlInput");
+            const keyInput = document.getElementById("supabaseKeyInput");
+            const msg = document.getElementById("cloudDbMsg");
+            const rawUrl = (urlInput ? urlInput.value : "").trim().replace(/\/+$/, "");
+            const rawKey = (keyInput ? keyInput.value : "").trim();
+
+            if (!rawUrl || !/^https?:\/\//i.test(rawUrl)) {
+                if (msg) {
+                    msg.textContent = "To'g'ri Project URL kiriting (https://...supabase.co).";
+                    msg.style.color = "#dc2626";
+                }
+                return;
+            }
+            if (!rawKey) {
+                if (msg) {
+                    msg.textContent = "Publishable API key kiriting.";
+                    msg.style.color = "#dc2626";
+                }
+                return;
+            }
+
+            localStorage.setItem(SUPABASE_URL_KEY, rawUrl);
+            localStorage.setItem(SUPABASE_KEY_KEY, rawKey);
+            if (msg) {
+                msg.textContent = "Supabase sozlamalari saqlandi. Baza tekshirilmoqda...";
+                msg.style.color = "#15803d";
+            }
+            pullContentFromCloud(true);
+        }
+
+        async function pushContentToCloud() {
+            const msg = document.getElementById("cloudDbMsg");
+            const { url, key } = getSupabaseConfig();
+            const payload = exportSharedContentBundle();
+
+            if (url && key) {
+                try {
+                    const endpoint = `${url}/rest/v1/site_content?on_conflict=id`;
+                    const body = [{
+                        id: "main",
+                        payload,
+                        updated_at: new Date().toISOString()
+                    }];
+                    const res = await fetch(endpoint, {
+                        method: "POST",
+                        headers: {
+                            "apikey": key,
+                            "Authorization": `Bearer ${key}`,
+                            "Content-Type": "application/json",
+                            "Prefer": "resolution=merge-duplicates,return=representation"
+                        },
+                        body: JSON.stringify(body)
+                    });
+                    if (!res.ok) {
+                        const errTxt = await res.text();
+                        throw new Error(`HTTP ${res.status} (${errTxt || "xato"})`);
+                    }
+                    if (msg) {
+                        msg.textContent = "Kontent Supabase bazasidagi site_content (id='main') jadvaliga yuborildi.";
+                        msg.style.color = "#15803d";
+                    }
+                    return;
+                } catch (err) {
+                    if (msg) {
+                        msg.textContent = "Supabase ga yuborishda xatolik: " + err.message;
+                        msg.style.color = "#dc2626";
+                    }
+                    return;
+                }
+            }
+
+            const baseUrl = getCloudDbUrl();
+            if (!baseUrl) {
+                if (msg) {
+                    msg.textContent = "Avval Supabase Project URL va Publishable key kiriting.";
+                    msg.style.color = "#dc2626";
+                }
+                return;
+            }
+            try {
+                const endpoint = `${baseUrl}/abdullajons_content.json`;
+                const res = await fetch(endpoint, {
+                    method: "PUT",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                if (!res.ok) {
+                    throw new Error("HTTP " + res.status);
+                }
+                if (msg) {
+                    msg.textContent = "Barcha lesson, quiz va videolar bazaga muvaffaqiyatli yuborildi.";
+                    msg.style.color = "#15803d";
+                }
+            } catch (err) {
+                if (msg) {
+                    msg.textContent = "Bazaga yuborishda xatolik: " + err.message;
+                    msg.style.color = "#dc2626";
+                }
+            }
+        }
+
+        async function pullContentFromCloud(showFeedback) {
+            const msg = document.getElementById("cloudDbMsg");
+            const { url, key } = getSupabaseConfig();
+
+            if (url && key) {
+                try {
+                    const endpoint = `${url}/rest/v1/site_content?id=eq.main&select=payload`;
+                    const res = await fetch(endpoint, {
+                        method: "GET",
+                        headers: {
+                            "apikey": key,
+                            "Authorization": `Bearer ${key}`,
+                            "Content-Type": "application/json"
+                        }
+                    });
+                    if (!res.ok) {
+                        throw new Error("HTTP " + res.status);
+                    }
+                    const rows = await res.json();
+                    if (Array.isArray(rows) && rows.length > 0 && rows[0].payload) {
+                        importSharedContentBundle(rows[0].payload);
+                        if (showFeedback && msg) {
+                            msg.textContent = "Supabase bazasidagi yangi lesson, quiz va videolar yuklandi.";
+                            msg.style.color = "#15803d";
+                        }
+                    } else if (showFeedback && msg) {
+                        msg.textContent = "Supabase ulandi, lekin site_content jadvalida hali 'main' yozuvi yo'q.";
+                        msg.style.color = "#374151";
+                    }
+                    return;
+                } catch (err) {
+                    if (showFeedback && msg) {
+                        msg.textContent = "Supabase dan o'qishda xatolik: " + err.message;
+                        msg.style.color = "#dc2626";
+                    }
+                    return;
+                }
+            }
+
+            const baseUrl = getCloudDbUrl();
+            if (!baseUrl) return;
+            try {
+                const endpoint = `${baseUrl}/abdullajons_content.json`;
+                const res = await fetch(endpoint);
+                if (!res.ok) {
+                    throw new Error("HTTP " + res.status);
+                }
+                const data = await res.json();
+                if (data && typeof data === "object") {
+                    importSharedContentBundle(data);
+                    if (showFeedback && msg) {
+                        msg.textContent = "Bazadagi yangi lesson, quiz va videolar yuklandi.";
+                        msg.style.color = "#15803d";
+                    }
+                }
+            } catch (err) {
+                if (showFeedback && msg) {
+                    msg.textContent = "Bazadan o'qishda xatolik: " + err.message;
+                    msg.style.color = "#dc2626";
+                }
+            }
+        }
+
         (function initApp() {
             initWinterSnow();
             const user = getCurrentUsername();
@@ -2386,6 +2740,7 @@
             renderScrambleWord();
             renderVerbRushItem();
             populateAdminUnitSelects();
+            initCloudDbSync();
         })();
     </script>
 </body>
