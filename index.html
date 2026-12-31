@@ -37,7 +37,7 @@
             position: relative;
         }
 
-        /* Lightweight GPU-only ambient background */
+        /* Visible, GPU-only ambient background motion */
         .ambient-bg {
             position: fixed;
             inset: 0;
@@ -48,37 +48,57 @@
         .ambient-blob {
             position: absolute;
             border-radius: 999px;
-            opacity: 0.16;
+            opacity: 0.42;
             transform: translateZ(0);
             backface-visibility: hidden;
             contain: strict;
         }
         .blob-1 {
-            width: 300px;
-            height: 300px;
-            background: radial-gradient(circle, rgba(56, 189, 248, 0.55) 0%, rgba(56, 189, 248, 0) 70%);
-            top: -70px;
-            left: -50px;
-            animation: floatBlobA 22s ease-in-out infinite alternate;
-        }
-        .blob-2 {
             width: 340px;
             height: 340px;
-            background: radial-gradient(circle, rgba(249, 115, 22, 0.5) 0%, rgba(249, 115, 22, 0) 70%);
-            bottom: -90px;
-            right: -60px;
-            animation: floatBlobB 26s ease-in-out infinite alternate;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.85) 0%, rgba(37, 99, 235, 0.28) 52%, rgba(56, 189, 248, 0) 74%);
+            top: -50px;
+            left: -40px;
+            animation: floatBlobA 6.5s ease-in-out infinite alternate;
         }
-        .ambient-bg.paused .ambient-blob {
+        .blob-2 {
+            width: 380px;
+            height: 380px;
+            background: radial-gradient(circle, rgba(251, 146, 60, 0.85) 0%, rgba(234, 88, 12, 0.28) 52%, rgba(251, 146, 60, 0) 74%);
+            bottom: -70px;
+            right: -50px;
+            animation: floatBlobB 7.5s ease-in-out infinite alternate;
+        }
+        .ambient-sweep {
+            position: absolute;
+            top: 28%;
+            left: -35%;
+            width: 65%;
+            height: 140px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(125, 211, 252, 0.24) 50%, rgba(255,255,255,0) 100%);
+            transform: rotate(-10deg) translateZ(0);
+            backface-visibility: hidden;
+            animation: floatSweep 8s ease-in-out infinite alternate;
+        }
+        .ambient-bg.paused .ambient-blob,
+        .ambient-bg.paused .ambient-sweep {
             animation: none;
+            opacity: 0.14;
         }
         @keyframes floatBlobA {
-            0% { transform: translate3d(0px, 0px, 0) scale(1); }
-            100% { transform: translate3d(32px, 24px, 0) scale(1.06); }
+            0% { transform: translate3d(0px, 0px, 0) scale(0.96); }
+            50% { transform: translate3d(70px, 42px, 0) scale(1.08); }
+            100% { transform: translate3d(120px, 16px, 0) scale(1.02); }
         }
         @keyframes floatBlobB {
-            0% { transform: translate3d(0px, 0px, 0) scale(1); }
-            100% { transform: translate3d(-34px, -26px, 0) scale(1.06); }
+            0% { transform: translate3d(0px, 0px, 0) scale(0.96); }
+            50% { transform: translate3d(-78px, -48px, 0) scale(1.08); }
+            100% { transform: translate3d(-125px, -18px, 0) scale(1.02); }
+        }
+        @keyframes floatSweep {
+            0% { transform: translate3d(-15%, 0px, 0) rotate(-10deg); }
+            100% { transform: translate3d(55%, -20px, 0) rotate(-10deg); }
         }
         @keyframes panelReveal {
             from { opacity: 0; transform: translate3d(0, 6px, 0); }
@@ -734,6 +754,7 @@
     <div id="ambientBg" class="ambient-bg" aria-hidden="true">
         <div class="ambient-blob blob-1"></div>
         <div class="ambient-blob blob-2"></div>
+        <div class="ambient-sweep"></div>
     </div>
     <div id="snowLayer" class="snow-layer" aria-hidden="true"></div>
 
