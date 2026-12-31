@@ -2687,7 +2687,8 @@
                         }
                     });
                     if (!res.ok) {
-                        throw new Error("HTTP " + res.status);
+                        const errTxt = await res.text();
+                        throw new Error(`HTTP ${res.status} (${errTxt || "kalit yoki ruxsat xatosi"})`);
                     }
                     const rows = await res.json();
                     if (Array.isArray(rows) && rows.length > 0 && rows[0].payload) {
