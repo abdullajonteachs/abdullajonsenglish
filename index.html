@@ -60,9 +60,7 @@
             z-index: 9998;
             overflow: hidden;
         }
-        .snow-layer.hidden-snow {
-            display: none;
-        }
+        .snow-layer.hidden-snow { display: none; }
         .snowflake {
             position: absolute;
             top: -20px;
@@ -78,7 +76,6 @@
             100% { transform: translateY(105vh) translateX(-10px); opacity: 0.25; }
         }
 
-        /* Top Navbar (rasmdagidek yengil, toza uslub) */
         .topbar {
             background: #ffffff;
             border-bottom: 1px solid #eceae2;
@@ -96,31 +93,18 @@
             justify-content: space-between;
             gap: 16px;
         }
-        .nav-left {
-            display: flex;
-            align-items: center;
-            gap: 22px;
-        }
+        .nav-left { display: flex; align-items: center; gap: 22px; }
         .brand-link {
             display: flex;
             align-items: center;
             gap: 10px;
-            text-decoration: none;
             color: #111827;
             font-weight: 800;
             font-size: 1.08rem;
             cursor: pointer;
         }
-        .logo-svg {
-            width: 34px;
-            height: 34px;
-            flex-shrink: 0;
-        }
-        .main-tabs {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
+        .logo-svg { width: 34px; height: 34px; flex-shrink: 0; }
+        .main-tabs { display: flex; align-items: center; gap: 6px; }
         .top-tab-btn {
             background: transparent;
             border: none;
@@ -130,26 +114,11 @@
             font-weight: 600;
             color: #4b5563;
             cursor: pointer;
-            transition: background 0.15s, color 0.15s;
         }
-        .top-tab-btn:hover {
-            background: #f3f1ea;
-            color: #111827;
-        }
-        .top-tab-btn.active {
-            background: #efede6;
-            color: #111827;
-        }
-        .nav-right {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            font-size: 0.92rem;
-        }
-        .user-display {
-            color: #374151;
-            font-weight: 600;
-        }
+        .top-tab-btn:hover { background: #f3f1ea; color: #111827; }
+        .top-tab-btn.active { background: #efede6; color: #111827; }
+        .nav-right { display: flex; align-items: center; gap: 16px; font-size: 0.92rem; }
+        .user-display { color: #374151; font-weight: 600; }
         .logout-link {
             background: none;
             border: none;
@@ -158,30 +127,13 @@
             font-size: 0.92rem;
             cursor: pointer;
         }
-        .logout-link:hover {
-            text-decoration: underline;
-        }
+        .logout-link:hover { text-decoration: underline; }
 
-        /* Main Page Layout */
-        .page-wrap {
-            max-width: 1140px;
-            margin: 0 auto;
-            padding: 24px 20px 60px;
-        }
-        .view-section {
-            display: none;
-        }
-        .view-section.active {
-            display: block;
-        }
+        .page-wrap { max-width: 1140px; margin: 0 auto; padding: 24px 20px 60px; }
+        .view-section { display: none; }
+        .view-section.active { display: block; }
 
-        /* Sub-navigation pills (Reading / Listening / Articles / Videos uslubida) */
-        .subnav-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 20px;
-        }
+        .subnav-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
         .subnav-btn {
             display: inline-flex;
             align-items: center;
@@ -195,19 +147,10 @@
             font-weight: 700;
             cursor: pointer;
             box-shadow: 0 1px 2px rgba(0,0,0,0.03);
-            transition: all 0.15s;
         }
-        .subnav-btn:hover {
-            border-color: #cbd5e1;
-            background: #faf9f5;
-        }
-        .subnav-btn.active {
-            background: #c84b11;
-            border-color: #c84b11;
-            color: #ffffff;
-        }
+        .subnav-btn:hover { border-color: #cbd5e1; background: #faf9f5; }
+        .subnav-btn.active { background: #c84b11; border-color: #c84b11; color: #ffffff; }
 
-        /* Hero Banner (rasmdagi qizg'ish-jigarrang bannerga o'xshash) */
         .hero-banner {
             background: linear-gradient(95deg, #c84b11 0%, #b8420d 100%);
             color: #ffffff;
@@ -244,24 +187,10 @@
             font-size: 0.8rem;
             font-weight: 700;
         }
-        .status-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #22c55e;
-        }
-        .hero-banner h1 {
-            font-size: 2rem;
-            font-weight: 800;
-            margin-bottom: 6px;
-            letter-spacing: -0.02em;
-        }
-        .hero-banner p {
-            font-size: 0.96rem;
-            opacity: 0.94;
-        }
+        .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; }
+        .hero-banner h1 { font-size: 2rem; font-weight: 800; margin-bottom: 6px; letter-spacing: -0.02em; }
+        .hero-banner p { font-size: 0.96rem; opacity: 0.94; }
 
-        /* Progress Card */
         .panel-card {
             background: #ffffff;
             border: 1px solid #ece9e0;
@@ -270,6 +199,19 @@
             margin-bottom: 16px;
             box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
         }
+        .level-pills, .filter-row { display: flex; gap: 8px; flex-wrap: wrap; }
+        .level-pill {
+            padding: 8px 16px;
+            border-radius: 10px;
+            border: 1px solid #e2dfd5;
+            background: #ffffff;
+            color: #374151;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+        }
+        .level-pill.active { background: #141210; border-color: #141210; color: #ffffff; }
+
         .progress-head {
             display: flex;
             justify-content: space-between;
@@ -277,20 +219,14 @@
             font-size: 0.92rem;
             margin-bottom: 10px;
         }
-        .progress-label {
-            color: #4b5563;
-            font-weight: 600;
-        }
-        .progress-count {
-            color: #111827;
-            font-weight: 800;
-        }
+        .progress-label { color: #4b5563; font-weight: 600; }
+        .progress-count { color: #111827; font-weight: 800; }
         .progress-track {
             height: 8px;
             background: #eceae2;
             border-radius: 999px;
             overflow: hidden;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
         .progress-fill {
             height: 100%;
@@ -298,11 +234,6 @@
             width: 0%;
             border-radius: 999px;
             transition: width 0.25s ease;
-        }
-        .filter-row {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
         }
         .filter-pill {
             padding: 7px 14px;
@@ -314,18 +245,9 @@
             font-weight: 700;
             cursor: pointer;
         }
-        .filter-pill.active {
-            background: #141210;
-            border-color: #141210;
-            color: #ffffff;
-        }
+        .filter-pill.active { background: #141210; border-color: #141210; color: #ffffff; }
 
-        /* Unit List Rows (rasmdagi test ro'yxati kabi) */
-        .unit-list {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
+        .unit-list { display: flex; flex-direction: column; gap: 10px; }
         .unit-row {
             display: flex;
             align-items: center;
@@ -338,38 +260,12 @@
             cursor: pointer;
             transition: border-color 0.15s, transform 0.15s;
         }
-        .unit-row:hover {
-            border-color: #cbd5e1;
-            transform: translateY(-1px);
-        }
-        .unit-row-left {
-            display: flex;
-            align-items: center;
-            gap: 18px;
-        }
-        .unit-num {
-            font-size: 1.05rem;
-            font-weight: 800;
-            color: #6b7280;
-            min-width: 28px;
-            text-align: center;
-        }
-        .unit-title {
-            font-size: 1rem;
-            font-weight: 700;
-            color: #111827;
-        }
-        .unit-sub {
-            font-size: 0.86rem;
-            color: #6b7280;
-            margin-top: 2px;
-        }
-        .unit-row-right {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            flex-shrink: 0;
-        }
+        .unit-row:hover { border-color: #cbd5e1; transform: translateY(-1px); }
+        .unit-row-left { display: flex; align-items: center; gap: 18px; }
+        .unit-num { font-size: 1.05rem; font-weight: 800; color: #6b7280; min-width: 28px; text-align: center; }
+        .unit-title { font-size: 1rem; font-weight: 700; color: #111827; }
+        .unit-sub { font-size: 0.86rem; color: #6b7280; margin-top: 2px; }
+        .unit-row-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
         .badge-pill {
             padding: 5px 11px;
             border-radius: 999px;
@@ -378,17 +274,9 @@
             background: #fff1eb;
             color: #c84b11;
         }
-        .badge-pill.done {
-            background: #dcfce7;
-            color: #15803d;
-        }
-        .chevron {
-            color: #9ca3af;
-            font-size: 1.1rem;
-            font-weight: 700;
-        }
+        .badge-pill.done { background: #dcfce7; color: #15803d; }
+        .chevron { color: #9ca3af; font-size: 1.1rem; font-weight: 700; }
 
-        /* Lesson Detail Drawer / Box */
         .lesson-detail-box {
             margin-top: 18px;
             background: #ffffff;
@@ -406,10 +294,7 @@
             padding-bottom: 10px;
             border-bottom: 1px solid #f1efe8;
         }
-        .lesson-detail-header h3 {
-            font-size: 1.2rem;
-            color: #111827;
-        }
+        .lesson-detail-header h3 { font-size: 1.2rem; color: #111827; }
         .mark-done-btn {
             background: #15803d;
             color: #ffffff;
@@ -420,9 +305,7 @@
             font-weight: 700;
             cursor: pointer;
         }
-        .mark-done-btn:hover {
-            background: #166534;
-        }
+        .mark-done-btn:hover { background: #166534; }
         .formula-chip {
             display: inline-block;
             background: #f4f7fb;
@@ -434,22 +317,23 @@
             font-size: 0.92rem;
             margin: 8px 0 12px;
         }
-        .example-list {
-            padding-left: 20px;
-            margin-top: 6px;
+        .example-list { padding-left: 20px; margin-top: 6px; }
+        .example-list li { margin-bottom: 6px; color: #374151; }
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 10px;
+            margin-top: 8px;
         }
-        .example-list li {
-            margin-bottom: 6px;
-            color: #374151;
+        .vocab-item {
+            background: #faf9f5;
+            border: 1px solid #ece9e0;
+            border-radius: 10px;
+            padding: 10px 12px;
         }
+        .vocab-en { font-weight: 800; color: #111827; }
+        .vocab-uz { font-size: 0.88rem; color: #4b5563; }
 
-        /* Quiz Cards */
-        .quiz-group-title {
-            font-size: 1.08rem;
-            font-weight: 800;
-            color: #111827;
-            margin: 20px 0 10px;
-        }
         .quiz-card {
             background: #ffffff;
             border: 1px solid #ece9e0;
@@ -457,16 +341,8 @@
             padding: 16px 18px;
             margin-bottom: 12px;
         }
-        .quiz-q-text {
-            font-weight: 700;
-            margin-bottom: 10px;
-            color: #111827;
-        }
-        .quiz-opts {
-            display: flex;
-            flex-direction: column;
-            gap: 7px;
-        }
+        .quiz-q-text { font-weight: 700; margin-bottom: 10px; color: #111827; }
+        .quiz-opts { display: flex; flex-direction: column; gap: 7px; }
         .quiz-opt-btn {
             text-align: left;
             padding: 10px 14px;
@@ -476,69 +352,29 @@
             color: #1f2937;
             font-size: 0.94rem;
             cursor: pointer;
-            transition: background 0.15s, border-color 0.15s;
         }
-        .quiz-opt-btn:hover {
-            background: #f1efe8;
-            border-color: #9ca3af;
-        }
-        .quiz-msg {
-            margin-top: 8px;
-            font-size: 0.9rem;
-            font-weight: 700;
-        }
+        .quiz-opt-btn:hover { background: #f1efe8; border-color: #9ca3af; }
+        .quiz-opt-btn.locked-correct { background: #dcfce7; border-color: #15803d; color: #14532d; font-weight: 700; }
+        .quiz-opt-btn.locked-wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; font-weight: 700; }
+        .quiz-opt-btn.disabled-opt { opacity: 0.7; cursor: default; }
+        .quiz-msg { margin-top: 8px; font-size: 0.9rem; font-weight: 700; }
 
-        /* Video Section */
-        .level-pills {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-bottom: 16px;
-        }
-        .level-pill {
-            padding: 8px 16px;
-            border-radius: 10px;
-            border: 1px solid #e2dfd5;
-            background: #ffffff;
-            color: #374151;
-            font-weight: 700;
-            font-size: 0.88rem;
-            cursor: pointer;
-        }
-        .level-pill.active {
-            background: #141210;
-            border-color: #141210;
-            color: #ffffff;
-        }
-        .video-grid {
-            display: none;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 14px;
-        }
-        .video-grid.active {
-            display: grid;
-        }
-        .video-card {
-            background: #ffffff;
-            border: 1px solid #ece9e0;
-            border-radius: 14px;
-            overflow: hidden;
-        }
-        .video-card iframe {
+        .match-tile {
             width: 100%;
-            height: 165px;
-            border: none;
-            display: block;
-        }
-        .video-card p {
-            padding: 10px 12px;
-            font-size: 0.92rem;
+            text-align: left;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid #d1d5db;
+            background: #faf9f5;
+            color: #111827;
             font-weight: 700;
-            color: #1f2937;
-            text-align: center;
+            font-size: 0.92rem;
+            cursor: pointer;
+            margin-bottom: 8px;
         }
+        .match-tile.selected { background: #fff1eb; border-color: #c84b11; color: #c84b11; }
+        .match-tile.matched { background: #dcfce7; border-color: #15803d; color: #15803d; cursor: default; }
 
-        /* Homework / Telegram Box */
         .tg-link-btn {
             display: inline-block;
             margin-top: 12px;
@@ -550,37 +386,18 @@
             font-weight: 700;
             font-size: 0.95rem;
         }
-        .tg-link-btn:hover {
-            background: #0077b5;
-        }
+        .tg-link-btn:hover { background: #0077b5; }
 
-        /* "Me" Section (Username & Password o'zgartirish) */
-        .me-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 18px;
-        }
-        .field-group {
-            margin-bottom: 14px;
-        }
-        .field-group label {
-            display: block;
-            font-size: 0.88rem;
-            font-weight: 700;
-            color: #374151;
-            margin-bottom: 5px;
-        }
-        .field-group input {
+        .me-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+        .field-group { margin-bottom: 14px; }
+        .field-group label { display: block; font-size: 0.88rem; font-weight: 700; color: #374151; margin-bottom: 5px; }
+        .field-group input, .field-group select {
             width: 100%;
             padding: 10px 12px;
             border: 1px solid #d1d5db;
             border-radius: 10px;
             font-size: 0.95rem;
             background: #ffffff;
-        }
-        .field-group input:focus {
-            outline: none;
-            border-color: #c84b11;
         }
         .primary-btn {
             background: #c84b11;
@@ -592,17 +409,9 @@
             font-size: 0.92rem;
             cursor: pointer;
         }
-        .primary-btn:hover {
-            background: #ab3d0b;
-        }
-        .status-text {
-            margin-top: 10px;
-            font-size: 0.88rem;
-            font-weight: 700;
-            min-height: 20px;
-        }
+        .primary-btn:hover { background: #ab3d0b; }
+        .status-text { margin-top: 10px; font-size: 0.88rem; font-weight: 700; min-height: 20px; }
 
-        /* Auth Gate Screen */
         .auth-gate {
             position: fixed;
             inset: 0;
@@ -613,9 +422,7 @@
             padding: 20px;
             z-index: 9999;
         }
-        .auth-gate.hidden {
-            display: none;
-        }
+        .auth-gate.hidden { display: none; }
         .auth-box {
             width: 100%;
             max-width: 420px;
@@ -625,20 +432,9 @@
             padding: 26px 24px;
             box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
         }
-        .auth-box-head {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 16px;
-        }
-        .auth-box-head h2 {
-            font-size: 1.25rem;
-            color: #111827;
-        }
-        .auth-box-head p {
-            font-size: 0.86rem;
-            color: #6b7280;
-        }
+        .auth-box-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+        .auth-box-head h2 { font-size: 1.25rem; color: #111827; }
+        .auth-box-head p { font-size: 0.86rem; color: #6b7280; }
         .mode-switch {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -658,17 +454,9 @@
             color: #4b5563;
             cursor: pointer;
         }
-        .mode-btn.active {
-            background: #ffffff;
-            color: #111827;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-        }
-        .auth-form {
-            display: none;
-        }
-        .auth-form.active {
-            display: block;
-        }
+        .mode-btn.active { background: #ffffff; color: #111827; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+        .auth-form { display: none; }
+        .auth-form.active { display: block; }
         .full-btn {
             width: 100%;
             padding: 11px;
@@ -680,92 +468,24 @@
             font-size: 0.96rem;
             cursor: pointer;
         }
-        .full-btn:hover {
-            background: #ab3d0b;
-        }
-        .quiz-opt-btn.locked-correct {
-            background: #dcfce7;
-            border-color: #15803d;
-            color: #14532d;
-            font-weight: 700;
-        }
-        .quiz-opt-btn.locked-wrong {
-            background: #fee2e2;
-            border-color: #dc2626;
-            color: #7f1d1d;
-            font-weight: 700;
-        }
-        .quiz-opt-btn.disabled-opt {
-            opacity: 0.65;
-            cursor: not-allowed;
-        }
-        .match-tile {
-            width: 100%;
-            text-align: left;
-            padding: 10px 14px;
-            border-radius: 10px;
-            border: 1px solid #d1d5db;
-            background: #faf9f5;
-            color: #111827;
-            font-weight: 700;
-            font-size: 0.92rem;
-            cursor: pointer;
-            margin-bottom: 8px;
-        }
-        .match-tile.selected {
-            background: #fff1eb;
-            border-color: #c84b11;
-            color: #c84b11;
-        }
-        .match-tile.matched {
-            background: #dcfce7;
-            border-color: #15803d;
-            color: #15803d;
-            cursor: default;
-        }
-        .admin-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 0.9rem;
-        }
-        .admin-table th, .admin-table td {
-            border-bottom: 1px solid #ece9e0;
-            padding: 10px 10px;
-            text-align: left;
-            vertical-align: top;
-        }
-        .admin-table th {
-            background: #faf9f5;
-            color: #374151;
-            font-weight: 800;
-        }
+        .full-btn:hover { background: #ab3d0b; }
     </style>
 </head>
 <body>
     <div id="snowLayer" class="snow-layer" aria-hidden="true"></div>
 
-    <!-- AUTH SCREEN (Har safar kirganda login/parol so'raydi) -->
+    <!-- AUTH SCREEN -->
     <div id="authGate" class="auth-gate">
         <div class="auth-box">
             <div class="auth-box-head">
                 <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Abdullajon's English Logo">
                     <rect x="4" y="4" width="92" height="92" rx="20" fill="#16a34a"/>
-                    <g transform="translate(76, 24)">
-                        <line x1="0" y1="-13" x2="0" y2="-17" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
-                        <line x1="0" y1="13" x2="0" y2="17" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
-                        <line x1="-13" y1="0" x2="-17" y2="0" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
-                        <line x1="13" y1="0" x2="17" y2="0" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
-                        <line x1="-9" y1="-9" x2="-12" y2="-12" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
-                        <line x1="9" y1="-9" x2="12" y2="-12" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
-                        <line x1="-9" y1="9" x2="-12" y2="12" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
-                        <line x1="9" y1="9" x2="12" y2="12" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
-                        <circle cx="0" cy="0" r="9" fill="#facc15"/>
-                    </g>
+                    <circle cx="76" cy="24" r="9" fill="#facc15"/>
                     <text x="44" y="75" font-family="Segoe UI, Arial, sans-serif" font-size="62" font-weight="900" fill="#ffffff" text-anchor="middle">A</text>
                 </svg>
                 <div>
                     <h2>Abdullajon's English</h2>
-                    <p>Kirish yoki access code orqali akkount yaratish</p>
+                    <p>Ingliz tili platformasi (A0 – B1)</p>
                 </div>
             </div>
 
@@ -813,462 +533,244 @@
                 <div class="brand-link" onclick="switchTopTab('learn')">
                     <svg class="logo-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="Abdullajon's English Logo">
                         <rect x="4" y="4" width="92" height="92" rx="20" fill="#16a34a"/>
-                        <g transform="translate(76, 24)">
-                            <line x1="0" y1="-13" x2="0" y2="-17" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
-                            <line x1="0" y1="13" x2="0" y2="17" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
-                            <line x1="-13" y1="0" x2="-17" y2="0" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
-                            <line x1="13" y1="0" x2="17" y2="0" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
-                            <line x1="-9" y1="-9" x2="-12" y2="-12" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
-                            <line x1="9" y1="-9" x2="12" y2="-12" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
-                            <line x1="-9" y1="9" x2="-12" y2="12" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
-                            <line x1="9" y1="9" x2="12" y2="12" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
-                            <circle cx="0" cy="0" r="9" fill="#facc15"/>
-                        </g>
+                        <circle cx="76" cy="24" r="9" fill="#facc15"/>
                         <text x="44" y="75" font-family="Segoe UI, Arial, sans-serif" font-size="62" font-weight="900" fill="#ffffff" text-anchor="middle">A</text>
                     </svg>
                     <span>Abdullajon's English</span>
                 </div>
 
                 <div class="main-tabs">
-                    <button type="button" id="tabLearnBtn" class="top-tab-btn active" onclick="switchTopTab('learn')">Learn</button>
-                    <button type="button" id="tabMeBtn" class="top-tab-btn" onclick="switchTopTab('me')">Me</button>
+                    <button type="button" id="tabLearnBtn" class="top-tab-btn active" onclick="switchTopTab('learn')">Kurslar</button>
+                    <button type="button" id="tabMeBtn" class="top-tab-btn" onclick="switchTopTab('me')">Profil</button>
                     <button type="button" id="tabAdminBtn" class="top-tab-btn" onclick="switchTopTab('admin')" style="display:none;">Admin</button>
                 </div>
             </div>
 
             <div class="nav-right">
                 <span id="navUsername" class="user-display"></span>
-                <button type="button" class="logout-link" onclick="handleLogout()">Log out</button>
+                <button type="button" class="logout-link" onclick="handleLogout()">Chiqish</button>
             </div>
         </div>
     </header>
 
     <main class="page-wrap">
-
-        <!-- LEARN SECTION (Barcha bo'limlar shu yerda) -->
+        <!-- LEARN SECTION -->
         <section id="learnView" class="view-section active">
-
-            <!-- Ichki bo'lim tugmalari -->
             <div class="subnav-row">
-                <button type="button" id="subLessonsBtn" class="subnav-btn active" onclick="switchLearnSub('lessons')">📚 Lessons</button>
-                <button type="button" id="subQuizzesBtn" class="subnav-btn" onclick="switchLearnSub('quizzes')">✅ Quizzes</button>
-                <button type="button" id="subVideosBtn" class="subnav-btn" onclick="switchLearnSub('videos')">🎬 Videos</button>
-                <button type="button" id="subHomeworkBtn" class="subnav-btn" onclick="switchLearnSub('homework')">📩 Homework</button>
-                <button type="button" id="subGamesBtn" class="subnav-btn" onclick="switchLearnSub('games')">🎮 Word Games</button>
+                <button type="button" id="subLessonsBtn" class="subnav-btn active" onclick="switchLearnSub('lessons')">📚 Darajalar &amp; Unitlar</button>
+                <button type="button" id="subGamesBtn" class="subnav-btn" onclick="switchLearnSub('games')">🎮 So'z o'yinlari</button>
+                <button type="button" id="subHomeworkBtn" class="subnav-btn" onclick="switchLearnSub('homework')">📩 Telegram &amp; Vazifa</button>
             </div>
 
-            <!-- 1. LESSONS SUB-VIEW -->
+            <!-- 1. LEVELS & UNITS -->
             <div id="subLessons" class="learn-subview">
                 <div class="hero-banner">
                     <div class="hero-top">
                         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-                            <span class="hero-tag">Abdullajon's English</span>
-                            <span class="hero-tag">❄️ Qish &amp; Yangi Yil 2027</span>
+                            <span class="hero-tag">Faqat Ingliz Tili</span>
+                            <span class="hero-tag">A0 – B1 Yo'l xaritasi</span>
                         </div>
                         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
                             <button type="button" id="snowToggleBtn" class="winter-pill" onclick="toggleSnowEffect()">❄️ Qor: Yoniq</button>
-                            <span class="hero-status"><span class="status-dot"></span> Active course</span>
+                            <span class="hero-status"><span class="status-dot"></span> Bosqichma-bosqich</span>
                         </div>
                     </div>
-                    <h1>5 ta asosiy Grammar Unit</h1>
-                    <p>🎄 Yangi yil muborak! · Present continuous, Present simple va Past simple · Ixcham va qulay darslar</p>
+                    <h1 id="currentLevelTitle">A0 — Starter (Noldan boshlash)</h1>
+                    <p id="currentLevelDesc">Darajani tanlang, Unit ichidagi video, qoida, so'zlar va mini-testni ketma-ket bajaring.</p>
                 </div>
 
+                <!-- Daraja tanlash paneli -->
+                <div class="panel-card">
+                    <div style="font-size:0.86rem; font-weight:800; color:#374151; margin-bottom:10px;">Bosqichni tanlang:</div>
+                    <div class="level-pills" id="levelSelector">
+                        <button type="button" class="level-pill active" data-level="A0" onclick="selectLevel('A0')">A0 · Starter</button>
+                        <button type="button" class="level-pill" data-level="A1" onclick="selectLevel('A1')">A1 · Beginner</button>
+                        <button type="button" class="level-pill" data-level="A2" onclick="selectLevel('A2')">A2 · Elementary</button>
+                        <button type="button" class="level-pill" data-level="B1" onclick="selectLevel('B1')">B1 · Intermediate</button>
+                    </div>
+                </div>
+
+                <!-- Progress & Filter -->
                 <div class="panel-card">
                     <div class="progress-head">
-                        <span class="progress-label">Your progress</span>
-                        <span id="lessonProgressText" class="progress-count">0 / 5 done</span>
+                        <span class="progress-label" id="levelProgressLabel">A0 bo'yicha natija</span>
+                        <span id="lessonProgressText" class="progress-count">0 / 0 bajarildi</span>
                     </div>
                     <div class="progress-track">
                         <div id="lessonProgressBar" class="progress-fill"></div>
                     </div>
                     <div class="filter-row">
-                        <button type="button" id="filterAll" class="filter-pill active" onclick="setUnitFilter('all')">All (5)</button>
-                        <button type="button" id="filterNotDone" class="filter-pill" onclick="setUnitFilter('not_done')">Not done</button>
-                        <button type="button" id="filterDone" class="filter-pill" onclick="setUnitFilter('done')">Done</button>
+                        <button type="button" id="filterAll" class="filter-pill active" onclick="setUnitFilter('all')">Barchasi</button>
+                        <button type="button" id="filterNotDone" class="filter-pill" onclick="setUnitFilter('not_done')">Bajarilmagan</button>
+                        <button type="button" id="filterDone" class="filter-pill" onclick="setUnitFilter('done')">Bajarilgan</button>
                     </div>
                 </div>
 
+                <!-- Unit ro'yxati -->
                 <div id="unitList" class="unit-list"></div>
 
-                <div id="lessonDetailBox" class="lesson-detail-box" style="display: none;"></div>
-
-                <div class="panel-card" style="margin-top:14px;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-                        <div>
-                            <div style="font-weight:800; color:#111827; font-size:0.95rem;">📥 Ustoz yuborgan yangi dars/quiz/video faylini yuklash</div>
-                            <div style="font-size:0.84rem; color:#6b7280;">Agar ustozdan .json kontent fayli olgan bo'lsangiz, shu yerdan yuklab yangi materiallarni ko'ring.</div>
-                        </div>
-                        <label class="filter-pill" style="cursor:pointer;">
-                            ⬆️ Kontent faylini tanlash (.json)
-                            <input type="file" accept=".json,application/json" style="display:none;" onchange="handleContentFileUpload(event)">
-                        </label>
-                    </div>
-                </div>
+                <!-- Tanlangan Unit ichi: Video + Qoida + So'zlar + Mini-test -->
+                <div id="lessonDetailBox" class="lesson-detail-box" style="display:none;"></div>
             </div>
 
-            <!-- 2. QUIZZES SUB-VIEW -->
-            <div id="subQuizzes" class="learn-subview" style="display: none;">
+            <!-- 2. WORD GAMES -->
+            <div id="subGames" class="learn-subview" style="display:none;">
                 <div class="hero-banner">
                     <div class="hero-top">
-                        <span class="hero-tag">Timed Practice &amp; Review</span>
-                        <span class="hero-status"><span class="status-dot"></span> 25 Questions · Timed</span>
-                    </div>
-                    <h1>Unit 1–5 Quizzes</h1>
-                    <p>Vaqtli test · Birinchi javob qulflanadi · Tugagach xato savollar qayta ishlanadi</p>
-                </div>
-
-                <div class="panel-card" id="quizControlPanel">
-                    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-bottom:14px;">
-                        <div>
-                            <div style="font-size:0.84rem; color:#6b7280; font-weight:700;">Test rejimi va vaqt</div>
-                            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
-                                <button type="button" id="qModeAllBtn" class="filter-pill active" onclick="setQuizScope('all')">Barcha Unitlar (25 savol)</button>
-                                <button type="button" id="qModeU1Btn" class="filter-pill" onclick="setQuizScope('u1')">Unit 1</button>
-                                <button type="button" id="qModeU2Btn" class="filter-pill" onclick="setQuizScope('u2')">Unit 2</button>
-                                <button type="button" id="qModeU3Btn" class="filter-pill" onclick="setQuizScope('u3')">Unit 3</button>
-                                <button type="button" id="qModeU4Btn" class="filter-pill" onclick="setQuizScope('u4')">Unit 4</button>
-                                <button type="button" id="qModeU5Btn" class="filter-pill" onclick="setQuizScope('u5')">Unit 5</button>
-                            </div>
-                        </div>
-
-                        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                            <label for="quizDurationSelect" style="font-size:0.86rem; font-weight:700; color:#374151;">Vaqt:</label>
-                            <select id="quizDurationSelect" style="padding:8px 12px; border-radius:10px; border:1px solid #d1d5db; background:#fff; font-weight:700; color:#111827;">
-                                <option value="180">3 daqiqa</option>
-                                <option value="300" selected>5 daqiqa</option>
-                                <option value="600">10 daqiqa</option>
-                            </select>
-                            <button type="button" id="startQuizBtn" class="primary-btn" onclick="startTimedQuiz()">Testni boshlash</button>
-                            
-                        </div>
-                    </div>
-
-                    <div id="quizLiveBar" style="display:none; padding-top:12px; border-top:1px solid #f1efe8; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-                        <div style="font-weight:800; color:#111827;" id="quizSessionLabel">Asosiy test</div>
-                        <div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap;">
-                            <span id="quizAnsweredCounter" style="font-size:0.88rem; font-weight:700; color:#4b5563;">Javob berildi: 0 / 0</span>
-                            <span id="quizTimerBadge" style="background:#141210; color:#ffffff; padding:6px 13px; border-radius:999px; font-weight:800; font-size:0.92rem;">⏱ 05:00</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="quizSummaryBox" class="panel-card" style="display:none;"></div>
-                <div id="quizContainer"></div>
-            </div>
-
-            <!-- 5. WORD GAMES SUB-VIEW -->
-            <div id="subGames" class="learn-subview" style="display: none;">
-                <div class="hero-banner">
-                    <div class="hero-top">
-                        <span class="hero-tag">Vocabulary &amp; Grammar Play</span>
-                        <span class="hero-status"><span class="status-dot"></span> Interactive Games</span>
+                        <span class="hero-tag">Amaliyot</span>
+                        <span class="hero-status"><span class="status-dot"></span> So'z o'yinlari</span>
                     </div>
                     <h1>So'z o'yinlari</h1>
-                    <p>So'z boyligi, fe'l shakllari va tarjimani o'yin orqali mustahkamlang</p>
+                    <p>So'z tarjimalarini juftlang va so'z boyligini mustahkamlang</p>
                 </div>
 
-                <div class="subnav-row" style="margin-bottom:16px;">
-                    <button type="button" id="gameMatchBtn" class="subnav-btn active" onclick="switchGameTab('match')">🔗 Word Match (Tarjima juftligi)</button>
-                    <button type="button" id="gameScrambleBtn" class="subnav-btn" onclick="switchGameTab('scramble')">🔤 Letter Scramble (Harflarni tartibla)</button>
-                    <button type="button" id="gameTenseBtn" class="subnav-btn" onclick="switchGameTab('tense')">⚡ Verb Form Rush (Fe'l shakli)</button>
-                </div>
-
-                <!-- Game 1: Word Match -->
-                <div id="gameMatchPanel" class="panel-card">
+                <div class="panel-card">
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
                         <div>
-                            <h3 style="color:#111827;">Word Match — Inglizcha so'z va o'zbekcha ma'nosi</h3>
-                            <p style="font-size:0.88rem; color:#6b7280;">Chapdan inglizcha so'zni va o'ngdan uning tarjimasini bosing.</p>
+                            <h3 style="color:#111827;">Word Match — Inglizcha va o'zbekcha juftlik</h3>
+                            <p style="font-size:0.88rem; color:#6b7280;">Chapdan so'zni, o'ngdan uning ma'nosini bosing.</p>
                         </div>
                         <div style="display:flex; align-items:center; gap:12px;">
                             <span id="matchScoreText" style="font-weight:800; color:#15803d;">Ball: 0 / 6</span>
-                            <button type="button" class="filter-pill" onclick="initWordMatchGame()">Qayta aralashtirish</button>
+                            <button type="button" class="filter-pill" onclick="initWordMatchGame()">Qayta boshlash</button>
                         </div>
                     </div>
                     <div id="matchGrid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:18px;"></div>
                     <div id="matchFeedback" class="status-text"></div>
                 </div>
-
-                <!-- Game 2: Letter Scramble -->
-                <div id="gameScramblePanel" class="panel-card" style="display:none;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-                        <div>
-                            <h3 style="color:#111827;">Letter Scramble — Aralash harflardan so'z tuzing</h3>
-                            <p style="font-size:0.88rem; color:#6b7280;">Unit 1–5 darslaridagi tayanch so'z va fe'llarni toping.</p>
-                        </div>
-                        <span id="scrambleProgressText" style="font-weight:800; color:#111827;">So'z 1 / 6</span>
-                    </div>
-                    <div style="background:#faf9f5; border:1px solid #ece9e0; border-radius:14px; padding:18px; margin-bottom:14px;">
-                        <div id="scrambleHint" style="font-size:0.9rem; font-weight:700; color:#c84b11; margin-bottom:8px;"></div>
-                        <div id="scrambleLetters" style="font-size:1.45rem; font-weight:900; letter-spacing:6px; color:#111827; margin-bottom:14px;"></div>
-                        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                            <input type="text" id="scrambleInput" placeholder="So'zni kiriting..." style="flex:1; min-width:180px; padding:10px 12px; border:1px solid #d1d5db; border-radius:10px; font-size:0.95rem;">
-                            <button type="button" class="primary-btn" onclick="checkScrambleWord()">Tekshirish</button>
-                            <button type="button" class="filter-pill" onclick="nextScrambleWord()">Keyingi so'z ›</button>
-                        </div>
-                    </div>
-                    <div id="scrambleFeedback" class="status-text"></div>
-                </div>
-
-                <!-- Game 3: Verb Form Rush -->
-                <div id="gameTensePanel" class="panel-card" style="display:none;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-                        <div>
-                            <h3 style="color:#111827;">Verb Form Rush — To'g'ri zamon shaklini tanlang</h3>
-                            <p style="font-size:0.88rem; color:#6b7280;">Present Continuous, Present Simple va Past Simple bo'yicha tezkor mashq.</p>
-                        </div>
-                        <div style="display:flex; align-items:center; gap:12px;">
-                            <span id="rushScoreText" style="font-weight:800; color:#15803d;">Ball: 0</span>
-                            <button type="button" class="filter-pill" onclick="resetVerbRushGame()">Qayta boshlash</button>
-                        </div>
-                    </div>
-                    <div id="rushCard" style="background:#faf9f5; border:1px solid #ece9e0; border-radius:14px; padding:18px;"></div>
-                    <div id="rushFeedback" class="status-text"></div>
-                </div>
             </div>
 
-            <!-- 3. VIDEOS SUB-VIEW -->
-            <div id="subVideos" class="learn-subview" style="display: none;">
+            <!-- 3. HOMEWORK / TELEGRAM -->
+            <div id="subHomework" class="learn-subview" style="display:none;">
                 <div class="hero-banner">
                     <div class="hero-top">
-                        <span class="hero-tag">Video Lessons</span>
-                        <span class="hero-status"><span class="status-dot"></span> A0 – B1</span>
-                    </div>
-                    <h1>Video darslar</h1>
-                    <p>Darajani tanlang va dars videolari bilan mashq qiling</p>
-                </div>
-
-                <div class="level-pills">
-                    <button type="button" class="level-pill active" onclick="showLevel('a0', this)">A0 (Starter)</button>
-                    <button type="button" class="level-pill" onclick="showLevel('a1', this)">A1 (Beginner)</button>
-                    <button type="button" class="level-pill" onclick="showLevel('a2', this)">A2 (Elementary)</button>
-                    <button type="button" class="level-pill" onclick="showLevel('b1', this)">B1 (Intermediate)</button>
-                </div>
-
-                <div id="a0" class="video-grid active">
-                    <div class="video-card"><iframe src="https://www.youtube.com/embed/um3YrKRfsr0" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>A0 - Lesson 1: Alphabet</p></div>
-                    <div class="video-card"><iframe src="https://www.youtube.com/embed/VYeBYn970a8" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>A0 - Lesson 2: Numbers</p></div>
-                    <div class="video-card"><iframe src="https://www.youtube.com/embed/amxeGGNwwzE" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>A0 - Lesson 3: Greetings</p></div>
-                    <div class="video-card"><iframe src="https://www.youtube.com/embed/01AWUd1ySZs" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>A0 - Lesson 4: Colors</p></div>
-                    <div class="video-card"><iframe src="https://www.youtube.com/embed/cxXDlLcXmdo" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>A0 - Lesson 5: Family</p></div>
-                </div>
-
-                <div id="a1" class="video-grid">
-                    <div class="video-card"><iframe src="https://www.youtube.com/embed/VIDEO_ID" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>A1 - Lesson 1: To Be (am/is/are)</p></div>
-                    <div class="video-card"><iframe src="https://www.youtube.com/embed/VIDEO_ID" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>A1 - Lesson 2: Present Simple</p></div>
-                    <div class="video-card"><iframe src="https://www.youtube.com/embed/VIDEO_ID" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>A1 - Lesson 3: Present Continuous</p></div>
-                    <div class="video-card"><iframe src="https://www.youtube.com/embed/VIDEO_ID" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>A1 - Lesson 4: Daily Routine</p></div>
-                    <div class="video-card"><iframe src="https://www.youtube.com/embed/VIDEO_ID" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>A1 - Lesson 5: Food & Drinks</p></div>
-                </div>
-
-                <div id="a2" class="video-grid">
-                    <div class="video-card"><iframe src="https://www.youtube.com/embed/VIDEO_ID" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>A2 - Lesson 1: Past Simple</p></div>
-                    <div class="video-card"><iframe src="https://www.youtube.com/embed/VIDEO_ID" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>A2 - Lesson 2: Going to / Will</p></div>
-                    <div class="video-card"><iframe src="https://www.youtube.com/embed/VIDEO_ID" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>A2 - Lesson 3: Comparatives</p></div>
-                    <div class="video-card"><iframe src="https://www.youtube.com/embed/VIDEO_ID" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>A2 - Lesson 4: At the Airport</p></div>
-                    <div class="video-card"><iframe src="https://www.youtube.com/embed/VIDEO_ID" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>A2 - Lesson 5: Shopping</p></div>
-                </div>
-
-                <div id="b1" class="video-grid">
-                    <div class="video-card"><iframe src="https://www.youtube.com/embed/VIDEO_ID" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>B1 - Lesson 1: Present Perfect</p></div>
-                    <div class="video-card"><iframe src="https://www.youtube.com/embed/VIDEO_ID" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>B1 - Lesson 2: Conditionals</p></div>
-                    <div class="video-card"><iframe src="https://www.youtube.com/embed/VIDEO_ID" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>B1 - Lesson 3: Passive Voice</p></div>
-                    <div class="video-card"><iframe src="https://www.youtube.com/embed/VIDEO_ID" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>B1 - Lesson 4: Phrasal Verbs</p></div>
-                    <div class="video-card"><iframe src="https://www.youtube.com/embed/VIDEO_ID" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe><p>B1 - Lesson 5: Speaking Tips</p></div>
-                </div>
-            </div>
-
-            <!-- 4. HOMEWORK SUB-VIEW -->
-            <div id="subHomework" class="learn-subview" style="display: none;">
-                <div class="hero-banner">
-                    <div class="hero-top">
-                        <span class="hero-tag">Homework & Contact</span>
+                        <span class="hero-tag">Yordam va Vazifa</span>
                         <span class="hero-status"><span class="status-dot"></span> Telegram</span>
                     </div>
-                    <h1>Uyga vazifa va bog'lanish</h1>
-                    <p>Audio yoki yozma vazifalarni rasmiy Telegram guruhga yuboring</p>
+                    <h1>Ustoz va Telegram guruh</h1>
+                    <p>Savollar va uyga vazifalar uchun rasmiy Telegram guruhga o'ting</p>
                 </div>
 
-                <div class="panel-card" style="text-align: center;">
-                    <h3 style="margin-bottom: 8px; color: #111827;">Abdullajon's English Telegram guruhi</h3>
-                    <p style="color: #4b5563;">Savollar va uyga vazifalar uchun quyidagi tugma orqali guruhga o'ting.</p>
+                <div class="panel-card" style="text-align:center;">
+                    <h3 style="margin-bottom:8px; color:#111827;">Abdullajon's English Telegram guruhi</h3>
+                    <p style="color:#4b5563;">Darslar bo'yicha savol bersangiz yoki vazifa yuborsangiz bo'ladi.</p>
                     <a href="https://t.me/abdullajons_english777" target="_blank" class="tg-link-btn">Telegram guruhga o'tish</a>
                 </div>
             </div>
-
         </section>
 
-        <!-- ME SECTION (Username va parolni o'zgartirish) -->
+        <!-- ME / PROFILE -->
         <section id="meView" class="view-section">
             <div class="hero-banner">
                 <div class="hero-top">
-                    <span class="hero-tag">Account Settings</span>
-                    <span class="hero-status"><span class="status-dot"></span> Profile</span>
+                    <span class="hero-tag">Profil</span>
+                    <span class="hero-status"><span class="status-dot"></span> Sozlamalar</span>
                 </div>
-                <h1>Me</h1>
-                <p>Akkount ma'lumotlari: username va parolni yangilash</p>
+                <h1>Profil sozlamalari</h1>
+                <p>Username va parolni yangilash</p>
             </div>
 
             <div class="me-grid">
                 <div class="panel-card">
-                    <h3 style="margin-bottom: 12px; color: #111827;">Username o'zgartirish</h3>
+                    <h3 style="margin-bottom:12px; color:#111827;">Username o'zgartirish</h3>
                     <form onsubmit="handleChangeUsername(event)">
                         <div class="field-group">
                             <label for="newUsernameInput">Yangi Username</label>
                             <input type="text" id="newUsernameInput" required placeholder="Kamida 3 belgi">
                         </div>
-                        <button type="submit" class="primary-btn">Username saqlash</button>
+                        <button type="submit" class="primary-btn">Saqlash</button>
                     </form>
                     <div id="usernameChangeMsg" class="status-text"></div>
                 </div>
 
                 <div class="panel-card">
-                    <h3 style="margin-bottom: 12px; color: #111827;">Parol o'zgartirish</h3>
+                    <h3 style="margin-bottom:12px; color:#111827;">Parol o'zgartirish</h3>
                     <form onsubmit="handleChangePassword(event)">
                         <div class="field-group">
                             <label for="currentPasswordInput">Joriy parol</label>
-                            <input type="password" id="currentPasswordInput" required placeholder="Hozirgi parolingiz">
+                            <input type="password" id="currentPasswordInput" required placeholder="Hozirgi parol">
                         </div>
                         <div class="field-group">
                             <label for="newPasswordInput">Yangi parol</label>
                             <input type="password" id="newPasswordInput" required placeholder="Kamida 4 belgi">
                         </div>
-                        <button type="submit" class="primary-btn">Parolni yangilash</button>
+                        <button type="submit" class="primary-btn">Yangilash</button>
                     </form>
                     <div id="passwordChangeMsg" class="status-text"></div>
                 </div>
             </div>
         </section>
 
-        <!-- ADMIN SECTION (Ustoz paneli) -->
+        <!-- ADMIN SECTION -->
         <section id="adminView" class="view-section">
             <div class="hero-banner">
                 <div class="hero-top">
-                    <span class="hero-tag">❄️ Yangi Yil 2027 · Ustoz</span>
+                    <span class="hero-tag">Ustoz boshqaruvi</span>
                     <span class="hero-status"><span class="status-dot"></span> Admin</span>
                 </div>
                 <h1>Ustoz paneli</h1>
-                <p>Yangi lesson qo'shish, darsga videodars yuklash va yangi quiz yaratish</p>
+                <p>Daraja bo'yicha dars qo'shish, video biriktirish va Supabase (`site_content`) bilan sinxronlash</p>
             </div>
 
             <div class="me-grid">
                 <div class="panel-card">
-                    <h3 style="margin-bottom:12px; color:#111827;">➕ Yangi Lesson qo'shish</h3>
-                    <form onsubmit="handleAddCustomLesson(event)">
-                        <div class="field-group">
-                            <label for="newLessonTitle">Lesson nomi</label>
-                            <input type="text" id="newLessonTitle" required placeholder="Masalan: Present Perfect (I have done)">
-                        </div>
-                        <div class="field-group">
-                            <label for="newLessonFormula">Formula</label>
-                            <input type="text" id="newLessonFormula" required placeholder="Masalan: have / has + V3">
-                        </div>
-                        <div class="field-group">
-                            <label for="newLessonRule">Qoida (tushuntirish)</label>
-                            <input type="text" id="newLessonRule" required placeholder="Qisqacha qoida">
-                        </div>
-                        <div class="field-group">
-                            <label for="newLessonExamples">Misollar (har birini yangi qator yoki ; bilan ajrating)</label>
-                            <input type="text" id="newLessonExamples" placeholder="I have finished my work.; She has visited London.">
-                        </div>
-                        <div class="field-group">
-                            <label for="newLessonVideoUrl">Videodars havolasi (ixtiyoriy, YouTube yoki video link)</label>
-                            <input type="text" id="newLessonVideoUrl" placeholder="https://www.youtube.com/watch?v=... yoki .mp4 link">
-                        </div>
-                        <button type="submit" class="primary-btn">Lesson qo'shish</button>
-                    </form>
-                    <div id="addLessonMsg" class="status-text"></div>
-                </div>
-
-                <div class="panel-card">
-                    <h3 style="margin-bottom:12px; color:#111827;">🎬 Videodars yuklash (Lessons bo'limiga)</h3>
+                    <h3 style="margin-bottom:12px; color:#111827;">🎬 Unit’ga videodars biriktirish</h3>
                     <form onsubmit="handleUploadLessonVideo(event)">
                         <div class="field-group">
-                            <label for="videoTargetUnitSelect">Qaysi Lesson ga yuklansin?</label>
-                            <select id="videoTargetUnitSelect" style="width:100%; padding:10px 12px; border:1px solid #d1d5db; border-radius:10px; background:#fff; font-size:0.95rem;"></select>
+                            <label for="videoTargetUnitSelect">Qaysi Unit’ga biriktirilsin?</label>
+                            <select id="videoTargetUnitSelect"></select>
                         </div>
                         <div class="field-group">
                             <label for="videoLessonTitleInput">Video sarlavhasi</label>
-                            <input type="text" id="videoLessonTitleInput" placeholder="Masalan: Unit 1 tushuntirish videosi">
+                            <input type="text" id="videoLessonTitleInput" placeholder="Masalan: Greetings videodars">
                         </div>
                         <div class="field-group">
-                            <label for="videoUrlInput">YouTube / Video havolasi</label>
-                            <input type="text" id="videoUrlInput" placeholder="https://youtu.be/... yoki https://.../video.mp4">
-                        </div>
-                        <div class="field-group">
-                            <label for="videoFileInput">Yoki qurilmadan video fayl tanlang</label>
-                            <input type="file" id="videoFileInput" accept="video/*">
+                            <label for="videoUrlInput">YouTube havolasi (Unlisted / Public)</label>
+                            <input type="text" id="videoUrlInput" required placeholder="https://youtu.be/... yoki https://www.youtube.com/watch?v=...">
                         </div>
                         <button type="submit" class="primary-btn">Videodarsni biriktirish</button>
                     </form>
                     <div id="uploadVideoMsg" class="status-text"></div>
                 </div>
-            </div>
 
-            <div class="panel-card">
-                <h3 style="margin-bottom:12px; color:#111827;">✅ Yangi Quiz savol qo'shish</h3>
-                <form onsubmit="handleAddCustomQuiz(event)">
-                    <div class="me-grid">
+                <div class="panel-card">
+                    <h3 style="margin-bottom:12px; color:#111827;">➕ Yangi Unit qo'shish</h3>
+                    <form onsubmit="handleAddCustomLesson(event)">
                         <div class="field-group">
-                            <label for="newQuizUnitSelect">Unitni tanlang</label>
-                            <select id="newQuizUnitSelect" style="width:100%; padding:10px 12px; border:1px solid #d1d5db; border-radius:10px; background:#fff; font-size:0.95rem;"></select>
-                        </div>
-                        <div class="field-group">
-                            <label for="newQuizCorrectSelect">To'g'ri javob</label>
-                            <select id="newQuizCorrectSelect" style="width:100%; padding:10px 12px; border:1px solid #d1d5db; border-radius:10px; background:#fff; font-size:0.95rem;">
-                                <option value="0">A variant</option>
-                                <option value="1">B variant</option>
-                                <option value="2">C variant</option>
+                            <label for="newLessonLevel">Daraja</label>
+                            <select id="newLessonLevel">
+                                <option value="A0">A0 · Starter</option>
+                                <option value="A1">A1 · Beginner</option>
+                                <option value="A2">A2 · Elementary</option>
+                                <option value="B1">B1 · Intermediate</option>
                             </select>
                         </div>
-                    </div>
-                    <div class="field-group">
-                        <label for="newQuizPrompt">Savol matni</label>
-                        <input type="text" id="newQuizPrompt" required placeholder="Masalan: They ______ to Tashkent yesterday.">
-                    </div>
-                    <div class="me-grid">
                         <div class="field-group">
-                            <label for="newQuizOptA">A variant</label>
-                            <input type="text" id="newQuizOptA" required placeholder="go">
+                            <label for="newLessonTitle">Unit nomi</label>
+                            <input type="text" id="newLessonTitle" required placeholder="Masalan: Daily Routines">
                         </div>
                         <div class="field-group">
-                            <label for="newQuizOptB">B variant</label>
-                            <input type="text" id="newQuizOptB" required placeholder="went">
+                            <label for="newLessonFormula">Qisqa formula / qoida</label>
+                            <input type="text" id="newLessonFormula" required placeholder="Masalan: I wake up at 7:00.">
                         </div>
                         <div class="field-group">
-                            <label for="newQuizOptC">C variant</label>
-                            <input type="text" id="newQuizOptC" required placeholder="going">
+                            <label for="newLessonRule">Tushuntirish</label>
+                            <input type="text" id="newLessonRule" required placeholder="Qisqa va tushunarli tushuntirish">
                         </div>
-                    </div>
-                    <div class="field-group">
-                        <label for="newQuizExplain">Izoh (ixtiyoriy)</label>
-                        <input type="text" id="newQuizExplain" placeholder="Qisqacha tushuntirish">
-                    </div>
-                    <button type="submit" class="primary-btn">Quiz savol qo'shish</button>
-                </form>
-                <div id="addQuizMsg" class="status-text"></div>
-            </div>
-
-            <div class="panel-card">
-                <h3 style="margin-bottom:8px; color:#111827;">📦 Kontentni fayl orqali ulashish (Backend-siz)</h3>
-                <p style="font-size:0.88rem; color:#4b5563; margin-bottom:12px;">
-                    Backend ishlatmasdan, qo'shilgan lesson, quiz va videolarni bitta <strong>.json</strong> fayl qilib yuklab oling va o'quvchilarga yuboring. O'quvchilar esa faylni yuklab, hamma yangi materiallarni ko'ra oladi.
-                </p>
-                <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
-                    <button type="button" class="primary-btn" onclick="downloadContentFile()">⬇️ Kontent faylini yuklab olish (.json)</button>
-                    <label class="filter-pill" style="cursor:pointer;">
-                        ⬆️ Fayldan yuklash (.json)
-                        <input type="file" id="contentFileInput" accept=".json,application/json" style="display:none;" onchange="handleContentFileUpload(event)">
-                    </label>
+                        <div class="field-group">
+                            <label for="newLessonVideoUrl">YouTube video havolasi (ixtiyoriy)</label>
+                            <input type="text" id="newLessonVideoUrl" placeholder="https://youtu.be/...">
+                        </div>
+                        <button type="submit" class="primary-btn">Unit qo'shish</button>
+                    </form>
+                    <div id="addLessonMsg" class="status-text"></div>
                 </div>
-                <div id="bundleSyncMsg" class="status-text"></div>
             </div>
 
             <div class="panel-card">
-                <h3 style="margin-bottom:8px; color:#111827;">🗄️ Supabase baza ulanishi (site_content)</h3>
+                <h3 style="margin-bottom:8px; color:#111827;">🗄️ Supabase baza sinxronlash (site_content · id='main')</h3>
                 <p style="font-size:0.88rem; color:#4b5563; margin-bottom:12px;">
-                    <strong>Project URL</strong> va <strong>Publishable key</strong> (`sb_publishable_...`) ni kiritsangiz, dars, test va videolar Supabase’dagi <code>site_content</code> jadvaliga saqlanadi va sahifa ochilganda avtomatik yuklanadi.
+                    O'zgarishlarni bazaga yuboring — o'quvchilar saytga kirganda avtomatik yuklanadi.
                 </p>
                 <div class="me-grid">
                     <div class="field-group">
@@ -1276,55 +778,190 @@
                         <input type="text" id="supabaseUrlInput" placeholder="https://your-project-ref.supabase.co">
                     </div>
                     <div class="field-group">
-                        <label for="supabaseKeyInput">Publishable API Key</label>
-                        <input type="text" id="supabaseKeyInput" placeholder="sb_publishable_...">
+                        <label for="supabaseKeyInput">Publishable / Anon API Key</label>
+                        <input type="text" id="supabaseKeyInput" placeholder="sb_publishable_... yoki eyJ...">
                     </div>
                 </div>
                 <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                    <button type="button" class="primary-btn" onclick="saveCloudDbConfig()">Bazani ulash va saqlash</button>
+                    <button type="button" class="primary-btn" onclick="saveCloudDbConfig()">Sozlamani saqlash</button>
                     <button type="button" class="filter-pill" onclick="pushContentToCloud()">⬆️ Kontentni bazaga yuborish</button>
                     <button type="button" class="filter-pill" onclick="pullContentFromCloud(true)">⬇️ Bazadan yuklash</button>
                 </div>
                 <div id="cloudDbMsg" class="status-text"></div>
             </div>
         </section>
-
     </main>
 
     <script>
-        const VALID_ACCESS_CODES = [
-            "ENGWITA1211",
-            "ABDULLA-A0",
-            "ABDULLA-A1",
-            "ABDULLA-A2",
-            "ABDULLA-B1",
-            "STUDENT2026"
-        ];
-
+        const VALID_ACCESS_CODES = ["ENGWITA1211", "ABDULLA-A0", "ABDULLA-A1", "ABDULLA-A2", "ABDULLA-B1", "STUDENT2026"];
         const USERS_STORAGE_KEY = "abdullajons_users_v3";
         const SESSION_STORAGE_KEY = "abdullajons_session_v3";
         const SNOW_STORAGE_KEY = "abdullajons_snow_enabled_v1";
         const TEACHER_USER = "abdullajon_admin";
         const TEACHER_ACCESS_CODE = "ABDULLAJON-TEACHER-2027";
 
+        const CUSTOM_UNITS_KEY = "abdullajons_custom_units_v1";
+        const UNIT_VIDEOS_KEY = "abdullajons_unit_videos_v1";
+        const SUPABASE_URL_KEY = "abdullajons_supabase_url_v1";
+        const SUPABASE_KEY_KEY = "abdullajons_supabase_key_v1";
+
+        const LEVEL_META = {
+            A0: { title: "A0 — Starter (Noldan boshlash)", desc: "Alifbo, sonlar, salomlashish va eng birinchi asosiy so'zlar." },
+            A1: { title: "A1 — Beginner (Boshlang'ich)", desc: "Kundalik gaplar, hozirgi zamon va oddiy muloqot." },
+            A2: { title: "A2 — Elementary (O'rtadan quyi)", desc: "O'tgan va kelasi zamonlar, taqqoslash va hayotiy vaziyatlar." },
+            B1: { title: "B1 — Intermediate (O'rta daraja)", desc: "Murakkabroq zamonlar, shart gaplar va erkinroq ifoda." }
+        };
+
+        const BASE_UNITS = [
+            {
+                id: 1,
+                level: "A0",
+                title: "Alphabet & Sounds",
+                formula: "A–Z harflari va talaffuzi",
+                rule: "Ingliz alifbosida 26 ta harf bor. So'zlarni to'g'ri o'qish va yozish uchun harf nomlari va asosiy tovushlarni bilish kerak.",
+                videoUrl: "https://www.youtube.com/watch?v=um3YrKRfsr0",
+                videoTitle: "A0 · Alphabet videodars",
+                examples: ["Apple — olma", "Book — kitob", "Cat — mushuk"],
+                vocab: [
+                    { en: "letter", uz: "harf" },
+                    { en: "sound", uz: "tovush" },
+                    { en: "spell", uz: "harflab aytmoq" }
+                ],
+                quiz: [
+                    { q: "Ingliz alifbosida nechta harf bor?", opts: ["24", "26", "28"], ans: 1 }
+                ]
+            },
+            {
+                id: 2,
+                level: "A0",
+                title: "Numbers 1–20",
+                formula: "One, two, three... twenty",
+                rule: "Sanoq sonlar miqdor, yosh, vaqt va narxlarni aytishda ishlatiladi.",
+                videoUrl: "https://www.youtube.com/watch?v=VYeBYn970a8",
+                videoTitle: "A0 · Numbers videodars",
+                examples: ["I have two brothers.", "She is ten years old."],
+                vocab: [
+                    { en: "one", uz: "bir" },
+                    { en: "ten", uz: "o'n" },
+                    { en: "twenty", uz: "yigirma" }
+                ],
+                quiz: [
+                    { q: "'10' inglizchada qanday aytiladi?", opts: ["ten", "two", "twelve"], ans: 0 }
+                ]
+            },
+            {
+                id: 3,
+                level: "A0",
+                title: "Greetings & Introductions",
+                formula: "Hello! My name is ...",
+                rule: "Tanishish va salomlashishda rasmiy va norasmiy iboralar ishlatiladi.",
+                videoUrl: "https://www.youtube.com/watch?v=amxeGGNwwzE",
+                videoTitle: "A0 · Greetings videodars",
+                examples: ["Hello! Nice to meet you.", "Hi, I'm Abdullajon."],
+                vocab: [
+                    { en: "hello", uz: "salom" },
+                    { en: "name", uz: "ism" },
+                    { en: "meet", uz: "uchrashmoq / tanishmoq" }
+                ],
+                quiz: [
+                    { q: "Tanishuvda 'Tanishganimdan xursandman' qanday aytiladi?", opts: ["Goodbye", "Nice to meet you", "Good night"], ans: 1 }
+                ]
+            },
+            {
+                id: 4,
+                level: "A1",
+                title: "Present Continuous (I am doing)",
+                formula: "am / is / are + V-ing",
+                rule: "Ayni paytda davom etayotgan ish-harakat uchun ishlatiladi.",
+                videoUrl: "",
+                videoTitle: "A1 · Present Continuous",
+                examples: ["I am studying English now.", "She is reading a book."],
+                vocab: [
+                    { en: "now", uz: "hozir" },
+                    { en: "study", uz: "o'qimoq / o'rganmoq" },
+                    { en: "listen", uz: "tinglamoq" }
+                ],
+                quiz: [
+                    { q: "She ______ to music right now.", opts: ["listen", "is listening", "listens"], ans: 1 }
+                ]
+            },
+            {
+                id: 5,
+                level: "A1",
+                title: "Present Simple (I do)",
+                formula: "V1 (he/she/it: V-s/-es)",
+                rule: "Kundalik odat va umumiy haqiqatlar uchun ishlatiladi.",
+                videoUrl: "",
+                videoTitle: "A1 · Present Simple",
+                examples: ["I wake up at 7 a.m.", "He works every day."],
+                vocab: [
+                    { en: "usually", uz: "odatda" },
+                    { en: "every day", uz: "har kuni" },
+                    { en: "work", uz: "ishlamoq" }
+                ],
+                quiz: [
+                    { q: "He ______ coffee in the morning.", opts: ["drink", "drinks", "drinking"], ans: 1 }
+                ]
+            },
+            {
+                id: 6,
+                level: "A2",
+                title: "Past Simple (I did)",
+                formula: "V2 / V-ed | did + V1",
+                rule: "O'tgan zamonda tugagan ish-harakatlar uchun ishlatiladi.",
+                videoUrl: "",
+                videoTitle: "A2 · Past Simple",
+                examples: ["We visited Samarkand last year.", "I didn't go out yesterday."],
+                vocab: [
+                    { en: "yesterday", uz: "kecha" },
+                    { en: "last week", uz: "o'tgan hafta" },
+                    { en: "visit", uz: "tashrif buyurmoq" }
+                ],
+                quiz: [
+                    { q: "They ______ to Tashkent yesterday.", opts: ["go", "went", "going"], ans: 1 }
+                ]
+            },
+            {
+                id: 7,
+                level: "B1",
+                title: "Present Perfect (I have done)",
+                formula: "have / has + V3",
+                rule: "Natijasi hozir ko'rinadigan yoki tajriba bildiradigan o'tgan harakat uchun ishlatiladi.",
+                videoUrl: "",
+                videoTitle: "B1 · Present Perfect",
+                examples: ["I have finished my homework.", "Have you ever been to London?"],
+                vocab: [
+                    { en: "already", uz: "allaqachon" },
+                    { en: "yet", uz: "hali" },
+                    { en: "experience", uz: "tajriba" }
+                ],
+                quiz: [
+                    { q: "I have ______ my homework.", opts: ["finish", "finishing", "finished"], ans: 2 }
+                ]
+            }
+        ];
+
+        let currentLevel = "A0";
+        let currentUnitFilter = "all";
+        let selectedUnitId = null;
+
         function initWinterSnow() {
             const layer = document.getElementById("snowLayer");
             if (!layer) return;
             layer.innerHTML = "";
             const flakes = ["❄", "❅", "❆", "•"];
-            for (let i = 0; i < 45; i++) {
+            for (let i = 0; i < 35; i++) {
                 const el = document.createElement("span");
                 el.className = "snowflake";
                 el.textContent = flakes[i % flakes.length];
-                el.style.left = `${Math.round((i * 2.25) % 99)}%`;
-                el.style.fontSize = `${10 + (i % 5) * 4}px`;
-                el.style.animationDuration = `${6 + (i % 7) * 2}s`;
-                el.style.animationDelay = `${-((i % 10) * 1.1)}s`;
+                el.style.left = `${Math.round((i * 2.9) % 99)}%`;
+                el.style.fontSize = `${10 + (i % 4) * 4}px`;
+                el.style.animationDuration = `${7 + (i % 6) * 2}s`;
+                el.style.animationDelay = `${-((i % 9) * 1.1)}s`;
                 layer.appendChild(el);
             }
             const saved = localStorage.getItem(SNOW_STORAGE_KEY);
-            const enabled = saved === null ? true : saved === "true";
-            applySnowState(enabled);
+            applySnowState(saved === null ? true : saved === "true");
         }
 
         function applySnowState(enabled) {
@@ -1337,266 +974,230 @@
 
         function toggleSnowEffect() {
             const current = localStorage.getItem(SNOW_STORAGE_KEY);
-            const isOn = current === null ? true : current === "true";
-            applySnowState(!isOn);
+            applySnowState(!(current === null ? true : current === "true"));
         }
-
-        const UNITS_DATA = [
-            {
-                id: 1,
-                title: "Present continuous (I am doing)",
-                formula: "am / is / are + V-ing",
-                rule: "Hozir, ayni paytda yoki shu kunlarda boshlanib, hali tugamagan ish-harakat va o'zgarishlar uchun ishlatiladi.",
-                badge: "5 ta test",
-                examples: [
-                    "She's driving to work. (U ishga mashinada ketyapti — ayni damda.)",
-                    "I'm reading a good book at the moment. (Shu kunlarda yaxshi kitob o'qiyapman.)",
-                    "Your English is getting better. (Inglizchangiz yaxshilanyapti.)"
-                ]
-            },
-            {
-                id: 2,
-                title: "Present simple (I do)",
-                formula: "V1 (he/she/it: V-s/-es) | do/does + V",
-                rule: "Umumiy haqiqatlar, odatiy va takrorlanadigan harakatlar uchun ishlatiladi. So'roq va inkorda do / does va don't / doesn't ishlatiladi.",
-                badge: "5 ta test",
-                examples: [
-                    "The earth goes round the sun. (Yer quyosh atrofida aylanadi.)",
-                    "I usually go away at weekends. (Men odatda dam olish kunlari chiqib ketaman.)",
-                    "Where do you come from? / Rice doesn't grow in cold climates."
-                ]
-            },
-            {
-                id: 3,
-                title: "Present continuous va Present simple 1",
-                formula: "am/is/are + V-ing (vaqtinchalik/hozir) | V1/Vs (doimiy)",
-                rule: "Continuous vaqtinchalik yoki ayni paytdagi tugallanmagan holatni, Simple doimiy yoki takrorlanadigan holatni bildiradi. I'm always doing me'yordan ortiq takrorlanish uchun ishlatiladi.",
-                badge: "5 ta test",
-                examples: [
-                    "The water is boiling. (Suv qaynayapti.) vs. Water boils at 100°C.",
-                    "I'm living with friends for now. vs. My parents live in London.",
-                    "I'm always losing my keys. (Kalitlarimni doim yo'qotib yuraman — tez-tez.)"
-                ]
-            },
-            {
-                id: 4,
-                title: "Present continuous va Present simple 2",
-                formula: "Holat fe'llari: Simple | Hozirgi xulq: am/is/are + being + sifat",
-                rule: "Holat/tuyg'u fe'llari (like, want, know, believe, understand, need, seem...) odatda Continuous da ishlatilmaydi. Think fikr bildirsa Simple, o'ylash jarayonida Continuous bo'lishi mumkin.",
-                badge: "5 ta test",
-                examples: [
-                    "I want something to eat. / Do you understand?",
-                    "I think she's right. (Fikrimcha...) vs. I'm thinking about it. (O'ylayapman.)",
-                    "He's being selfish right now. (U hozir o'zboshimchalik qilyapti.)"
-                ]
-            },
-            {
-                id: 5,
-                title: "Past simple (I did)",
-                formula: "V2 / V-ed | did/didn't + V | was / were",
-                rule: "O'tgan zamonda boshlanib, o'tgan zamonda tugagan ish-harakatlar uchun ishlatiladi. To'g'ri fe'llarga -ed qo'shiladi, noto'g'ri fe'llar o'z shaklini o'zgartiradi.",
-                badge: "5 ta test",
-                examples: [
-                    "Mozart wrote music and lived from 1756 to 1791.",
-                    "Did you enjoy the party? / I didn't buy anything.",
-                    "They were late, and I was annoyed."
-                ]
-            }
-        ];
-
-        const CUSTOM_UNITS_KEY = "abdullajons_custom_units_v1";
-        const CUSTOM_QUIZZES_KEY = "abdullajons_custom_quizzes_v1";
-        const UNIT_VIDEOS_KEY = "abdullajons_unit_videos_v1";
-        let currentUnitFilter = "all";
-        let selectedUnitId = null;
 
         function getCustomUnits() {
-            try {
-                return JSON.parse(localStorage.getItem(CUSTOM_UNITS_KEY) || "[]");
-            } catch (e) {
-                return [];
-            }
+            try { return JSON.parse(localStorage.getItem(CUSTOM_UNITS_KEY) || "[]"); } catch (e) { return []; }
         }
-
-        function saveCustomUnits(list) {
-            localStorage.setItem(CUSTOM_UNITS_KEY, JSON.stringify(list));
-        }
-
+        function saveCustomUnits(list) { localStorage.setItem(CUSTOM_UNITS_KEY, JSON.stringify(list)); }
         function getUnitVideoMap() {
-            try {
-                return JSON.parse(localStorage.getItem(UNIT_VIDEOS_KEY) || "{}");
-            } catch (e) {
-                return {};
-            }
+            try { return JSON.parse(localStorage.getItem(UNIT_VIDEOS_KEY) || "{}"); } catch (e) { return {}; }
         }
-
-        function saveUnitVideoMap(map) {
-            localStorage.setItem(UNIT_VIDEOS_KEY, JSON.stringify(map));
-        }
+        function saveUnitVideoMap(map) { localStorage.setItem(UNIT_VIDEOS_KEY, JSON.stringify(map)); }
 
         function getAllUnits() {
             const videoMap = getUnitVideoMap();
-            const merged = [...UNITS_DATA, ...getCustomUnits()].map(u => {
+            return [...BASE_UNITS, ...getCustomUnits()].map(u => {
                 const v = videoMap[String(u.id)];
-                if (v && v.videoUrl) {
-                    return { ...u, videoUrl: v.videoUrl, videoTitle: v.videoTitle || u.videoTitle || `Unit ${u.id} videodars` };
-                }
-                return { ...u };
+                const videoUrl = (v && v.videoUrl) ? v.videoUrl : (u.videoUrl || "");
+                const videoTitle = (v && v.videoTitle) ? v.videoTitle : (u.videoTitle || `Unit ${u.id} videodars`);
+                return {
+                    ...u,
+                    level: u.level || "A1",
+                    videoUrl,
+                    videoTitle,
+                    vocab: Array.isArray(u.vocab) ? u.vocab : [],
+                    quiz: Array.isArray(u.quiz) ? u.quiz : []
+                };
             });
-            return merged;
-        }
-
-        function getCustomQuizzes() {
-            try {
-                return JSON.parse(localStorage.getItem(CUSTOM_QUIZZES_KEY) || "[]");
-            } catch (e) {
-                return [];
-            }
-        }
-
-        function saveCustomQuizzes(list) {
-            localStorage.setItem(CUSTOM_QUIZZES_KEY, JSON.stringify(list));
-        }
-
-        function getAllQuizBank() {
-            return [...QUIZ_BANK, ...getCustomQuizzes()];
-        }
-
-        function exportSharedContentBundle() {
-            return {
-                version: 1,
-                customUnits: getCustomUnits(),
-                customQuizzes: getCustomQuizzes(),
-                unitVideos: getUnitVideoMap()
-            };
-        }
-
-        function importSharedContentBundle(bundle) {
-            if (!bundle || typeof bundle !== "object") return false;
-            if (Array.isArray(bundle.customUnits)) {
-                const existing = getCustomUnits();
-                const byId = new Map(existing.map(u => [String(u.id), u]));
-                bundle.customUnits.forEach(u => {
-                    if (u && u.id != null) byId.set(String(u.id), u);
-                });
-                saveCustomUnits(Array.from(byId.values()));
-            }
-            if (Array.isArray(bundle.customQuizzes)) {
-                const existingQ = getCustomQuizzes();
-                const byQid = new Map(existingQ.map(q => [String(q.id), q]));
-                bundle.customQuizzes.forEach(q => {
-                    if (q && q.id != null) byQid.set(String(q.id), q);
-                });
-                saveCustomQuizzes(Array.from(byQid.values()));
-            }
-            if (bundle.unitVideos && typeof bundle.unitVideos === "object") {
-                const mergedVid = { ...getUnitVideoMap(), ...bundle.unitVideos };
-                saveUnitVideoMap(mergedVid);
-            }
-            renderUnits();
-            populateAdminUnitSelects();
-            if (!quizRunning) {
-                preparePreviewQuestions();
-            }
-            if (selectedUnitId != null) {
-                openUnitDetail(selectedUnitId);
-            }
-            return true;
         }
 
         function toEmbedVideoUrl(rawUrl) {
             const url = (rawUrl || "").trim();
-            if (!url) return "";
-            const ytWatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
-            if (ytWatch) {
-                return `https://www.youtube.com/embed/${ytWatch[1]}`;
-            }
-            const ytEmbed = url.match(/youtube\.com\/embed\/([A-Za-z0-9_-]{6,})/);
-            if (ytEmbed) {
-                return `https://www.youtube.com/embed/${ytEmbed[1]}`;
-            }
-            return url;
-        }
-
-        function isDirectVideoFile(url) {
-            return /\.(mp4|webm|ogg)(\?.*)?$/i.test(url || "") || (url || "").startsWith("data:video/");
+            if (!url || url.includes("VIDEO_ID")) return "";
+            const m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([A-Za-z0-9_-]{6,})/);
+            return m ? `https://www.youtube.com/embed/${m[1]}` : url;
         }
 
         function renderLessonVideoBlock(unit) {
-            const raw = (unit.videoUrl || "").trim();
-            if (!raw) return "";
-            const title = unit.videoTitle || `Unit ${unit.id} videodars`;
-            if (isDirectVideoFile(raw)) {
-                return `
-                    <div style="margin-top:14px; padding-top:12px; border-top:1px solid #f1efe8;">
-                        <div style="font-weight:800; color:#111827; margin-bottom:8px;">🎬 ${title}</div>
-                        <video controls src="${raw}" style="width:100%; max-height:340px; border-radius:12px; background:#000;"></video>
-                    </div>
-                `;
+            const embed = toEmbedVideoUrl(unit.videoUrl);
+            if (!embed) {
+                return `<div style="margin-top:14px; padding:12px; background:#faf9f5; border-radius:10px; color:#6b7280; font-size:0.9rem;">🎬 Bu Unit uchun videodars hali biriktirilmagan.</div>`;
             }
-            const embed = toEmbedVideoUrl(raw);
             return `
                 <div style="margin-top:14px; padding-top:12px; border-top:1px solid #f1efe8;">
-                    <div style="font-weight:800; color:#111827; margin-bottom:8px;">🎬 ${title}</div>
+                    <div style="font-weight:800; color:#111827; margin-bottom:8px;">1. Videodars — ${unit.videoTitle}</div>
                     <iframe src="${embed}" style="width:100%; height:280px; border:none; border-radius:12px;" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </div>
             `;
         }
 
-        function populateAdminUnitSelects() {
-            const units = getAllUnits();
-            const vSel = document.getElementById("videoTargetUnitSelect");
-            const qSel = document.getElementById("newQuizUnitSelect");
-            if (vSel) {
-                vSel.innerHTML = units.map(u => `<option value="${u.id}">Unit ${u.id}: ${u.title}</option>`).join("");
-            }
-            if (qSel) {
-                qSel.innerHTML = units.map(u => `<option value="u${u.id}">Unit ${u.id}: ${u.title}</option>`).join("");
-            }
+        function selectLevel(level) {
+            currentLevel = level;
+            selectedUnitId = null;
+            document.getElementById("lessonDetailBox").style.display = "none";
+            document.querySelectorAll("#levelSelector .level-pill").forEach(btn => {
+                btn.classList.toggle("active", btn.dataset.level === level);
+            });
+            const meta = LEVEL_META[level] || LEVEL_META.A1;
+            document.getElementById("currentLevelTitle").textContent = meta.title;
+            document.getElementById("currentLevelDesc").textContent = meta.desc;
+            document.getElementById("levelProgressLabel").textContent = `${level} bo'yicha natija`;
+            renderUnits();
         }
 
-        function handleAddCustomLesson(event) {
-            event.preventDefault();
-            const msg = document.getElementById("addLessonMsg");
-            const title = document.getElementById("newLessonTitle").value.trim();
-            const formula = document.getElementById("newLessonFormula").value.trim();
-            const rule = document.getElementById("newLessonRule").value.trim();
-            const exRaw = document.getElementById("newLessonExamples").value.trim();
-            const videoUrl = document.getElementById("newLessonVideoUrl").value.trim();
+        function setUnitFilter(filter) {
+            currentUnitFilter = filter;
+            ["all", "not_done", "done"].forEach(f => {
+                const map = { all: "filterAll", not_done: "filterNotDone", done: "filterDone" };
+                document.getElementById(map[f]).classList.toggle("active", f === filter);
+            });
+            renderUnits();
+        }
 
-            if (!title || !formula || !rule) return;
+        function getUsers() {
+            try { return JSON.parse(localStorage.getItem(USERS_STORAGE_KEY) || "{}"); } catch (e) { return {}; }
+        }
+        function saveUsers(users) { localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users)); }
+        function hashPassword(password) {
+            let hash = 0;
+            for (let i = 0; i < password.length; i++) hash = ((hash << 5) - hash) + password.charCodeAt(i) | 0;
+            return String(hash);
+        }
+        function getCurrentUsername() {
+            const active = localStorage.getItem(SESSION_STORAGE_KEY) || sessionStorage.getItem(SESSION_STORAGE_KEY);
+            const users = getUsers();
+            return active && users[active] ? active : null;
+        }
+        function isTeacherAccount(username) {
+            if (!username) return false;
+            const clean = username.trim().toLowerCase();
+            const users = getUsers();
+            return clean === TEACHER_USER && Boolean(users[clean] && users[clean].role === "teacher");
+        }
+        function getCompletedUnits() {
+            const u = getCurrentUsername();
+            return u ? (getUsers()[u]?.completedUnits || []) : [];
+        }
 
-            const allUnits = getAllUnits();
-            const maxId = allUnits.reduce((m, u) => Math.max(m, Number(u.id) || 0), 0);
-            const examples = exRaw
-                ? exRaw.split(/\n|;/).map(s => s.trim()).filter(Boolean)
-                : [`${title} (${formula})`];
+        function toggleUnitDone(unitId) {
+            const u = getCurrentUsername();
+            if (!u) return;
+            const users = getUsers();
+            const set = new Set(users[u].completedUnits || []);
+            if (set.has(unitId)) set.delete(unitId); else set.add(unitId);
+            users[u].completedUnits = Array.from(set);
+            saveUsers(users);
+            renderUnits();
+            if (selectedUnitId === unitId) openUnitDetail(unitId);
+        }
 
-            const newUnit = {
-                id: maxId + 1,
-                title,
-                formula,
-                rule,
-                badge: "Yangi dars",
-                examples,
-                videoUrl,
-                videoTitle: `${title} — Videodars`
-            };
+        function openUnitDetail(unitId) {
+            selectedUnitId = unitId;
+            const unit = getAllUnits().find(u => Number(u.id) === Number(unitId));
+            if (!unit) return;
+            const isDone = getCompletedUnits().includes(unit.id);
+            const box = document.getElementById("lessonDetailBox");
+            box.style.display = "block";
 
-            const customList = getCustomUnits();
-            customList.push(newUnit);
-            saveCustomUnits(customList);
-            if (videoUrl) {
-                const vMap = getUnitVideoMap();
-                vMap[String(newUnit.id)] = { videoUrl, videoTitle: newUnit.videoTitle };
-                saveUnitVideoMap(vMap);
+            const vocabHtml = unit.vocab.length ? `
+                <div style="margin-top:16px; padding-top:12px; border-top:1px solid #f1efe8;">
+                    <div style="font-weight:800; color:#111827;">3. Dars so'zlari</div>
+                    <div class="vocab-grid">
+                        ${unit.vocab.map(v => `<div class="vocab-item"><div class="vocab-en">${v.en}</div><div class="vocab-uz">${v.uz}</div></div>`).join("")}
+                    </div>
+                </div>
+            ` : "";
+
+            const quizHtml = unit.quiz.length ? `
+                <div style="margin-top:16px; padding-top:12px; border-top:1px solid #f1efe8;">
+                    <div style="font-weight:800; color:#111827; margin-bottom:8px;">4. Mini-test</div>
+                    ${unit.quiz.map((item, idx) => `
+                        <div class="quiz-card">
+                            <div class="quiz-q-text">${idx + 1}. ${item.q}</div>
+                            <div class="quiz-opts">
+                                ${item.opts.map((opt, oIdx) => `
+                                    <button type="button" class="quiz-opt-btn" onclick="checkMiniQuiz(this, ${oIdx === item.ans})">${opt}</button>
+                                `).join("")}
+                            </div>
+                            <div class="quiz-msg"></div>
+                        </div>
+                    `).join("")}
+                </div>
+            ` : "";
+
+            box.innerHTML = `
+                <div class="lesson-detail-header">
+                    <h3>${unit.level} · Unit ${unit.id}: ${unit.title}</h3>
+                    <button type="button" class="mark-done-btn" onclick="toggleUnitDone(${unit.id})">
+                        ${isDone ? "✓ Bajarilgan" : "Bajarildi deb belgilash"}
+                    </button>
+                </div>
+                ${renderLessonVideoBlock(unit)}
+                <div style="margin-top:16px; padding-top:12px; border-top:1px solid #f1efe8;">
+                    <div style="font-weight:800; color:#111827;">2. Qisqa qoida va misollar</div>
+                    <p style="margin-top:6px;">${unit.rule}</p>
+                    <div class="formula-chip">${unit.formula}</div>
+                    <ul class="example-list">${unit.examples.map(ex => `<li>${ex}</li>`).join("")}</ul>
+                </div>
+                ${vocabHtml}
+                ${quizHtml}
+            `;
+            box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+
+        function checkMiniQuiz(btn, isCorrect) {
+            const card = btn.closest(".quiz-card");
+            const msg = card.querySelector(".quiz-msg");
+            card.querySelectorAll(".quiz-opt-btn").forEach(b => {
+                b.disabled = true;
+                b.classList.add("disabled-opt");
+            });
+            btn.classList.remove("disabled-opt");
+            btn.classList.add(isCorrect ? "locked-correct" : "locked-wrong");
+            msg.textContent = isCorrect ? "To'g'ri javob!" : "Noto'g'ri, qoidani yana bir bor ko'ring.";
+            msg.style.color = isCorrect ? "#15803d" : "#dc2626";
+        }
+
+        function renderUnits() {
+            const levelUnits = getAllUnits().filter(u => u.level === currentLevel);
+            const doneList = getCompletedUnits();
+            const total = levelUnits.length;
+            const doneCount = levelUnits.filter(u => doneList.includes(u.id)).length;
+
+            document.getElementById("lessonProgressText").textContent = `${doneCount} / ${total} bajarildi`;
+            document.getElementById("lessonProgressBar").style.width = `${Math.round((doneCount / Math.max(1, total)) * 100)}%`;
+
+            const filtered = levelUnits.filter(u => {
+                const isDone = doneList.includes(u.id);
+                if (currentUnitFilter === "done") return isDone;
+                if (currentUnitFilter === "not_done") return !isDone;
+                return true;
+            });
+
+            const container = document.getElementById("unitList");
+            if (!filtered.length) {
+                container.innerHTML = `<div class="panel-card" style="text-align:center;color:#6b7280;">Bu filtr bo'yicha dars topilmadi.</div>`;
+                return;
             }
 
-            event.target.reset();
-            renderUnits();
-            populateAdminUnitSelects();
-            msg.textContent = `Unit ${newUnit.id} qo'shildi.`;
-            msg.style.color = "#15803d";
+            container.innerHTML = filtered.map((u, i) => {
+                const isDone = doneList.includes(u.id);
+                const hasVideo = Boolean(toEmbedVideoUrl(u.videoUrl));
+                return `
+                    <div class="unit-row" onclick="openUnitDetail(${u.id})">
+                        <div class="unit-row-left">
+                            <span class="unit-num">${i + 1}</span>
+                            <div>
+                                <div class="unit-title">${u.title}</div>
+                                <div class="unit-sub">${u.formula}${hasVideo ? " · 🎬 Video bor" : ""}</div>
+                            </div>
+                        </div>
+                        <div class="unit-row-right">
+                            <span class="badge-pill ${isDone ? "done" : ""}">${isDone ? "Bajarildi" : "Ochish"}</span>
+                            <span class="chevron">›</span>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function populateAdminUnitSelects() {
+            const vSel = document.getElementById("videoTargetUnitSelect");
+            if (vSel) {
+                vSel.innerHTML = getAllUnits().map(u => `<option value="${u.id}">[${u.level}] Unit ${u.id}: ${u.title}</option>`).join("");
+            }
         }
 
         function handleUploadLessonVideo(event) {
@@ -1605,121 +1206,162 @@
             const unitId = Number(document.getElementById("videoTargetUnitSelect").value);
             const videoTitle = document.getElementById("videoLessonTitleInput").value.trim() || `Unit ${unitId} videodars`;
             const urlInput = document.getElementById("videoUrlInput").value.trim();
-            const fileInput = document.getElementById("videoFileInput");
-            const file = fileInput && fileInput.files && fileInput.files[0];
-
-            const applyToUnit = (finalUrl) => {
-                if (!finalUrl) {
-                    msg.textContent = "Video havolasi kiriting yoki video fayl tanlang.";
-                    msg.style.color = "#dc2626";
-                    return;
-                }
-                const vMap = getUnitVideoMap();
-                vMap[String(unitId)] = { videoUrl: finalUrl, videoTitle };
-                saveUnitVideoMap(vMap);
-
-                if (selectedUnitId === unitId) {
-                    openUnitDetail(unitId);
-                }
-                msg.textContent = `Videodars Unit ${unitId} ga biriktirildi (shu brauzerdagi barcha foydalanuvchilarga ko'rinadi).`;
-                msg.style.color = "#15803d";
-            };
-
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = () => applyToUnit(String(reader.result || ""));
-                reader.readAsDataURL(file);
-            } else {
-                applyToUnit(urlInput);
+            if (!toEmbedVideoUrl(urlInput)) {
+                msg.textContent = "To'g'ri YouTube havolasini kiriting.";
+                msg.style.color = "#dc2626";
+                return;
             }
-        }
-
-        function handleAddCustomQuiz(event) {
-            event.preventDefault();
-            const msg = document.getElementById("addQuizMsg");
-            const unitKey = document.getElementById("newQuizUnitSelect").value;
-            const correctIdx = Number(document.getElementById("newQuizCorrectSelect").value) || 0;
-            const promptText = document.getElementById("newQuizPrompt").value.trim();
-            const optA = document.getElementById("newQuizOptA").value.trim();
-            const optB = document.getElementById("newQuizOptB").value.trim();
-            const optC = document.getElementById("newQuizOptC").value.trim();
-            const explain = document.getElementById("newQuizExplain").value.trim() || "Ustoz qo'shgan test savoli.";
-
-            if (!promptText || !optA || !optB || !optC) return;
-
-            const unitNum = Number(unitKey.replace(/^u/, ""));
-            const unitObj = getAllUnits().find(u => Number(u.id) === unitNum);
-            const unitLabel = unitObj ? `Unit ${unitObj.id}: ${unitObj.title}` : unitKey.toUpperCase();
-            const existingCount = getAllQuizBank().filter(q => q.unit === unitKey).length;
-
-            const newQ = {
-                id: `${unitKey}_custom_${Date.now()}`,
-                unit: unitKey,
-                unitLabel,
-                prompt: `${existingCount + 1}. ${promptText}`,
-                options: [`A) ${optA}`, `B) ${optB}`, `C) ${optC}`],
-                correctIdx,
-                explain
-            };
-
-            const customQ = getCustomQuizzes();
-            customQ.push(newQ);
-            saveCustomQuizzes(customQ);
-
-            event.target.reset();
-            populateAdminUnitSelects();
-            if (!quizRunning) {
-                preparePreviewQuestions();
-            }
-            msg.textContent = `${unitLabel} bo'limiga yangi savol qo'shildi.`;
+            const vMap = getUnitVideoMap();
+            vMap[String(unitId)] = { videoUrl: urlInput, videoTitle };
+            saveUnitVideoMap(vMap);
+            renderUnits();
+            if (selectedUnitId === unitId) openUnitDetail(unitId);
+            msg.textContent = `Video Unit ${unitId} ga biriktirildi. Endi "Kontentni bazaga yuborish" ni bosing.`;
             msg.style.color = "#15803d";
         }
 
-        function getUsers() {
+        function handleAddCustomLesson(event) {
+            event.preventDefault();
+            const msg = document.getElementById("addLessonMsg");
+            const level = document.getElementById("newLessonLevel").value;
+            const title = document.getElementById("newLessonTitle").value.trim();
+            const formula = document.getElementById("newLessonFormula").value.trim();
+            const rule = document.getElementById("newLessonRule").value.trim();
+            const videoUrl = document.getElementById("newLessonVideoUrl").value.trim();
+            const all = getAllUnits();
+            const maxId = all.reduce((m, u) => Math.max(m, Number(u.id) || 0), 0);
+            const newUnit = {
+                id: maxId + 1,
+                level,
+                title,
+                formula,
+                rule,
+                videoUrl,
+                videoTitle: `${title} videodars`,
+                examples: [formula],
+                vocab: [],
+                quiz: []
+            };
+            const list = getCustomUnits();
+            list.push(newUnit);
+            saveCustomUnits(list);
+            event.target.reset();
+            populateAdminUnitSelects();
+            renderUnits();
+            msg.textContent = `${level} bo'limiga yangi Unit qo'shildi.`;
+            msg.style.color = "#15803d";
+        }
+
+        function exportSharedContentBundle() {
+            return {
+                version: 2,
+                customUnits: getCustomUnits(),
+                unitVideos: getUnitVideoMap()
+            };
+        }
+
+        function importSharedContentBundle(bundle) {
+            if (!bundle || typeof bundle !== "object") return false;
+            if (Array.isArray(bundle.customUnits)) {
+                const map = new Map(getCustomUnits().map(u => [String(u.id), u]));
+                bundle.customUnits.forEach(u => { if (u && u.id != null) map.set(String(u.id), u); });
+                saveCustomUnits(Array.from(map.values()));
+            }
+            if (bundle.unitVideos && typeof bundle.unitVideos === "object") {
+                saveUnitVideoMap({ ...getUnitVideoMap(), ...bundle.unitVideos });
+            }
+            renderUnits();
+            populateAdminUnitSelects();
+            if (selectedUnitId != null) openUnitDetail(selectedUnitId);
+            return true;
+        }
+
+        function normalizeSupabaseBaseUrl(raw) {
+            return (raw || "").trim().replace(/\/rest\/v1\/?$/i, "").replace(/\/+$/, "");
+        }
+
+        function getSupabaseConfig() {
+            return {
+                url: normalizeSupabaseBaseUrl(localStorage.getItem(SUPABASE_URL_KEY) || ""),
+                key: (localStorage.getItem(SUPABASE_KEY_KEY) || "").trim()
+            };
+        }
+
+        function saveCloudDbConfig() {
+            const url = normalizeSupabaseBaseUrl(document.getElementById("supabaseUrlInput").value);
+            const key = document.getElementById("supabaseKeyInput").value.trim();
+            const msg = document.getElementById("cloudDbMsg");
+            if (!url || !key) {
+                msg.textContent = "Project URL va API key kiriting.";
+                msg.style.color = "#dc2626";
+                return;
+            }
+            localStorage.setItem(SUPABASE_URL_KEY, url);
+            localStorage.setItem(SUPABASE_KEY_KEY, key);
+            msg.textContent = "Supabase sozlamalari saqlandi.";
+            msg.style.color = "#15803d";
+            pullContentFromCloud(true);
+        }
+
+        async function pushContentToCloud() {
+            const msg = document.getElementById("cloudDbMsg");
+            const { url, key } = getSupabaseConfig();
+            if (!url || !key) {
+                msg.textContent = "Avval Supabase Project URL va API key kiriting.";
+                msg.style.color = "#dc2626";
+                return;
+            }
             try {
-                return JSON.parse(localStorage.getItem(USERS_STORAGE_KEY) || "{}");
-            } catch (e) {
-                return {};
+                const res = await fetch(`${url}/rest/v1/site_content?on_conflict=id`, {
+                    method: "POST",
+                    headers: {
+                        "apikey": key,
+                        "Authorization": `Bearer ${key}`,
+                        "Content-Type": "application/json",
+                        "Prefer": "resolution=merge-duplicates,return=representation"
+                    },
+                    body: JSON.stringify([{ id: "main", payload: exportSharedContentBundle(), updated_at: new Date().toISOString() }])
+                });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                msg.textContent = "Kontent site_content (id='main') ga yuborildi.";
+                msg.style.color = "#15803d";
+            } catch (err) {
+                msg.textContent = "Yuborishda xatolik: " + err.message;
+                msg.style.color = "#dc2626";
             }
         }
 
-        function saveUsers(users) {
-            localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
-        }
-
-        function hashPassword(password) {
-            let hash = 0;
-            for (let i = 0; i < password.length; i++) {
-                hash = ((hash << 5) - hash) + password.charCodeAt(i);
-                hash |= 0;
+        async function pullContentFromCloud(showFeedback) {
+            const msg = document.getElementById("cloudDbMsg");
+            const { url, key } = getSupabaseConfig();
+            if (!url || !key) return;
+            try {
+                const res = await fetch(`${url}/rest/v1/site_content?id=eq.main&select=payload`, {
+                    headers: { "apikey": key, "Authorization": `Bearer ${key}`, "Content-Type": "application/json" }
+                });
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const rows = await res.json();
+                if (Array.isArray(rows) && rows.length > 0 && rows[0].payload) {
+                    importSharedContentBundle(rows[0].payload);
+                    if (showFeedback && msg) {
+                        msg.textContent = "Bazadagi kontent yuklandi.";
+                        msg.style.color = "#15803d";
+                    }
+                }
+            } catch (err) {
+                if (showFeedback && msg) {
+                    msg.textContent = "O'qishda xatolik: " + err.message;
+                    msg.style.color = "#dc2626";
+                }
             }
-            return String(hash);
-        }
-
-        function getCurrentUsername() {
-            const active = localStorage.getItem(SESSION_STORAGE_KEY) || sessionStorage.getItem(SESSION_STORAGE_KEY);
-            const users = getUsers();
-            return active && users[active] ? active : null;
         }
 
         function switchGateMode(mode) {
-            const loginBtn = document.getElementById("gateLoginBtn");
-            const regBtn = document.getElementById("gateRegisterBtn");
-            const loginForm = document.getElementById("gateLoginForm");
-            const regForm = document.getElementById("gateRegisterForm");
+            document.getElementById("gateLoginBtn").classList.toggle("active", mode === "login");
+            document.getElementById("gateRegisterBtn").classList.toggle("active", mode === "register");
+            document.getElementById("gateLoginForm").classList.toggle("active", mode === "login");
+            document.getElementById("gateRegisterForm").classList.toggle("active", mode === "register");
             document.getElementById("gateMsg").textContent = "";
-
-            if (mode === "login") {
-                loginBtn.classList.add("active");
-                regBtn.classList.remove("active");
-                loginForm.classList.add("active");
-                regForm.classList.remove("active");
-            } else {
-                regBtn.classList.add("active");
-                loginBtn.classList.remove("active");
-                regForm.classList.add("active");
-                loginForm.classList.remove("active");
-            }
         }
 
         function setGateMsg(text, ok) {
@@ -1728,22 +1370,13 @@
             el.style.color = ok ? "#15803d" : "#dc2626";
         }
 
-        function isTeacherAccount(username) {
-            if (!username) return false;
-            const clean = username.trim().toLowerCase();
-            const users = getUsers();
-            return clean === TEACHER_USER && Boolean(users[clean] && users[clean].role === "teacher");
-        }
-
         function openWorkspace(username) {
             document.getElementById("authGate").classList.add("hidden");
-            const teacherMode = isTeacherAccount(username);
-            document.getElementById("navUsername").textContent = teacherMode ? `${username} (Ustoz)` : username;
+            const teacher = isTeacherAccount(username);
+            document.getElementById("navUsername").textContent = teacher ? `${username} (Ustoz)` : username;
             document.getElementById("newUsernameInput").value = username;
-            document.getElementById("tabAdminBtn").style.display = teacherMode ? "inline-block" : "none";
-            if (!teacherMode && document.getElementById("adminView").classList.contains("active")) {
-                switchTopTab("learn");
-            }
+            document.getElementById("tabAdminBtn").style.display = teacher ? "inline-block" : "none";
+            if (!teacher && document.getElementById("adminView").classList.contains("active")) switchTopTab("learn");
             renderUnits();
             populateAdminUnitSelects();
         }
@@ -1752,83 +1385,45 @@
             localStorage.removeItem(SESSION_STORAGE_KEY);
             sessionStorage.removeItem(SESSION_STORAGE_KEY);
             document.getElementById("tabAdminBtn").style.display = "none";
-            document.getElementById("gateLoginForm").reset();
-            document.getElementById("gateMsg").textContent = "";
-            switchGateMode("login");
             document.getElementById("authGate").classList.remove("hidden");
         }
 
-        function handleGateRegister(event) {
-            event.preventDefault();
+        function handleGateRegister(e) {
+            e.preventDefault();
             const code = document.getElementById("gateCode").value.trim().toUpperCase();
             const username = document.getElementById("gateRegUser").value.trim().toLowerCase();
             const password = document.getElementById("gateRegPass").value;
-
-            const validUpper = VALID_ACCESS_CODES.map(c => c.toUpperCase());
             const isTeacherCode = code === TEACHER_ACCESS_CODE;
-            if (!validUpper.includes(code) && !isTeacherCode) {
-                setGateMsg("Access code noto'g'ri.", false);
-                return;
-            }
-            if (isTeacherCode && username !== TEACHER_USER) {
-                setGateMsg("Ustoz kodi faqat maxsus ustoz username bilan ishlaydi.", false);
-                return;
-            }
-            if (!isTeacherCode && username === TEACHER_USER) {
-                setGateMsg("Bu username faqat ustoz uchun ajratilgan.", false);
-                return;
-            }
-            if (username.length < 3) {
-                setGateMsg("Username kamida 3 belgidan iborat bo'lsin.", false);
-                return;
-            }
-            if (password.length < 4) {
-                setGateMsg("Parol kamida 4 belgidan iborat bo'lsin.", false);
-                return;
-            }
-
+            if (!VALID_ACCESS_CODES.includes(code) && !isTeacherCode) return setGateMsg("Access code noto'g'ri.", false);
+            if (isTeacherCode && username !== TEACHER_USER) return setGateMsg("Ustoz kodi faqat ustoz username bilan ishlaydi.", false);
+            if (!isTeacherCode && username === TEACHER_USER) return setGateMsg("Bu username band.", false);
+            if (username.length < 3 || password.length < 4) return setGateMsg("Username (3+) va parol (4+) kiriting.", false);
             const users = getUsers();
-            if (users[username]) {
-                setGateMsg("Bu username allaqachon band. Kirish bo'limidan kiring.", false);
-                return;
-            }
-
-            users[username] = {
-                passwordHash: hashPassword(password),
-                role: isTeacherCode ? "teacher" : "student",
-                completedUnits: []
-            };
+            if (users[username]) return setGateMsg("Bu username allaqachon mavjud.", false);
+            users[username] = { passwordHash: hashPassword(password), role: isTeacherCode ? "teacher" : "student", completedUnits: [] };
             saveUsers(users);
             localStorage.setItem(SESSION_STORAGE_KEY, username);
-            document.getElementById("gateRegisterForm").reset();
+            e.target.reset();
             openWorkspace(username);
         }
 
-        function handleGateLogin(event) {
-            event.preventDefault();
+        function handleGateLogin(e) {
+            e.preventDefault();
             const username = document.getElementById("gateLoginUser").value.trim().toLowerCase();
             const password = document.getElementById("gateLoginPass").value;
             const users = getUsers();
-            const user = users[username];
-
-            if (!user || user.passwordHash !== hashPassword(password)) {
-                setGateMsg("Username yoki parol noto'g'ri.", false);
-                return;
+            if (!users[username] || users[username].passwordHash !== hashPassword(password)) {
+                return setGateMsg("Username yoki parol noto'g'ri.", false);
             }
-
             localStorage.setItem(SESSION_STORAGE_KEY, username);
             sessionStorage.setItem(SESSION_STORAGE_KEY, username);
             openWorkspace(username);
         }
 
-        function handleLogout() {
-            lockWorkspace();
-        }
+        function handleLogout() { lockWorkspace(); }
 
         function switchTopTab(tab) {
-            if (tab === "admin" && !isTeacherAccount(getCurrentUsername())) {
-                tab = "learn";
-            }
+            if (tab === "admin" && !isTeacherAccount(getCurrentUsername())) tab = "learn";
             document.getElementById("tabLearnBtn").classList.toggle("active", tab === "learn");
             document.getElementById("tabMeBtn").classList.toggle("active", tab === "me");
             document.getElementById("tabAdminBtn").classList.toggle("active", tab === "admin");
@@ -1838,468 +1433,62 @@
         }
 
         function switchLearnSub(sub) {
-            const map = {
-                lessons: "subLessons",
-                quizzes: "subQuizzes",
-                videos: "subVideos",
-                homework: "subHomework",
-                games: "subGames"
-            };
-            const btnMap = {
-                lessons: "subLessonsBtn",
-                quizzes: "subQuizzesBtn",
-                videos: "subVideosBtn",
-                homework: "subHomeworkBtn",
-                games: "subGamesBtn"
-            };
-
-            Object.keys(map).forEach(key => {
-                document.getElementById(map[key]).style.display = key === sub ? "block" : "none";
-                document.getElementById(btnMap[key]).classList.toggle("active", key === sub);
+            const map = { lessons: "subLessons", games: "subGames", homework: "subHomework" };
+            const btnMap = { lessons: "subLessonsBtn", games: "subGamesBtn", homework: "subHomeworkBtn" };
+            Object.keys(map).forEach(k => {
+                document.getElementById(map[k]).style.display = k === sub ? "block" : "none";
+                document.getElementById(btnMap[k]).classList.toggle("active", k === sub);
             });
         }
 
-        function setUnitFilter(filter) {
-            currentUnitFilter = filter;
-            document.getElementById("filterAll").classList.toggle("active", filter === "all");
-            document.getElementById("filterNotDone").classList.toggle("active", filter === "not_done");
-            document.getElementById("filterDone").classList.toggle("active", filter === "done");
-            renderUnits();
-        }
-
-        function getCompletedUnits() {
-            const username = getCurrentUsername();
-            if (!username) return [];
-            const users = getUsers();
-            return users[username]?.completedUnits || [];
-        }
-
-        function toggleUnitDone(unitId) {
-            const username = getCurrentUsername();
-            if (!username) return;
-            const users = getUsers();
-            const list = new Set(users[username].completedUnits || []);
-            if (list.has(unitId)) {
-                list.delete(unitId);
-            } else {
-                list.add(unitId);
+        function handleChangeUsername(e) {
+            e.preventDefault();
+            const cur = getCurrentUsername();
+            const msg = document.getElementById("usernameChangeMsg");
+            if (!cur || isTeacherAccount(cur)) return;
+            const next = document.getElementById("newUsernameInput").value.trim().toLowerCase();
+            if (next.length < 3 || next === TEACHER_USER) {
+                msg.textContent = "Yaroqli username kiriting.";
+                msg.style.color = "#dc2626";
+                return;
             }
-            users[username].completedUnits = Array.from(list);
+            const users = getUsers();
+            if (next !== cur && users[next]) {
+                msg.textContent = "Bu username band.";
+                msg.style.color = "#dc2626";
+                return;
+            }
+            users[next] = users[cur];
+            delete users[cur];
             saveUsers(users);
-            renderUnits();
-            if (selectedUnitId === unitId) {
-                openUnitDetail(unitId);
-            }
+            localStorage.setItem(SESSION_STORAGE_KEY, next);
+            document.getElementById("navUsername").textContent = next;
+            msg.textContent = "Username yangilandi.";
+            msg.style.color = "#15803d";
         }
 
-        function openUnitDetail(unitId) {
-            selectedUnitId = unitId;
-            const unit = getAllUnits().find(u => Number(u.id) === Number(unitId));
-            if (!unit) return;
-            const isDone = getCompletedUnits().includes(unitId);
-            const box = document.getElementById("lessonDetailBox");
-            box.style.display = "block";
-            box.innerHTML = `
-                <div class="lesson-detail-header">
-                    <h3>Unit ${unit.id}: ${unit.title}</h3>
-                    <button type="button" class="mark-done-btn" onclick="toggleUnitDone(${unit.id})">
-                        ${isDone ? "✓ Bajarilgan (Bekor qilish)" : "Bajarildi deb belgilash"}
-                    </button>
-                </div>
-                <p><strong>Qoida:</strong> ${unit.rule}</p>
-                <div class="formula-chip">Formula: ${unit.formula}</div>
-                <p><strong>Misollar:</strong></p>
-                <ul class="example-list">
-                    ${unit.examples.map(ex => `<li>${ex}</li>`).join("")}
-                </ul>
-                ${renderLessonVideoBlock(unit)}
-            `;
-        }
-
-        function renderUnits() {
-            const allUnits = getAllUnits();
-            const doneList = getCompletedUnits();
-            const total = allUnits.length;
-            const doneCount = doneList.filter(id => allUnits.some(u => Number(u.id) === Number(id))).length;
-
-            document.getElementById("lessonProgressText").textContent = `${doneCount} / ${total} done`;
-            document.getElementById("lessonProgressBar").style.width = `${Math.round((doneCount / Math.max(1, total)) * 100)}%`;
-
-            const filterBtnAll = document.getElementById("filterAll");
-            if (filterBtnAll) filterBtnAll.textContent = `All (${total})`;
-
-            const filtered = allUnits.filter(u => {
-                const isDone = doneList.includes(u.id);
-                if (currentUnitFilter === "done") return isDone;
-                if (currentUnitFilter === "not_done") return !isDone;
-                return true;
-            });
-
-            const container = document.getElementById("unitList");
-            if (!filtered.length) {
-                container.innerHTML = `<div class="panel-card" style="text-align:center;color:#6b7280;">Bu filtr bo'yicha mavzu topilmadi.</div>`;
-                return;
-            }
-
-            container.innerHTML = filtered.map(u => {
-                const isDone = doneList.includes(u.id);
-                return `
-                    <div class="unit-row" onclick="openUnitDetail(${u.id})">
-                        <div class="unit-row-left">
-                            <span class="unit-num">${u.id}</span>
-                            <div>
-                                <div class="unit-title">${u.title}</div>
-                                <div class="unit-sub">${u.formula}</div>
-                            </div>
-                        </div>
-                        <div class="unit-row-right">
-                            <span class="badge-pill ${isDone ? "done" : ""}">${isDone ? "Done" : u.badge}</span>
-                            <span class="chevron">›</span>
-                        </div>
-                    </div>
-                `;
-            }).join("");
-        }
-
-        function showLevel(levelId, btnEl) {
-            document.querySelectorAll(".video-grid").forEach(g => g.classList.remove("active"));
-            document.querySelectorAll(".level-pill").forEach(b => b.classList.remove("active"));
-            document.getElementById(levelId).classList.add("active");
-            btnEl.classList.add("active");
-        }
-
-        function handleChangeUsername(event) {
-            event.preventDefault();
-            const currentUser = getCurrentUsername();
-            const msgEl = document.getElementById("usernameChangeMsg");
-            if (!currentUser) return;
-
-            if (isTeacherAccount(currentUser)) {
-                msgEl.textContent = "Ustoz username o'zgartirilmaydi.";
-                msgEl.style.color = "#dc2626";
-                return;
-            }
-            const nextUser = document.getElementById("newUsernameInput").value.trim().toLowerCase();
-            if (nextUser === TEACHER_USER) {
-                msgEl.textContent = "Bu username band.";
-                msgEl.style.color = "#dc2626";
-                return;
-            }
-            if (nextUser.length < 3) {
-                msgEl.textContent = "Username kamida 3 belgidan iborat bo'lsin.";
-                msgEl.style.color = "#dc2626";
-                return;
-            }
-
-            const users = getUsers();
-            if (nextUser !== currentUser && users[nextUser]) {
-                msgEl.textContent = "Bu username allaqachon band.";
-                msgEl.style.color = "#dc2626";
-                return;
-            }
-
-            const profile = users[currentUser];
-            delete users[currentUser];
-            users[nextUser] = profile;
-            saveUsers(users);
-            localStorage.setItem(SESSION_STORAGE_KEY, nextUser);
-            sessionStorage.setItem(SESSION_STORAGE_KEY, nextUser);
-            document.getElementById("navUsername").textContent = nextUser;
-            msgEl.textContent = "Username muvaffaqiyatli o'zgartirildi.";
-            msgEl.style.color = "#15803d";
-        }
-
-        function handleChangePassword(event) {
-            event.preventDefault();
-            const currentUser = getCurrentUsername();
-            const msgEl = document.getElementById("passwordChangeMsg");
-            if (!currentUser) return;
-
-            const currentPass = document.getElementById("currentPasswordInput").value;
+        function handleChangePassword(e) {
+            e.preventDefault();
+            const cur = getCurrentUsername();
+            const msg = document.getElementById("passwordChangeMsg");
+            const curPass = document.getElementById("currentPasswordInput").value;
             const nextPass = document.getElementById("newPasswordInput").value;
             const users = getUsers();
-            const profile = users[currentUser];
-
-            if (!profile || profile.passwordHash !== hashPassword(currentPass)) {
-                msgEl.textContent = "Joriy parol noto'g'ri.";
-                msgEl.style.color = "#dc2626";
+            if (!users[cur] || users[cur].passwordHash !== hashPassword(curPass)) {
+                msg.textContent = "Joriy parol noto'g'ri.";
+                msg.style.color = "#dc2626";
                 return;
             }
             if (nextPass.length < 4) {
-                msgEl.textContent = "Yangi parol kamida 4 belgidan iborat bo'lsin.";
-                msgEl.style.color = "#dc2626";
+                msg.textContent = "Yangi parol kamida 4 belgi bo'lsin.";
+                msg.style.color = "#dc2626";
                 return;
             }
-
-            profile.passwordHash = hashPassword(nextPass);
-            users[currentUser] = profile;
+            users[cur].passwordHash = hashPassword(nextPass);
             saveUsers(users);
-            event.target.reset();
-            msgEl.textContent = "Parol muvaffaqiyatli yangilandi.";
-            msgEl.style.color = "#15803d";
-        }
-
-        const QUIZ_BANK = [
-            // Unit 1
-            { id: "u1_q1", unit: "u1", unitLabel: "Unit 1: Present continuous (I am doing)", prompt: "1. Please don't make so much noise. I ______ to work.", options: ["A) try", "B) am trying", "C) is trying"], correctIdx: 1, explain: "Ayni paytda davom etayotgan ish uchun am + V-ing (am trying) ishlatiladi." },
-            { id: "u1_q2", unit: "u1", unitLabel: "Unit 1: Present continuous (I am doing)", prompt: "2. Where's Mark? He ______ a shower.", options: ["A) has", "B) is having", "C) are having"], correctIdx: 1, explain: "Hozir bo'layotgan harakat uchun 'is having' to'g'ri." },
-            { id: "u1_q3", unit: "u1", unitLabel: "Unit 1: Present continuous (I am doing)", prompt: "3. Let's go out now. It ______ any more.", options: ["A) isn't raining", "B) doesn't rain", "C) aren't raining"], correctIdx: 0, explain: "Yomg'ir endi to'xtaganini aytish uchun 'isn't raining' ishlatiladi." },
-            { id: "u1_q4", unit: "u1", unitLabel: "Unit 1: Present continuous (I am doing)", prompt: "4. Kate wants to work in Italy, so she ______ Italian.", options: ["A) learns", "B) is learning", "C) are learning"], correctIdx: 1, explain: "Shu kunlardagi o'rganish jarayoni uchun 'is learning' ishlatiladi." },
-            { id: "u1_q5", unit: "u1", unitLabel: "Unit 1: Present continuous (I am doing)", prompt: "5. Is your English ______ better?", options: ["A) getting", "B) get", "C) gets"], correctIdx: 0, explain: "Boshlangan o'zgarishni ifodalash uchun 'getting' ishlatiladi." },
-            // Unit 2
-            { id: "u2_q1", unit: "u2", unitLabel: "Unit 2: Present simple (I do)", prompt: "1. The earth ______ round the sun.", options: ["A) go", "B) goes", "C) is going"], correctIdx: 1, explain: "Umumiy haqiqat uchun 'goes' ishlatiladi." },
-            { id: "u2_q2", unit: "u2", unitLabel: "Unit 2: Present simple (I do)", prompt: "2. I usually ______ away at weekends.", options: ["A) go", "B) goes", "C) going"], correctIdx: 0, explain: "Odatiy harakat uchun 'I' bilan 'go' ishlatiladi." },
-            { id: "u2_q3", unit: "u2", unitLabel: "Unit 2: Present simple (I do)", prompt: "3. Where ______ you come from?", options: ["A) does", "B) do", "C) are"], correctIdx: 1, explain: "'You' uchun so'roq shakli 'do'." },
-            { id: "u2_q4", unit: "u2", unitLabel: "Unit 2: Present simple (I do)", prompt: "4. Rice ______ grow in cold climates.", options: ["A) don't", "B) doesn't", "C) isn't"], correctIdx: 1, explain: "'Rice' bilan 'doesn't grow' to'g'ri." },
-            { id: "u2_q5", unit: "u2", unitLabel: "Unit 2: Present simple (I do)", prompt: "5. How often ______ you go to the dentist?", options: ["A) do", "B) does", "C) have"], correctIdx: 0, explain: "'You' bilan 'How often do you go...' ishlatiladi." },
-            // Unit 3
-            { id: "u3_q1", unit: "u3", unitLabel: "Unit 3: Present continuous va Present simple 1", prompt: "1. The water ______ . Be careful!", options: ["A) boils", "B) is boiling", "C) are boiling"], correctIdx: 1, explain: "Ayni paytda qaynayotgan holat uchun 'is boiling'." },
-            { id: "u3_q2", unit: "u3", unitLabel: "Unit 3: Present continuous va Present simple 1", prompt: "2. Water ______ at 100 degrees Celsius.", options: ["A) boils", "B) is boiling", "C) boil"], correctIdx: 0, explain: "Umumiy ilmiy haqiqat uchun 'boils' ishlatiladi." },
-            { id: "u3_q3", unit: "u3", unitLabel: "Unit 3: Present continuous va Present simple 1", prompt: "3. My parents ______ in London. They have lived there all their lives.", options: ["A) live", "B) are living", "C) lives"], correctIdx: 0, explain: "Doimiy yashash joyi uchun 'live' ishlatiladi." },
-            { id: "u3_q4", unit: "u3", unitLabel: "Unit 3: Present continuous va Present simple 1", prompt: "4. I've lost my keys again. I ______ them.", options: ["A) always lose", "B) am always losing", "C) is always losing"], correctIdx: 1, explain: "Tez-tez takrorlanadigan noxush odat uchun 'am always losing'." },
-            { id: "u3_q5", unit: "u3", unitLabel: "Unit 3: Present continuous va Present simple 1", prompt: "5. I ______ to work by car every day.", options: ["A) always go", "B) am always going", "C) always goes"], correctIdx: 0, explain: "Har kungi odatiy harakat uchun 'always go' ishlatiladi." },
-            // Unit 4
-            { id: "u4_q1", unit: "u4", unitLabel: "Unit 4: Present continuous va Present simple 2", prompt: "1. I'm hungry. I ______ something to eat.", options: ["A) want", "B) am wanting", "C) wants"], correctIdx: 0, explain: "'Want' holat fe'li bo'lgani uchun 'want' ishlatiladi." },
-            { id: "u4_q2", unit: "u4", unitLabel: "Unit 4: Present continuous va Present simple 2", prompt: "2. Do you ______ what I mean?", options: ["A) understanding", "B) understand", "C) understands"], correctIdx: 1, explain: "'Understand' Present Simple da ishlatiladi." },
-            { id: "u4_q3", unit: "u4", unitLabel: "Unit 4: Present continuous va Present simple 2", prompt: "3. I ______ Mary is Canadian, but I'm not sure.", options: ["A) think", "B) am thinking", "C) thinks"], correctIdx: 0, explain: "Fikr/taxmin bildirishda 'think' Simple da ishlatiladi." },
-            { id: "u4_q4", unit: "u4", unitLabel: "Unit 4: Present continuous va Present simple 2", prompt: "4. I ______ about what happened.", options: ["A) am think", "B) am thinking", "C) are thinking"], correctIdx: 1, explain: "O'ylash jarayonini ifodalash uchun 'am thinking'." },
-            { id: "u4_q5", unit: "u4", unitLabel: "Unit 4: Present continuous va Present simple 2", prompt: "5. I can't understand why he ______ so selfish right now.", options: ["A) is", "B) is being", "C) are being"], correctIdx: 1, explain: "Hozirgi xulq-atvorni ko'rsatish uchun 'is being'." },
-            // Unit 5
-            { id: "u5_q1", unit: "u5", unitLabel: "Unit 5: Past simple (I did)", prompt: "1. Mozart ______ more than 600 pieces of music.", options: ["A) write", "B) wrote", "C) writed"], correctIdx: 1, explain: "'Write' fe'lining o'tgan zamon shakli 'wrote'." },
-            { id: "u5_q2", unit: "u5", unitLabel: "Unit 5: Past simple (I did)", prompt: "2. They invited us to their party, but we ______ to go.", options: ["A) decided", "B) decide", "C) deciding"], correctIdx: 0, explain: "'Decide' to'g'ri fe'l, o'tmish shakli 'decided'." },
-            { id: "u5_q3", unit: "u5", unitLabel: "Unit 5: Past simple (I did)", prompt: "3. ______ you enjoy the party?", options: ["A) Do", "B) Did", "C) Were"], correctIdx: 1, explain: "Past Simple so'roq gapi 'Did you enjoy...' bilan boshlanadi." },
-            { id: "u5_q4", unit: "u5", unitLabel: "Unit 5: Past simple (I did)", prompt: "4. I ______ buy anything because I didn't have any money.", options: ["A) don't", "B) didn't", "C) wasn't"], correctIdx: 1, explain: "'I didn't buy' to'g'ri shakl." },
-            { id: "u5_q5", unit: "u5", unitLabel: "Unit 5: Past simple (I did)", prompt: "5. They ______ late, and I ______ annoyed.", options: ["A) was / were", "B) were / was", "C) are / am"], correctIdx: 1, explain: "'They were' va 'I was' to'g'ri." }
-        ];
-
-        let quizScope = "all";
-        let activeQuizQuestions = [];
-        let quizAnswers = {};
-        let quizTimerInterval = null;
-        let quizSecondsLeft = 300;
-        let quizRunning = false;
-        let isRetryRound = false;
-
-        function setQuizScope(scope) {
-            if (quizRunning) return;
-            quizScope = scope;
-            const ids = ["all", "u1", "u2", "u3", "u4", "u5"];
-            const btnMap = {
-                all: "qModeAllBtn",
-                u1: "qModeU1Btn",
-                u2: "qModeU2Btn",
-                u3: "qModeU3Btn",
-                u4: "qModeU4Btn",
-                u5: "qModeU5Btn"
-            };
-            ids.forEach(k => {
-                document.getElementById(btnMap[k]).classList.toggle("active", k === scope);
-            });
-            preparePreviewQuestions();
-        }
-
-        function preparePreviewQuestions() {
-            isRetryRound = false;
-            quizAnswers = {};
-            const bank = getAllQuizBank();
-            activeQuizQuestions = quizScope === "all"
-                ? bank.slice()
-                : bank.filter(q => q.unit === quizScope);
-            document.getElementById("quizSummaryBox").style.display = "none";
-            renderQuizQuestions(false);
-            updateQuizCounter();
-        }
-
-        function startTimedQuiz() {
-            clearInterval(quizTimerInterval);
-            isRetryRound = false;
-            quizAnswers = {};
-            const bank = getAllQuizBank();
-            activeQuizQuestions = quizScope === "all"
-                ? bank.slice()
-                : bank.filter(q => q.unit === quizScope);
-
-            const sec = parseInt(document.getElementById("quizDurationSelect").value, 10) || 300;
-            quizSecondsLeft = sec;
-            quizRunning = true;
-
-            document.getElementById("startQuizBtn").style.display = "none";
-            document.getElementById("quizDurationSelect").disabled = true;
-            document.getElementById("quizLiveBar").style.display = "flex";
-            document.getElementById("quizSessionLabel").textContent = "Asosiy vaqtli test (1-urinish qulflanadi)";
-            document.getElementById("quizSummaryBox").style.display = "none";
-
-            renderQuizQuestions(true);
-            updateTimerDisplay();
-            updateQuizCounter();
-
-            quizTimerInterval = setInterval(() => {
-                quizSecondsLeft -= 1;
-                updateTimerDisplay();
-                if (quizSecondsLeft <= 0) {
-                    finishQuizSession(true);
-                }
-            }, 1000);
-        }
-
-        function startWrongQuestionsRetry() {
-            const wrongQuestions = activeQuizQuestions.filter(q => {
-                const ans = quizAnswers[q.id];
-                return !ans || !ans.isCorrect;
-            });
-            if (!wrongQuestions.length) return;
-
-            clearInterval(quizTimerInterval);
-            isRetryRound = true;
-            quizAnswers = {};
-            activeQuizQuestions = wrongQuestions;
-            quizSecondsLeft = Math.max(60, wrongQuestions.length * 25);
-            quizRunning = true;
-
-            document.getElementById("startQuizBtn").style.display = "none";
-            document.getElementById("finishQuizBtn").style.display = "inline-block";
-            document.getElementById("quizLiveBar").style.display = "flex";
-            document.getElementById("quizSessionLabel").textContent = `Xato savollarni qayta ishlash (${wrongQuestions.length} ta savol)`;
-            document.getElementById("quizSummaryBox").style.display = "none";
-
-            renderQuizQuestions(true);
-            updateTimerDisplay();
-            updateQuizCounter();
-
-            quizTimerInterval = setInterval(() => {
-                quizSecondsLeft -= 1;
-                updateTimerDisplay();
-                if (quizSecondsLeft <= 0) {
-                    finishQuizSession(true);
-                }
-            }, 1000);
-        }
-
-        function updateTimerDisplay() {
-            const m = Math.floor(Math.max(0, quizSecondsLeft) / 60);
-            const s = Math.max(0, quizSecondsLeft) % 60;
-            document.getElementById("quizTimerBadge").textContent = `⏱ ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-        }
-
-        function updateQuizCounter() {
-            const answered = Object.keys(quizAnswers).length;
-            document.getElementById("quizAnsweredCounter").textContent = `Javob berildi: ${answered} / ${activeQuizQuestions.length}`;
-        }
-
-        function renderQuizQuestions(interactive) {
-            const container = document.getElementById("quizContainer");
-            let lastUnit = "";
-            let html = "";
-
-            activeQuizQuestions.forEach(q => {
-                if (q.unit !== lastUnit) {
-                    lastUnit = q.unit;
-                    html += `<div class="quiz-group-title">${q.unitLabel}</div>`;
-                }
-                const ans = quizAnswers[q.id];
-                html += `<div class="quiz-card" id="card_${q.id}">`;
-                html += `<div class="quiz-q-text">${q.prompt}</div>`;
-                html += `<div class="quiz-opts">`;
-                q.options.forEach((optText, idx) => {
-                    let cls = "quiz-opt-btn";
-                    let disabledAttr = "";
-                    if (!interactive) {
-                        disabledAttr = "disabled";
-                        cls += " disabled-opt";
-                    } else if (ans) {
-                        disabledAttr = "disabled";
-                        if (idx === ans.chosenIdx) {
-                            cls += ans.isCorrect ? " locked-correct" : " locked-wrong";
-                        } else {
-                            cls += " disabled-opt";
-                        }
-                    }
-                    html += `<button type="button" class="${cls}" ${disabledAttr} onclick="lockFirstQuizAnswer('${q.id}', ${idx})">${optText}</button>`;
-                });
-                html += `</div>`;
-                let msgText = "";
-                let msgColor = "#4b5563";
-                if (!interactive && !quizRunning) {
-                    msgText = "Javob berish uchun yuqoridan 'Testni boshlash' tugmasini bosing.";
-                } else if (ans) {
-                    msgText = (ans.isCorrect ? "Javob qabul qilindi (To'g'ri). " : "Javob qabul qilindi (Noto'g'ri). ") + q.explain;
-                    msgColor = ans.isCorrect ? "#15803d" : "#dc2626";
-                }
-                html += `<div class="quiz-msg" style="color:${msgColor};">${msgText}</div>`;
-                html += `</div>`;
-            });
-
-            if (quizRunning && activeQuizQuestions.length > 0) {
-                html += `
-                    <div style="margin-top:16px; display:flex; justify-content:flex-end;">
-                        <button type="button" id="finishQuizBtn" class="primary-btn" onclick="finishQuizSession(false)">Yakunlash</button>
-                    </div>
-                `;
-            }
-            container.innerHTML = html;
-        }
-
-        function lockFirstQuizAnswer(qId, chosenIdx) {
-            if (!quizRunning) return;
-            if (quizAnswers[qId]) return;
-            const q = activeQuizQuestions.find(item => item.id === qId);
-            if (!q) return;
-
-            const isCorrect = chosenIdx === q.correctIdx;
-            quizAnswers[qId] = { chosenIdx, isCorrect };
-            updateQuizCounter();
-            renderQuizQuestions(true);
-
-            if (Object.keys(quizAnswers).length === activeQuizQuestions.length) {
-                finishQuizSession(false);
-            }
-        }
-
-        function finishQuizSession(timedOut) {
-            clearInterval(quizTimerInterval);
-            quizRunning = false;
-            document.getElementById("startQuizBtn").style.display = "inline-block";
-            document.getElementById("quizDurationSelect").disabled = false;
-
-            renderQuizQuestions(false);
-
-            let correctCount = 0;
-            const wrongList = [];
-            activeQuizQuestions.forEach(q => {
-                const ans = quizAnswers[q.id];
-                if (ans && ans.isCorrect) {
-                    correctCount += 1;
-                } else {
-                    wrongList.push({ q, ans });
-                }
-            });
-
-            const summaryBox = document.getElementById("quizSummaryBox");
-            summaryBox.style.display = "block";
-            let wrongHtml = "";
-            if (wrongList.length > 0) {
-                wrongHtml = `
-                    <div style="margin-top:14px;">
-                        <div style="font-weight:800; color:#111827; margin-bottom:8px;">Xato yoki javobsiz qolgan savollar (${wrongList.length} ta):</div>
-                        ${wrongList.map(item => `
-                            <div style="padding:10px 12px; border:1px solid #fecaca; background:#fef2f2; border-radius:10px; margin-bottom:8px; font-size:0.9rem;">
-                                <div style="font-weight:700; color:#111827;">${item.q.prompt}</div>
-                                <div style="color:#dc2626; margin-top:3px;">Sizning javobingiz: ${item.ans ? item.q.options[item.ans.chosenIdx] : "Belgilanmagan"}</div>
-                                <div style="color:#15803d; font-weight:700; margin-top:2px;">To'g'ri javob: ${item.q.options[item.q.correctIdx]} — ${item.q.explain}</div>
-                            </div>
-                        `).join("")}
-                        <button type="button" class="primary-btn" style="margin-top:6px;" onclick="startWrongQuestionsRetry()">Xato savollarni qayta ishlash (${wrongList.length} ta)</button>
-                    </div>
-                `;
-            } else {
-                wrongHtml = `<div style="margin-top:10px; font-weight:700; color:#15803d;">Ajoyib! Barcha savollarni to'g'ri topdingiz!</div>`;
-            }
-
-            summaryBox.innerHTML = `
-                <h3 style="color:#111827; margin-bottom:6px;">${timedOut ? "Vaqt tugadi — Test yakunlandi" : (isRetryRound ? "Xato savollar mashqi yakunlandi" : "Test yakunlandi")}</h3>
-                <p style="font-weight:700; color:#374151;">Natija: <strong>${correctCount} / ${activeQuizQuestions.length}</strong> to'g'ri javob</p>
-                ${wrongHtml}
-            `;
+            e.target.reset();
+            msg.textContent = "Parol yangilandi.";
+            msg.style.color = "#15803d";
         }
 
         const WORD_MATCH_PAIRS = [
@@ -2307,60 +1496,37 @@
             { en: "usually", uz: "odatda" },
             { en: "decide", uz: "qaror qilmoq" },
             { en: "understand", uz: "tushunmoq" },
-            { en: "weather", uz: "ob-havo" },
+            { en: "morning", uz: "ertalab" },
             { en: "journey", uz: "sayohat" }
         ];
-        let selectedEnWord = null;
-        let selectedUzWord = null;
-        let matchedCount = 0;
-        let shuffledUzWords = [];
-
-        function switchGameTab(tab) {
-            document.getElementById("gameMatchPanel").style.display = tab === "match" ? "block" : "none";
-            document.getElementById("gameScramblePanel").style.display = tab === "scramble" ? "block" : "none";
-            document.getElementById("gameTensePanel").style.display = tab === "tense" ? "block" : "none";
-
-            document.getElementById("gameMatchBtn").classList.toggle("active", tab === "match");
-            document.getElementById("gameScrambleBtn").classList.toggle("active", tab === "scramble");
-            document.getElementById("gameTenseBtn").classList.toggle("active", tab === "tense");
-        }
+        let selectedEnWord = null, selectedUzWord = null, matchedCount = 0, shuffledUzWords = [];
 
         function initWordMatchGame() {
             selectedEnWord = null;
             selectedUzWord = null;
             matchedCount = 0;
             shuffledUzWords = WORD_MATCH_PAIRS.map(p => p.uz).slice().sort(() => Math.random() - 0.5);
-            document.getElementById("matchScoreText").textContent = "Ball: 0 / " + WORD_MATCH_PAIRS.length;
+            document.getElementById("matchScoreText").textContent = `Ball: 0 / ${WORD_MATCH_PAIRS.length}`;
             document.getElementById("matchFeedback").textContent = "";
-            renderWordMatchBoard();
+            document.getElementById("matchGrid").innerHTML = `
+                <div>${WORD_MATCH_PAIRS.map(p => `<button type="button" class="match-tile" data-en="${p.en}" onclick="selectEnTile('${p.en}', this)">${p.en}</button>`).join("")}</div>
+                <div>${shuffledUzWords.map(uz => `<button type="button" class="match-tile" data-uz="${uz}" onclick="selectUzTile('${uz.replace(/'/g, "\\'")}', this)">${uz}</button>`).join("")}</div>
+            `;
         }
 
-        function renderWordMatchBoard() {
-            const grid = document.getElementById("matchGrid");
-            const leftHtml = WORD_MATCH_PAIRS.map(p => {
-                const isSel = selectedEnWord === p.en;
-                return `<button type="button" class="match-tile ${isSel ? "selected" : ""}" data-en="${p.en}" onclick="selectEnTile('${p.en}', this)">${p.en}</button>`;
-            }).join("");
-            const rightHtml = shuffledUzWords.map(uz => {
-                const isSel = selectedUzWord === uz;
-                return `<button type="button" class="match-tile ${isSel ? "selected" : ""}" data-uz="${uz}" onclick="selectUzTile('${uz.replace(/'/g, "\'")}', this)">${uz}</button>`;
-            }).join("");
-            grid.innerHTML = `<div>${leftHtml}</div><div>${rightHtml}</div>`;
-        }
-
-        function selectEnTile(enWord, btn) {
+        function selectEnTile(en, btn) {
             if (btn.classList.contains("matched")) return;
             document.querySelectorAll("[data-en]").forEach(b => b.classList.remove("selected"));
             btn.classList.add("selected");
-            selectedEnWord = enWord;
+            selectedEnWord = en;
             evaluateWordPair();
         }
 
-        function selectUzTile(uzWord, btn) {
+        function selectUzTile(uz, btn) {
             if (btn.classList.contains("matched")) return;
             document.querySelectorAll("[data-uz]").forEach(b => b.classList.remove("selected"));
             btn.classList.add("selected");
-            selectedUzWord = uzWord;
+            selectedUzWord = uz;
             evaluateWordPair();
         }
 
@@ -2370,385 +1536,30 @@
             const fb = document.getElementById("matchFeedback");
             const enBtn = document.querySelector(`[data-en="${selectedEnWord}"]`);
             const uzBtn = Array.from(document.querySelectorAll("[data-uz]")).find(b => b.dataset.uz === selectedUzWord);
-
             if (pair && pair.uz === selectedUzWord) {
-                enBtn.classList.remove("selected");
-                uzBtn.classList.remove("selected");
-                enBtn.classList.add("matched");
-                uzBtn.classList.add("matched");
-                enBtn.disabled = true;
-                uzBtn.disabled = true;
+                [enBtn, uzBtn].forEach(b => { b.classList.remove("selected"); b.classList.add("matched"); b.disabled = true; });
                 matchedCount += 1;
                 document.getElementById("matchScoreText").textContent = `Ball: ${matchedCount} / ${WORD_MATCH_PAIRS.length}`;
-                fb.textContent = `To'g'ri juft: ${pair.en} — ${pair.uz}`;
+                fb.textContent = `To'g'ri: ${pair.en} — ${pair.uz}`;
                 fb.style.color = "#15803d";
             } else {
-                fb.textContent = "Bu juft mos kelmadi, boshqa variantni sinab ko'ring.";
+                fb.textContent = "Mos kelmadi, qayta urinib ko'ring.";
                 fb.style.color = "#dc2626";
-                setTimeout(() => {
-                    if (enBtn) enBtn.classList.remove("selected");
-                    if (uzBtn) uzBtn.classList.remove("selected");
-                }, 350);
+                setTimeout(() => { [enBtn, uzBtn].forEach(b => b && b.classList.remove("selected")); }, 350);
             }
             selectedEnWord = null;
             selectedUzWord = null;
         }
 
-        const SCRAMBLE_WORDS = [
-            { word: "learning", hint: "Ma'nosi: o'rganish (Present Continuous misoli)" },
-            { word: "usually", hint: "Ma'nosi: odatda (Present Simple so'zi)" },
-            { word: "decided", hint: "Ma'nosi: qaror qildi (Past Simple fe'li)" },
-            { word: "boiling", hint: "Ma'nosi: qaynayotgan (Unit 3 misoli)" },
-            { word: "understand", hint: "Ma'nosi: tushunmoq (Holat fe'li)" },
-            { word: "yesterday", hint: "Ma'nosi: kecha (Past Simple vaqt ko'rsatkichi)" }
-        ];
-        let scrambleIdx = 0;
-
-        function shuffleWordLetters(w) {
-            const arr = w.split("");
-            for (let i = arr.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [arr[i], arr[j]] = [arr[j], arr[i]];
-            }
-            const joined = arr.join(" ");
-            return joined.replace(/\s+/g, "") === w ? shuffleWordLetters(w) : joined;
-        }
-
-        function renderScrambleWord() {
-            const item = SCRAMBLE_WORDS[scrambleIdx];
-            document.getElementById("scrambleProgressText").textContent = `So'z ${scrambleIdx + 1} / ${SCRAMBLE_WORDS.length}`;
-            document.getElementById("scrambleHint").textContent = item.hint;
-            document.getElementById("scrambleLetters").textContent = shuffleWordLetters(item.word).toUpperCase();
-            document.getElementById("scrambleInput").value = "";
-            document.getElementById("scrambleFeedback").textContent = "";
-        }
-
-        function checkScrambleWord() {
-            const guess = document.getElementById("scrambleInput").value.trim().toLowerCase();
-            const target = SCRAMBLE_WORDS[scrambleIdx].word;
-            const fb = document.getElementById("scrambleFeedback");
-            if (guess === target) {
-                fb.textContent = `To'g'ri! So'z: "${target}".`;
-                fb.style.color = "#15803d";
-            } else {
-                fb.textContent = "Hali to'g'ri emas, harflarni qayta tekshiring.";
-                fb.style.color = "#dc2626";
-            }
-        }
-
-        function nextScrambleWord() {
-            scrambleIdx = (scrambleIdx + 1) % SCRAMBLE_WORDS.length;
-            renderScrambleWord();
-        }
-
-        const VERB_RUSH_ITEMS = [
-            { q: "Right now she ______ a letter.", opts: ["writes", "is writing", "wrote"], ans: 1, tip: "Right now -> Present Continuous (is writing)" },
-            { q: "He ______ coffee every morning.", opts: ["drinks", "is drinking", "drank"], ans: 0, tip: "Every morning -> Present Simple (drinks)" },
-            { q: "Last night we ______ a great movie.", opts: ["watch", "are watching", "watched"], ans: 2, tip: "Last night -> Past Simple (watched)" },
-            { q: "I ______ what you mean.", opts: ["know", "am knowing", "knew"], ans: 0, tip: "Know -> holat fe'li, Simple da ishlatiladi" }
-        ];
-        let rushIdx = 0;
-        let rushScore = 0;
-
-        function renderVerbRushItem() {
-            const item = VERB_RUSH_ITEMS[rushIdx];
-            document.getElementById("rushScoreText").textContent = `Ball: ${rushScore}`;
-            document.getElementById("rushCard").innerHTML = `
-                <div style="font-weight:800; font-size:1rem; color:#111827; margin-bottom:12px;">${rushIdx + 1}. ${item.q}</div>
-                <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                    ${item.opts.map((o, i) => `<button type="button" class="filter-pill" onclick="answerVerbRush(${i})">${o}</button>`).join("")}
-                </div>
-            `;
-        }
-
-        function answerVerbRush(idx) {
-            const item = VERB_RUSH_ITEMS[rushIdx];
-            const fb = document.getElementById("rushFeedback");
-            if (idx === item.ans) {
-                rushScore += 1;
-                fb.textContent = "To'g'ri! " + item.tip;
-                fb.style.color = "#15803d";
-            } else {
-                fb.textContent = "Noto'g'ri. " + item.tip;
-                fb.style.color = "#dc2626";
-            }
-            rushIdx = (rushIdx + 1) % VERB_RUSH_ITEMS.length;
-            renderVerbRushItem();
-        }
-
-        function resetVerbRushGame() {
-            rushIdx = 0;
-            rushScore = 0;
-            document.getElementById("rushFeedback").textContent = "";
-            renderVerbRushItem();
-        }
-
-
-        function downloadContentFile() {
-            const msg = document.getElementById("bundleSyncMsg");
-            const dataStr = JSON.stringify(exportSharedContentBundle(), null, 2);
-            const blob = new Blob([dataStr], { type: "application/json" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = "abdullajons-english-kontent.json";
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            URL.revokeObjectURL(url);
-            if (msg) {
-                msg.textContent = "abdullajons-english-kontent.json fayli yuklab olindi.";
-                msg.style.color = "#15803d";
-            }
-        }
-
-        function handleContentFileUpload(event) {
-            const msg = document.getElementById("bundleSyncMsg");
-            const file = event && event.target && event.target.files && event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = () => {
-                try {
-                    const parsed = JSON.parse(String(reader.result || "{}"));
-                    if (importSharedContentBundle(parsed)) {
-                        if (msg) {
-                            msg.textContent = "Fayldagi lesson, quiz va videolar muvaffaqiyatli qo'shildi.";
-                            msg.style.color = "#15803d";
-                        }
-                    }
-                } catch (err) {
-                    if (msg) {
-                        msg.textContent = "Fayl formati noto'g'ri (.json fayl tanlang).";
-                        msg.style.color = "#dc2626";
-                    }
-                }
-                event.target.value = "";
-            };
-            reader.readAsText(file, "utf-8");
-        }
-
-
-        const SUPABASE_URL_KEY = "abdullajons_supabase_url_v1";
-        const SUPABASE_KEY_KEY = "abdullajons_supabase_key_v1";
-        const CLOUD_DB_URL_KEY = "abdullajons_cloud_db_url_v1";
-
-        function normalizeSupabaseBaseUrl(raw) {
-            return (raw || "")
-                .trim()
-                .replace(/\/rest\/v1\/?$/i, "")
-                .replace(/\/+$/, "");
-        }
-
-        function getSupabaseConfig() {
-            const url = normalizeSupabaseBaseUrl(localStorage.getItem(SUPABASE_URL_KEY) || "");
-            const key = (localStorage.getItem(SUPABASE_KEY_KEY) || "").trim();
-            return { url, key };
-        }
-
-        function getCloudDbUrl() {
-            const { url } = getSupabaseConfig();
-            if (url) return url;
-            return (localStorage.getItem(CLOUD_DB_URL_KEY) || "").trim().replace(/\/+$/, "");
-        }
-
-        function initCloudDbSync() {
-            const { url, key } = getSupabaseConfig();
-            const urlInput = document.getElementById("supabaseUrlInput");
-            const keyInput = document.getElementById("supabaseKeyInput");
-            const legacyInput = document.getElementById("cloudDbUrlInput");
-            if (urlInput && url) urlInput.value = url;
-            if (keyInput && key) keyInput.value = key;
-            if (legacyInput) {
-                const leg = (localStorage.getItem(CLOUD_DB_URL_KEY) || "").trim();
-                if (leg) legacyInput.value = leg;
-            }
-            if (url && key) {
-                pullContentFromCloud(false);
-            } else if (getCloudDbUrl()) {
-                pullContentFromCloud(false);
-            }
-        }
-
-        function saveCloudDbConfig() {
-            const urlInput = document.getElementById("supabaseUrlInput");
-            const keyInput = document.getElementById("supabaseKeyInput");
-            const msg = document.getElementById("cloudDbMsg");
-            const rawUrl = normalizeSupabaseBaseUrl(urlInput ? urlInput.value : "");
-            const rawKey = (keyInput ? keyInput.value : "").trim();
-
-            if (!rawUrl || !/^https?:\/\//i.test(rawUrl)) {
-                if (msg) {
-                    msg.textContent = "To'g'ri Project URL kiriting (https://...supabase.co).";
-                    msg.style.color = "#dc2626";
-                }
-                return;
-            }
-            if (!rawKey) {
-                if (msg) {
-                    msg.textContent = "Publishable API key kiriting.";
-                    msg.style.color = "#dc2626";
-                }
-                return;
-            }
-
-            localStorage.setItem(SUPABASE_URL_KEY, rawUrl);
-            localStorage.setItem(SUPABASE_KEY_KEY, rawKey);
-            if (msg) {
-                msg.textContent = "Supabase sozlamalari saqlandi. Baza tekshirilmoqda...";
-                msg.style.color = "#15803d";
-            }
-            pullContentFromCloud(true);
-        }
-
-        async function pushContentToCloud() {
-            const msg = document.getElementById("cloudDbMsg");
-            const { url, key } = getSupabaseConfig();
-            const payload = exportSharedContentBundle();
-
-            if (url && key) {
-                try {
-                    const endpoint = `${url}/rest/v1/site_content?on_conflict=id`;
-                    const body = [{
-                        id: "main",
-                        payload,
-                        updated_at: new Date().toISOString()
-                    }];
-                    const res = await fetch(endpoint, {
-                        method: "POST",
-                        headers: {
-                            "apikey": key,
-                            "Authorization": `Bearer ${key}`,
-                            "Content-Type": "application/json",
-                            "Prefer": "resolution=merge-duplicates,return=representation"
-                        },
-                        body: JSON.stringify(body)
-                    });
-                    if (!res.ok) {
-                        const errTxt = await res.text();
-                        throw new Error(`HTTP ${res.status} (${errTxt || "xato"})`);
-                    }
-                    if (msg) {
-                        msg.textContent = "Kontent Supabase bazasidagi site_content (id='main') jadvaliga yuborildi.";
-                        msg.style.color = "#15803d";
-                    }
-                    return;
-                } catch (err) {
-                    if (msg) {
-                        msg.textContent = "Supabase ga yuborishda xatolik: " + err.message;
-                        msg.style.color = "#dc2626";
-                    }
-                    return;
-                }
-            }
-
-            const baseUrl = getCloudDbUrl();
-            if (!baseUrl) {
-                if (msg) {
-                    msg.textContent = "Avval Supabase Project URL va Publishable key kiriting.";
-                    msg.style.color = "#dc2626";
-                }
-                return;
-            }
-            try {
-                const endpoint = `${baseUrl}/abdullajons_content.json`;
-                const res = await fetch(endpoint, {
-                    method: "PUT",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify(payload)
-                });
-                if (!res.ok) {
-                    throw new Error("HTTP " + res.status);
-                }
-                if (msg) {
-                    msg.textContent = "Barcha lesson, quiz va videolar bazaga muvaffaqiyatli yuborildi.";
-                    msg.style.color = "#15803d";
-                }
-            } catch (err) {
-                if (msg) {
-                    msg.textContent = "Bazaga yuborishda xatolik: " + err.message;
-                    msg.style.color = "#dc2626";
-                }
-            }
-        }
-
-        async function pullContentFromCloud(showFeedback) {
-            const msg = document.getElementById("cloudDbMsg");
-            const { url, key } = getSupabaseConfig();
-
-            if (url && key) {
-                try {
-                    const endpoint = `${url}/rest/v1/site_content?id=eq.main&select=payload`;
-                    const res = await fetch(endpoint, {
-                        method: "GET",
-                        headers: {
-                            "apikey": key,
-                            "Authorization": `Bearer ${key}`,
-                            "Content-Type": "application/json"
-                        }
-                    });
-                    if (!res.ok) {
-                        const errTxt = await res.text();
-                        throw new Error(`HTTP ${res.status} (${errTxt || "kalit yoki ruxsat xatosi"})`);
-                    }
-                    const rows = await res.json();
-                    if (Array.isArray(rows) && rows.length > 0 && rows[0].payload) {
-                        importSharedContentBundle(rows[0].payload);
-                        if (showFeedback && msg) {
-                            msg.textContent = "Supabase bazasidagi yangi lesson, quiz va videolar yuklandi.";
-                            msg.style.color = "#15803d";
-                        }
-                    } else if (showFeedback && msg) {
-                        msg.textContent = "Supabase ulandi, lekin site_content jadvalida hali 'main' yozuvi yo'q.";
-                        msg.style.color = "#374151";
-                    }
-                    return;
-                } catch (err) {
-                    if (showFeedback && msg) {
-                        msg.textContent = "Supabase dan o'qishda xatolik: " + err.message;
-                        msg.style.color = "#dc2626";
-                    }
-                    return;
-                }
-            }
-
-            const baseUrl = getCloudDbUrl();
-            if (!baseUrl) return;
-            try {
-                const endpoint = `${baseUrl}/abdullajons_content.json`;
-                const res = await fetch(endpoint);
-                if (!res.ok) {
-                    throw new Error("HTTP " + res.status);
-                }
-                const data = await res.json();
-                if (data && typeof data === "object") {
-                    importSharedContentBundle(data);
-                    if (showFeedback && msg) {
-                        msg.textContent = "Bazadagi yangi lesson, quiz va videolar yuklandi.";
-                        msg.style.color = "#15803d";
-                    }
-                }
-            } catch (err) {
-                if (showFeedback && msg) {
-                    msg.textContent = "Bazadan o'qishda xatolik: " + err.message;
-                    msg.style.color = "#dc2626";
-                }
-            }
-        }
-
         (function initApp() {
             initWinterSnow();
+            const cfg = getSupabaseConfig();
+            if (cfg.url) document.getElementById("supabaseUrlInput").value = cfg.url;
+            if (cfg.key) document.getElementById("supabaseKeyInput").value = cfg.key;
             const user = getCurrentUsername();
-            if (user) {
-                openWorkspace(user);
-            } else {
-                lockWorkspace();
-            }
-            preparePreviewQuestions();
+            if (user) openWorkspace(user); else lockWorkspace();
             initWordMatchGame();
-            renderScrambleWord();
-            renderVerbRushItem();
-            populateAdminUnitSelects();
-            initCloudDbSync();
+            pullContentFromCloud(false);
         })();
     </script>
 </body>
