@@ -701,94 +701,28 @@
             </div>
         </section>
 
-        <!-- ADMIN SECTION -->
+        <!-- ADMIN SECTION (O'qituvchi jurnali) -->
         <section id="adminView" class="view-section">
             <div class="hero-banner">
                 <div class="hero-top">
-                    <span class="hero-tag">Ustoz boshqaruvi</span>
-                    <span class="hero-status"><span class="status-dot"></span> Admin</span>
+                    <span class="hero-tag">Ustoz jurnali</span>
+                    <span class="hero-status"><span class="status-dot"></span> 32 ta dars rejasi</span>
                 </div>
-                <h1>Ustoz paneli</h1>
-                <p>Daraja bo'yicha dars qo'shish, video biriktirish va Supabase (`site_content`) bilan sinxronlash</p>
-            </div>
-
-            <div class="me-grid">
-                <div class="panel-card">
-                    <h3 style="margin-bottom:12px; color:#111827;">🎬 Unit’ga videodars biriktirish</h3>
-                    <form onsubmit="handleUploadLessonVideo(event)">
-                        <div class="field-group">
-                            <label for="videoTargetUnitSelect">Qaysi Unit’ga biriktirilsin?</label>
-                            <select id="videoTargetUnitSelect"></select>
-                        </div>
-                        <div class="field-group">
-                            <label for="videoLessonTitleInput">Video sarlavhasi</label>
-                            <input type="text" id="videoLessonTitleInput" placeholder="Masalan: Greetings videodars">
-                        </div>
-                        <div class="field-group">
-                            <label for="videoUrlInput">YouTube havolasi (Unlisted / Public)</label>
-                            <input type="text" id="videoUrlInput" required placeholder="https://youtu.be/... yoki https://www.youtube.com/watch?v=...">
-                        </div>
-                        <button type="submit" class="primary-btn">Videodarsni biriktirish</button>
-                    </form>
-                    <div id="uploadVideoMsg" class="status-text"></div>
-                </div>
-
-                <div class="panel-card">
-                    <h3 style="margin-bottom:12px; color:#111827;">➕ Yangi Unit qo'shish</h3>
-                    <form onsubmit="handleAddCustomLesson(event)">
-                        <div class="field-group">
-                            <label for="newLessonLevel">Daraja</label>
-                            <select id="newLessonLevel">
-                                <option value="A0">A0 · Starter</option>
-                                <option value="A1">A1 · Beginner</option>
-                                <option value="A2">A2 · Elementary</option>
-                                <option value="B1">B1 · Intermediate</option>
-                            </select>
-                        </div>
-                        <div class="field-group">
-                            <label for="newLessonTitle">Unit nomi</label>
-                            <input type="text" id="newLessonTitle" required placeholder="Masalan: Daily Routines">
-                        </div>
-                        <div class="field-group">
-                            <label for="newLessonFormula">Qisqa formula / qoida</label>
-                            <input type="text" id="newLessonFormula" required placeholder="Masalan: I wake up at 7:00.">
-                        </div>
-                        <div class="field-group">
-                            <label for="newLessonRule">Tushuntirish</label>
-                            <input type="text" id="newLessonRule" required placeholder="Qisqa va tushunarli tushuntirish">
-                        </div>
-                        <div class="field-group">
-                            <label for="newLessonVideoUrl">YouTube video havolasi (ixtiyoriy)</label>
-                            <input type="text" id="newLessonVideoUrl" placeholder="https://youtu.be/...">
-                        </div>
-                        <button type="submit" class="primary-btn">Unit qo'shish</button>
-                    </form>
-                    <div id="addLessonMsg" class="status-text"></div>
-                </div>
+                <h1>O'qituvchi jurnali</h1>
+                <p>index.html ga joylagan darslaringizni checkbox orqali belgilab boring</p>
             </div>
 
             <div class="panel-card">
-                <h3 style="margin-bottom:8px; color:#111827;">🗄️ Supabase baza sinxronlash (site_content · id='main')</h3>
-                <p style="font-size:0.88rem; color:#4b5563; margin-bottom:12px;">
-                    O'zgarishlarni bazaga yuboring — o'quvchilar saytga kirganda avtomatik yuklanadi.
-                </p>
-                <div class="me-grid">
-                    <div class="field-group">
-                        <label for="supabaseUrlInput">Supabase Project URL</label>
-                        <input type="text" id="supabaseUrlInput" placeholder="https://your-project-ref.supabase.co">
-                    </div>
-                    <div class="field-group">
-                        <label for="supabaseKeyInput">Publishable / Anon API Key</label>
-                        <input type="text" id="supabaseKeyInput" placeholder="sb_publishable_... yoki eyJ...">
-                    </div>
+                <div class="progress-head">
+                    <span class="progress-label">Jami saytga joylangan darslar:</span>
+                    <span id="journalProgressText" class="progress-count">0 / 32 joylandi</span>
                 </div>
-                <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                    <button type="button" class="primary-btn" onclick="saveCloudDbConfig()">Sozlamani saqlash</button>
-                    <button type="button" class="filter-pill" onclick="pushContentToCloud()">⬆️ Kontentni bazaga yuborish</button>
-                    <button type="button" class="filter-pill" onclick="pullContentFromCloud(true)">⬇️ Bazadan yuklash</button>
+                <div class="progress-track">
+                    <div id="journalProgressBar" class="progress-fill"></div>
                 </div>
-                <div id="cloudDbMsg" class="status-text"></div>
             </div>
+
+            <div id="teacherJournalContainer"></div>
         </section>
     </main>
 
@@ -799,18 +733,69 @@
         const SNOW_STORAGE_KEY = "abdullajons_snow_enabled_v1";
         const TEACHER_USER = "abdullajon_admin";
         const TEACHER_ACCESS_CODE = "ABDULLAJON-TEACHER-2027";
-
-        const CUSTOM_UNITS_KEY = "abdullajons_custom_units_v1";
-        const UNIT_VIDEOS_KEY = "abdullajons_unit_videos_v1";
-        const SUPABASE_URL_KEY = "abdullajons_supabase_url_v1";
-        const SUPABASE_KEY_KEY = "abdullajons_supabase_key_v1";
+        const JOURNAL_STORAGE_KEY = "abdullajons_teacher_journal_v1";
 
         const LEVEL_META = {
-            A0: { title: "A0 — Starter (Noldan boshlash)", desc: "Alifbo, sonlar, salomlashish va eng birinchi asosiy so'zlar." },
+            A0: { title: "A0 — Starter (Noldan boshlash)", desc: "Alifbo, sonlar, salomlashish va eng birinchi asosiy so'zlar (zamonlarsiz)." },
             A1: { title: "A1 — Beginner (Boshlang'ich)", desc: "Kundalik gaplar, hozirgi zamon va oddiy muloqot." },
             A2: { title: "A2 — Elementary (O'rtadan quyi)", desc: "O'tgan va kelasi zamonlar, taqqoslash va hayotiy vaziyatlar." },
             B1: { title: "B1 — Intermediate (O'rta daraja)", desc: "Murakkabroq zamonlar, shart gaplar va erkinroq ifoda." }
         };
+
+        const CURRICULUM_JOURNAL = [
+            {
+                level: "A0 — Starter (Zamonlarsiz baza)",
+                lessons: [
+                    "Alphabet & Sounds (Alifbo va talaffuz)",
+                    "Numbers 1–20 & 20–100 (Sonlar)",
+                    "Greetings & Introductions (Salomlashish va tanishish)",
+                    "Colors & Shapes (Ranglar va shakllar)",
+                    "Family Members (Oila a'zolari)",
+                    "Classroom Objects (Sinf va uy buyumlari)",
+                    "Days of the Week & Months (Hafta kunlari va oylar)",
+                    "Basic Feelings & Adjectives (Kayfiyat va oddiy sifatlar)"
+                ]
+            },
+            {
+                level: "A1 — Beginner (Asosiy zamonlar va kundalik gaplar)",
+                lessons: [
+                    "To Be (am / is / are)",
+                    "Pronouns & Possessives (my, your, his, her)",
+                    "Present Continuous (I am doing)",
+                    "Present Simple (I do)",
+                    "Daily Routines & Telling Time",
+                    "Food, Drinks & Countable/Uncountable",
+                    "There is / There are & Prepositions of Place",
+                    "Can / Can't (Ability)"
+                ]
+            },
+            {
+                level: "A2 — Elementary (O'tgan va kelasi zamonlar)",
+                lessons: [
+                    "Past Simple (Regular & Irregular Verbs)",
+                    "Past Simple: Questions & Negatives",
+                    "Going to vs. Will",
+                    "Comparatives & Superlatives",
+                    "Modal Verbs: Must, Have to, Should",
+                    "Past Continuous (I was doing)",
+                    "At the Airport & Traveling",
+                    "Shopping & Money"
+                ]
+            },
+            {
+                level: "B1 — Intermediate (Erkin muloqot va murakkab tuzilmalar)",
+                lessons: [
+                    "Present Perfect (I have done)",
+                    "Present Perfect vs. Past Simple",
+                    "Zero & First Conditionals",
+                    "Second Conditional",
+                    "Passive Voice (Present & Past)",
+                    "Modal Verbs of Deduction",
+                    "Phrasal Verbs in Daily Life",
+                    "Speaking Tips & Linking Words"
+                ]
+            }
+        ];
 
         const BASE_UNITS = [
             {
@@ -834,7 +819,7 @@
             {
                 id: 2,
                 level: "A0",
-                title: "Numbers 1–20",
+                title: "Numbers 1–20 & 20–100",
                 formula: "One, two, three... twenty",
                 rule: "Sanoq sonlar miqdor, yosh, vaqt va narxlarni aytishda ishlatiladi.",
                 videoUrl: "https://www.youtube.com/watch?v=VYeBYn970a8",
@@ -866,84 +851,61 @@
                 quiz: [
                     { q: "Tanishuvda 'Tanishganimdan xursandman' qanday aytiladi?", opts: ["Goodbye", "Nice to meet you", "Good night"], ans: 1 }
                 ]
-            },
-            {
-                id: 4,
-                level: "A1",
-                title: "Present Continuous (I am doing)",
-                formula: "am / is / are + V-ing",
-                rule: "Ayni paytda davom etayotgan ish-harakat uchun ishlatiladi.",
-                videoUrl: "",
-                videoTitle: "A1 · Present Continuous",
-                examples: ["I am studying English now.", "She is reading a book."],
-                vocab: [
-                    { en: "now", uz: "hozir" },
-                    { en: "study", uz: "o'qimoq / o'rganmoq" },
-                    { en: "listen", uz: "tinglamoq" }
-                ],
-                quiz: [
-                    { q: "She ______ to music right now.", opts: ["listen", "is listening", "listens"], ans: 1 }
-                ]
-            },
-            {
-                id: 5,
-                level: "A1",
-                title: "Present Simple (I do)",
-                formula: "V1 (he/she/it: V-s/-es)",
-                rule: "Kundalik odat va umumiy haqiqatlar uchun ishlatiladi.",
-                videoUrl: "",
-                videoTitle: "A1 · Present Simple",
-                examples: ["I wake up at 7 a.m.", "He works every day."],
-                vocab: [
-                    { en: "usually", uz: "odatda" },
-                    { en: "every day", uz: "har kuni" },
-                    { en: "work", uz: "ishlamoq" }
-                ],
-                quiz: [
-                    { q: "He ______ coffee in the morning.", opts: ["drink", "drinks", "drinking"], ans: 1 }
-                ]
-            },
-            {
-                id: 6,
-                level: "A2",
-                title: "Past Simple (I did)",
-                formula: "V2 / V-ed | did + V1",
-                rule: "O'tgan zamonda tugagan ish-harakatlar uchun ishlatiladi.",
-                videoUrl: "",
-                videoTitle: "A2 · Past Simple",
-                examples: ["We visited Samarkand last year.", "I didn't go out yesterday."],
-                vocab: [
-                    { en: "yesterday", uz: "kecha" },
-                    { en: "last week", uz: "o'tgan hafta" },
-                    { en: "visit", uz: "tashrif buyurmoq" }
-                ],
-                quiz: [
-                    { q: "They ______ to Tashkent yesterday.", opts: ["go", "went", "going"], ans: 1 }
-                ]
-            },
-            {
-                id: 7,
-                level: "B1",
-                title: "Present Perfect (I have done)",
-                formula: "have / has + V3",
-                rule: "Natijasi hozir ko'rinadigan yoki tajriba bildiradigan o'tgan harakat uchun ishlatiladi.",
-                videoUrl: "",
-                videoTitle: "B1 · Present Perfect",
-                examples: ["I have finished my homework.", "Have you ever been to London?"],
-                vocab: [
-                    { en: "already", uz: "allaqachon" },
-                    { en: "yet", uz: "hali" },
-                    { en: "experience", uz: "tajriba" }
-                ],
-                quiz: [
-                    { q: "I have ______ my homework.", opts: ["finish", "finishing", "finished"], ans: 2 }
-                ]
             }
         ];
 
         let currentLevel = "A0";
         let currentUnitFilter = "all";
         let selectedUnitId = null;
+
+        function getJournalChecks() {
+            try { return JSON.parse(localStorage.getItem(JOURNAL_STORAGE_KEY) || "{}"); }
+            catch (e) { return {}; }
+        }
+
+        function toggleJournalItem(key, isChecked) {
+            const checks = getJournalChecks();
+            checks[key] = isChecked;
+            localStorage.setItem(JOURNAL_STORAGE_KEY, JSON.stringify(checks));
+            renderTeacherJournal();
+        }
+
+        function renderTeacherJournal() {
+            const container = document.getElementById("teacherJournalContainer");
+            if (!container) return;
+            const checks = getJournalChecks();
+            let total = 0;
+            let done = 0;
+
+            container.innerHTML = CURRICULUM_JOURNAL.map((group, gIdx) => {
+                const rows = group.lessons.map((title, lIdx) => {
+                    const key = `g${gIdx}_l${lIdx}`;
+                    const checked = Boolean(checks[key]);
+                    total += 1;
+                    if (checked) done += 1;
+                    return `
+                        <label style="display:flex; align-items:center; gap:12px; padding:10px 12px; border:1px solid #ece9e0; border-radius:10px; margin-bottom:8px; cursor:pointer; background:${checked ? '#f0fdf4' : '#ffffff'};">
+                            <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleJournalItem('${key}', this.checked)" style="width:18px; height:18px; accent-color:#15803d; cursor:pointer;">
+                            <span style="font-weight:700; color:${checked ? '#15803d' : '#111827'}; text-decoration:${checked ? 'line-through' : 'none'};">
+                                ${lIdx + 1}. ${title}
+                            </span>
+                        </label>
+                    `;
+                }).join("");
+
+                return `
+                    <div class="panel-card">
+                        <h3 style="margin-bottom:12px; color:#111827;">${group.level}</h3>
+                        ${rows}
+                    </div>
+                `;
+            }).join("");
+
+            const textEl = document.getElementById("journalProgressText");
+            const barEl = document.getElementById("journalProgressBar");
+            if (textEl) textEl.textContent = `${done} / ${total} joylandi`;
+            if (barEl) barEl.style.width = `${Math.round((done / Math.max(1, total)) * 100)}%`;
+        }
 
         function initWinterSnow() {
             const layer = document.getElementById("snowLayer");
@@ -977,30 +939,13 @@
             applySnowState(!(current === null ? true : current === "true"));
         }
 
-        function getCustomUnits() {
-            try { return JSON.parse(localStorage.getItem(CUSTOM_UNITS_KEY) || "[]"); } catch (e) { return []; }
-        }
-        function saveCustomUnits(list) { localStorage.setItem(CUSTOM_UNITS_KEY, JSON.stringify(list)); }
-        function getUnitVideoMap() {
-            try { return JSON.parse(localStorage.getItem(UNIT_VIDEOS_KEY) || "{}"); } catch (e) { return {}; }
-        }
-        function saveUnitVideoMap(map) { localStorage.setItem(UNIT_VIDEOS_KEY, JSON.stringify(map)); }
-
         function getAllUnits() {
-            const videoMap = getUnitVideoMap();
-            return [...BASE_UNITS, ...getCustomUnits()].map(u => {
-                const v = videoMap[String(u.id)];
-                const videoUrl = (v && v.videoUrl) ? v.videoUrl : (u.videoUrl || "");
-                const videoTitle = (v && v.videoTitle) ? v.videoTitle : (u.videoTitle || `Unit ${u.id} videodars`);
-                return {
-                    ...u,
-                    level: u.level || "A1",
-                    videoUrl,
-                    videoTitle,
-                    vocab: Array.isArray(u.vocab) ? u.vocab : [],
-                    quiz: Array.isArray(u.quiz) ? u.quiz : []
-                };
-            });
+            return BASE_UNITS.map(u => ({
+                ...u,
+                level: u.level || "A0",
+                vocab: Array.isArray(u.vocab) ? u.vocab : [],
+                quiz: Array.isArray(u.quiz) ? u.quiz : []
+            }));
         }
 
         function toEmbedVideoUrl(rawUrl) {
@@ -1013,7 +958,7 @@
         function renderLessonVideoBlock(unit) {
             const embed = toEmbedVideoUrl(unit.videoUrl);
             if (!embed) {
-                return `<div style="margin-top:14px; padding:12px; background:#faf9f5; border-radius:10px; color:#6b7280; font-size:0.9rem;">🎬 Bu Unit uchun videodars hali biriktirilmagan.</div>`;
+                return `<div style="margin-top:14px; padding:12px; background:#faf9f5; border-radius:10px; color:#6b7280; font-size:0.9rem;">🎬 Bu Unit uchun videodars hali joylanmagan.</div>`;
             }
             return `
                 <div style="margin-top:14px; padding-top:12px; border-top:1px solid #f1efe8;">
@@ -1030,7 +975,7 @@
             document.querySelectorAll("#levelSelector .level-pill").forEach(btn => {
                 btn.classList.toggle("active", btn.dataset.level === level);
             });
-            const meta = LEVEL_META[level] || LEVEL_META.A1;
+            const meta = LEVEL_META[level] || LEVEL_META.A0;
             document.getElementById("currentLevelTitle").textContent = meta.title;
             document.getElementById("currentLevelDesc").textContent = meta.desc;
             document.getElementById("levelProgressLabel").textContent = `${level} bo'yicha natija`;
@@ -1168,7 +1113,7 @@
 
             const container = document.getElementById("unitList");
             if (!filtered.length) {
-                container.innerHTML = `<div class="panel-card" style="text-align:center;color:#6b7280;">Bu filtr bo'yicha dars topilmadi.</div>`;
+                container.innerHTML = `<div class="panel-card" style="text-align:center;color:#6b7280;">Bu bosqichda hali dars joylanmagan.</div>`;
                 return;
             }
 
@@ -1193,169 +1138,6 @@
             }).join("");
         }
 
-        function populateAdminUnitSelects() {
-            const vSel = document.getElementById("videoTargetUnitSelect");
-            if (vSel) {
-                vSel.innerHTML = getAllUnits().map(u => `<option value="${u.id}">[${u.level}] Unit ${u.id}: ${u.title}</option>`).join("");
-            }
-        }
-
-        function handleUploadLessonVideo(event) {
-            event.preventDefault();
-            const msg = document.getElementById("uploadVideoMsg");
-            const unitId = Number(document.getElementById("videoTargetUnitSelect").value);
-            const videoTitle = document.getElementById("videoLessonTitleInput").value.trim() || `Unit ${unitId} videodars`;
-            const urlInput = document.getElementById("videoUrlInput").value.trim();
-            if (!toEmbedVideoUrl(urlInput)) {
-                msg.textContent = "To'g'ri YouTube havolasini kiriting.";
-                msg.style.color = "#dc2626";
-                return;
-            }
-            const vMap = getUnitVideoMap();
-            vMap[String(unitId)] = { videoUrl: urlInput, videoTitle };
-            saveUnitVideoMap(vMap);
-            renderUnits();
-            if (selectedUnitId === unitId) openUnitDetail(unitId);
-            msg.textContent = `Video Unit ${unitId} ga biriktirildi. Endi "Kontentni bazaga yuborish" ni bosing.`;
-            msg.style.color = "#15803d";
-        }
-
-        function handleAddCustomLesson(event) {
-            event.preventDefault();
-            const msg = document.getElementById("addLessonMsg");
-            const level = document.getElementById("newLessonLevel").value;
-            const title = document.getElementById("newLessonTitle").value.trim();
-            const formula = document.getElementById("newLessonFormula").value.trim();
-            const rule = document.getElementById("newLessonRule").value.trim();
-            const videoUrl = document.getElementById("newLessonVideoUrl").value.trim();
-            const all = getAllUnits();
-            const maxId = all.reduce((m, u) => Math.max(m, Number(u.id) || 0), 0);
-            const newUnit = {
-                id: maxId + 1,
-                level,
-                title,
-                formula,
-                rule,
-                videoUrl,
-                videoTitle: `${title} videodars`,
-                examples: [formula],
-                vocab: [],
-                quiz: []
-            };
-            const list = getCustomUnits();
-            list.push(newUnit);
-            saveCustomUnits(list);
-            event.target.reset();
-            populateAdminUnitSelects();
-            renderUnits();
-            msg.textContent = `${level} bo'limiga yangi Unit qo'shildi.`;
-            msg.style.color = "#15803d";
-        }
-
-        function exportSharedContentBundle() {
-            return {
-                version: 2,
-                customUnits: getCustomUnits(),
-                unitVideos: getUnitVideoMap()
-            };
-        }
-
-        function importSharedContentBundle(bundle) {
-            if (!bundle || typeof bundle !== "object") return false;
-            if (Array.isArray(bundle.customUnits)) {
-                const map = new Map(getCustomUnits().map(u => [String(u.id), u]));
-                bundle.customUnits.forEach(u => { if (u && u.id != null) map.set(String(u.id), u); });
-                saveCustomUnits(Array.from(map.values()));
-            }
-            if (bundle.unitVideos && typeof bundle.unitVideos === "object") {
-                saveUnitVideoMap({ ...getUnitVideoMap(), ...bundle.unitVideos });
-            }
-            renderUnits();
-            populateAdminUnitSelects();
-            if (selectedUnitId != null) openUnitDetail(selectedUnitId);
-            return true;
-        }
-
-        function normalizeSupabaseBaseUrl(raw) {
-            return (raw || "").trim().replace(/\/rest\/v1\/?$/i, "").replace(/\/+$/, "");
-        }
-
-        function getSupabaseConfig() {
-            return {
-                url: normalizeSupabaseBaseUrl(localStorage.getItem(SUPABASE_URL_KEY) || ""),
-                key: (localStorage.getItem(SUPABASE_KEY_KEY) || "").trim()
-            };
-        }
-
-        function saveCloudDbConfig() {
-            const url = normalizeSupabaseBaseUrl(document.getElementById("supabaseUrlInput").value);
-            const key = document.getElementById("supabaseKeyInput").value.trim();
-            const msg = document.getElementById("cloudDbMsg");
-            if (!url || !key) {
-                msg.textContent = "Project URL va API key kiriting.";
-                msg.style.color = "#dc2626";
-                return;
-            }
-            localStorage.setItem(SUPABASE_URL_KEY, url);
-            localStorage.setItem(SUPABASE_KEY_KEY, key);
-            msg.textContent = "Supabase sozlamalari saqlandi.";
-            msg.style.color = "#15803d";
-            pullContentFromCloud(true);
-        }
-
-        async function pushContentToCloud() {
-            const msg = document.getElementById("cloudDbMsg");
-            const { url, key } = getSupabaseConfig();
-            if (!url || !key) {
-                msg.textContent = "Avval Supabase Project URL va API key kiriting.";
-                msg.style.color = "#dc2626";
-                return;
-            }
-            try {
-                const res = await fetch(`${url}/rest/v1/site_content?on_conflict=id`, {
-                    method: "POST",
-                    headers: {
-                        "apikey": key,
-                        "Authorization": `Bearer ${key}`,
-                        "Content-Type": "application/json",
-                        "Prefer": "resolution=merge-duplicates,return=representation"
-                    },
-                    body: JSON.stringify([{ id: "main", payload: exportSharedContentBundle(), updated_at: new Date().toISOString() }])
-                });
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                msg.textContent = "Kontent site_content (id='main') ga yuborildi.";
-                msg.style.color = "#15803d";
-            } catch (err) {
-                msg.textContent = "Yuborishda xatolik: " + err.message;
-                msg.style.color = "#dc2626";
-            }
-        }
-
-        async function pullContentFromCloud(showFeedback) {
-            const msg = document.getElementById("cloudDbMsg");
-            const { url, key } = getSupabaseConfig();
-            if (!url || !key) return;
-            try {
-                const res = await fetch(`${url}/rest/v1/site_content?id=eq.main&select=payload`, {
-                    headers: { "apikey": key, "Authorization": `Bearer ${key}`, "Content-Type": "application/json" }
-                });
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                const rows = await res.json();
-                if (Array.isArray(rows) && rows.length > 0 && rows[0].payload) {
-                    importSharedContentBundle(rows[0].payload);
-                    if (showFeedback && msg) {
-                        msg.textContent = "Bazadagi kontent yuklandi.";
-                        msg.style.color = "#15803d";
-                    }
-                }
-            } catch (err) {
-                if (showFeedback && msg) {
-                    msg.textContent = "O'qishda xatolik: " + err.message;
-                    msg.style.color = "#dc2626";
-                }
-            }
-        }
-
         function switchGateMode(mode) {
             document.getElementById("gateLoginBtn").classList.toggle("active", mode === "login");
             document.getElementById("gateRegisterBtn").classList.toggle("active", mode === "register");
@@ -1378,7 +1160,7 @@
             document.getElementById("tabAdminBtn").style.display = teacher ? "inline-block" : "none";
             if (!teacher && document.getElementById("adminView").classList.contains("active")) switchTopTab("learn");
             renderUnits();
-            populateAdminUnitSelects();
+            renderTeacherJournal();
         }
 
         function lockWorkspace() {
@@ -1492,12 +1274,12 @@
         }
 
         const WORD_MATCH_PAIRS = [
-            { en: "always", uz: "har doim" },
-            { en: "usually", uz: "odatda" },
-            { en: "decide", uz: "qaror qilmoq" },
-            { en: "understand", uz: "tushunmoq" },
-            { en: "morning", uz: "ertalab" },
-            { en: "journey", uz: "sayohat" }
+            { en: "apple", uz: "olma" },
+            { en: "book", uz: "kitob" },
+            { en: "ten", uz: "o'n" },
+            { en: "hello", uz: "salom" },
+            { en: "name", uz: "ism" },
+            { en: "sound", uz: "tovush" }
         ];
         let selectedEnWord = null, selectedUzWord = null, matchedCount = 0, shuffledUzWords = [];
 
@@ -1553,13 +1335,9 @@
 
         (function initApp() {
             initWinterSnow();
-            const cfg = getSupabaseConfig();
-            if (cfg.url) document.getElementById("supabaseUrlInput").value = cfg.url;
-            if (cfg.key) document.getElementById("supabaseKeyInput").value = cfg.key;
             const user = getCurrentUsername();
             if (user) openWorkspace(user); else lockWorkspace();
             initWordMatchGame();
-            pullContentFromCloud(false);
         })();
     </script>
 </body>
