@@ -514,6 +514,61 @@
             cursor: pointer;
         }
         .full-btn:hover { background: #ab3d0b; }
+        .result-box {
+            margin-top: 16px;
+            padding: 16px 18px;
+            border-radius: 14px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+        }
+        .result-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-top: 10px;
+        }
+        .stat-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 11px;
+            border-radius: 999px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            color: #0f172a;
+        }
+        .medal-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            background: #fef3c7;
+            color: #92400e;
+        }
+        .medal-chip.gold { background: #fef08a; color: #854d0e; border: 1px solid #eab308; }
+        .medal-chip.silver { background: #e2e8f0; color: #334155; border: 1px solid #94a3b8; }
+        .medal-chip.bronze { background: #ffedd5; color: #9a3412; border: 1px solid #fb923c; }
+        .level-summary-card {
+            margin-top: 14px;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .level-medal-inline {
+            margin-left: 6px;
+            font-size: 0.9rem;
+        }
     </style>
 </head>
 <body>
@@ -623,12 +678,12 @@
                 <div class="panel-card">
                     <div style="font-size:0.86rem; font-weight:800; color:#374151; margin-bottom:10px;">Bosqichni tanlang:</div>
                     <div class="level-pills" id="levelSelector">
-                        <button type="button" class="level-pill active" data-level="A0" onclick="selectLevel('A0')">A0 · Starter</button>
-                        <button type="button" class="level-pill" data-level="A1" onclick="selectLevel('A1')">A1 · Beginner</button>
-                        <button type="button" class="level-pill" data-level="A2" onclick="selectLevel('A2')">A2 · Elementary</button>
-                        <button type="button" class="level-pill" data-level="B1" onclick="selectLevel('B1')">B1 · Intermediate</button>
-                        <button type="button" class="level-pill" data-level="B2" onclick="selectLevel('B2')">B2 · Upper-Intermediate</button>
-                        <button type="button" class="level-pill" data-level="C1" onclick="selectLevel('C1')">C1 · Advanced</button>
+                        <button type="button" class="level-pill active" data-level="A0" onclick="selectLevel('A0')">A0 · Starter <span class="level-medal-inline" data-level-medal="A0"></span></button>
+                        <button type="button" class="level-pill" data-level="A1" onclick="selectLevel('A1')">A1 · Beginner <span class="level-medal-inline" data-level-medal="A1"></span></button>
+                        <button type="button" class="level-pill" data-level="A2" onclick="selectLevel('A2')">A2 · Elementary <span class="level-medal-inline" data-level-medal="A2"></span></button>
+                        <button type="button" class="level-pill" data-level="B1" onclick="selectLevel('B1')">B1 · Intermediate <span class="level-medal-inline" data-level-medal="B1"></span></button>
+                        <button type="button" class="level-pill" data-level="B2" onclick="selectLevel('B2')">B2 · Upper-Intermediate <span class="level-medal-inline" data-level-medal="B2"></span></button>
+                        <button type="button" class="level-pill" data-level="C1" onclick="selectLevel('C1')">C1 · Advanced <span class="level-medal-inline" data-level-medal="C1"></span></button>
                     </div>
                 </div>
 
@@ -645,6 +700,7 @@
                         <button type="button" id="filterNotDone" class="filter-pill" onclick="setUnitFilter('not_done')">Bajarilmagan</button>
                         <button type="button" id="filterDone" class="filter-pill" onclick="setUnitFilter('done')">Bajarilgan</button>
                     </div>
+                    <div id="levelSummaryBox"></div>
                 </div>
 
                 <div id="unitList" class="unit-list"></div>
@@ -768,6 +824,7 @@
         const TEACHER_USER = "abdullajon_admin";
         const TEACHER_ACCESS_CODE = "ABDULLAJON-TEACHER-2027";
         const JOURNAL_STORAGE_KEY = "abdullajons_teacher_journal_v1";
+        const RESULTS_STORAGE_KEY = "abdullajons_results_v1";
 
         const LEVEL_META = {
             A0: { title: "A0 — Starter (Noldan boshlash)", desc: "Alifbo, sonlar, salomlashish va eng birinchi asosiy so'zlar (zamonlarsiz)." },
@@ -859,742 +916,881 @@
             }
         ];
 
-const BASE_UNITS = [
-    // ================= A0 (8 ta mavzu — har birida 5 ta test) =================
-    {
-        id: 1, level: "A0", title: "Alphabet & Sounds",
-        videoUrl: "https://youtu.be/3ivpcynGQwA?si=E0BX0EqYe5_a8ARe",
-        formula: "26 ta harf: 5 unli (A, E, I, O, U) + 21 undosh",
-        rule: `<p>Ingliz alifbosida <strong>26 ta harf</strong> bor: <strong>5 ta unli</strong> (<em>A, E, I, O, U</em>) va <strong>21 ta undosh</strong>. <em>SH=[sh]</em>, <em>CH=[ch]</em>, <em>PH=[f]</em>.</p>`,
-        examples: ["Apple [æpl] — olma", "Phone [fəʊn] — telefon", "How do you spell 'pen'? — P-E-N."],
-        vocab: [{ en: "letter", uz: "harf" }, { en: "sound", uz: "tovush" }, { en: "alphabet", uz: "alifbo" }, { en: "spell", uz: "harflab aytmoq" }],
-        quiz: [
-            { q: "Ingliz alifbosida nechta harf bor?", opts: ["24 ta", "26 ta", "28 ta"], ans: 1 },
-            { q: "Unli harflar (vowels) nechta?", opts: ["4 ta", "5 ta", "6 ta"], ans: 1 },
-            { q: "'SH' harf birikmasi qanday tovush beradi?", opts: ["[ch]", "[f]", "[sh]"], ans: 2 },
-            { q: "'Phone' so'zidagi 'PH' qanday o'qiladi?", opts: ["[p]", "[f]", "[h]"], ans: 1 },
-            { q: "'Spell' so'zining ma'nosi nima?", opts: ["harflab aytmoq", "uxlamoq", "yugurmoq"], ans: 0 }
-        ]
-    },
-    {
-        id: 2, level: "A0", title: "Numbers 1–20 & 20–100",
-        videoUrl: "",
-        formula: "1–12 asosiy | 13–19: -teen | 20–90: -ty",
-        rule: `<p>Sanoq sonlar: 1–12, 13–19 (-teen), 20–90 (-ty), 100 (one hundred). Diqqat: <strong>forty</strong>.</p>`,
-        examples: ["I have two brothers.", "She is fourteen years old.", "This is twenty dollars."],
-        vocab: [{ en: "one", uz: "bir (1)" }, { en: "ten", uz: "o'n (10)" }, { en: "twenty", uz: "yigirma (20)" }, { en: "forty", uz: "qirq (40)" }, { en: "one hundred", uz: "yuz (100)" }],
-        quiz: [
-            { q: "'10' inglizchada qanday aytiladi?", opts: ["ten", "two", "twelve"], ans: 0 },
-            { q: "'15' inglizchada qanday yoziladi?", opts: ["fiveteen", "fifty", "fifteen"], ans: 2 },
-            { q: "'40' sonining to'g'ri yozilishi qaysi?", opts: ["fourty", "forty", "fourteen"], ans: 1 },
-            { q: "13–19 sonlari oxirida qaysi qo'shimcha keladi?", opts: ["-teen", "-ty", "-ed"], ans: 0 },
-            { q: "'One hundred' nechaga teng?", opts: ["10", "50", "100"], ans: 2 }
-        ]
-    },
-    {
-        id: 3, level: "A0", title: "Greetings & Introductions",
-        videoUrl: "",
-        formula: "Hello! My name is ... | Nice to meet you!",
-        rule: `<p><strong>Good morning</strong> (ertalab), <strong>Good afternoon</strong> (tushdan keyin), <strong>Good evening</strong> (kechqurun), <strong>Good night</strong> (xayrlashish/uxlash).</p>`,
-        examples: ["Good morning! How are you?", "My name is Ali. Nice to meet you.", "I'm from Uzbekistan."],
-        vocab: [{ en: "hello / hi", uz: "salom" }, { en: "good morning", uz: "xayrli tong" }, { en: "nice to meet you", uz: "tanishganimdan xursandman" }, { en: "thank you", uz: "rahmat" }],
-        quiz: [
-            { q: "Ertalabki salomlashish iborasi qaysi?", opts: ["Good night", "Good morning", "Good evening"], ans: 1 },
-            { q: "'How are you?' savoliga mos javob?", opts: ["I'm fine, thank you.", "My name is Ali.", "Goodbye."], ans: 0 },
-            { q: "'Good night' qachon ishlatiladi?", opts: ["Ertalab", "Xayrlashish / uxlash oldidan", "Tushlikda"], ans: 1 },
-            { q: "'Tanishganimdan xursandman' qanday aytiladi?", opts: ["Goodbye", "Nice to meet you", "Sorry"], ans: 1 },
-            { q: "'You're welcome' nimani bildiradi?", opts: ["Arzimaydi / marhamat", "Xayr", "Iltimos"], ans: 0 }
-        ]
-    },
-    {
-        id: 4, level: "A0", title: "Colors & Shapes",
-        videoUrl: "",
-        formula: "Red, blue, green, yellow | Circle, square, triangle",
-        rule: `<p>Ranglar (<em>colors</em>) va shakllar (<em>shapes</em>) ot oldida keladi: <em>a red apple</em>.</p>`,
-        examples: ["The apple is red.", "The sky is blue.", "This is a circle."],
-        vocab: [{ en: "red", uz: "qizil" }, { en: "blue", uz: "ko'k" }, { en: "green", uz: "yashil" }, { en: "circle", uz: "aylana" }, { en: "square", uz: "kvadrat" }],
-        quiz: [
-            { q: "'Red' qaysi rang?", opts: ["ko'k", "qizil", "yashil"], ans: 1 },
-            { q: "'Green' rangining ma'nosi nima?", opts: ["sariq", "qora", "yashil"], ans: 2 },
-            { q: "'Circle' qanday shakl?", opts: ["kvadrat", "uchburchak", "aylana"], ans: 2 },
-            { q: "'Square' nimani anglatadi?", opts: ["kvadrat", "aylana", "yulduz"], ans: 0 },
-            { q: "'Black and white' tarjimasi?", opts: ["oq-qora", "qizil-ko'k", "yashil-sariq"], ans: 0 }
-        ]
-    },
-    {
-        id: 5, level: "A0", title: "Family Members",
-        videoUrl: "",
-        formula: "Mother, father, parents | Brother, sister | Grandmother, grandfather",
-        rule: `<p>Oila a'zolari: <em>mother</em> (ona), <em>father</em> (ota), <em>parents</em> (ota-ona), <em>brother</em> (aka/uka), <em>sister</em> (opa/singil).</p>`,
-        examples: ["This is my mother and father.", "I have one brother and two sisters.", "My grandfather is old."],
-        vocab: [{ en: "family", uz: "oila" }, { en: "mother", uz: "ona" }, { en: "father", uz: "ota" }, { en: "brother", uz: "aka / uka" }, { en: "sister", uz: "opa / singil" }],
-        quiz: [
-            { q: "'Mother' so'zining ma'nosi nima?", opts: ["ota", "ona", "opa"], ans: 1 },
-            { q: "'Father' kimni bildiradi?", opts: ["ota", "buvi", "aka"], ans: 0 },
-            { q: "'Parents' kimlar?", opts: ["ota-ona", "aka-uka", "buvi-buva"], ans: 0 },
-            { q: "'Brother' inglizchada kim?", opts: ["singil", "aka yoki uka", "ona"], ans: 1 },
-            { q: "'Grandmother' ma'nosi nima?", opts: ["buvi", "buva", "opa"], ans: 0 }
-        ]
-    },
-    {
-        id: 6, level: "A0", title: "Classroom Objects",
-        videoUrl: "",
-        formula: "a / an + buyum (a book, an eraser, a pen, a chair)",
-        rule: `<p>Undosh tovush oldidan <strong>a</strong>, unli tovush oldidan <strong>an</strong>: <em>a pen</em>, <em>an apple</em>, <em>an eraser</em>.</p>`,
-        examples: ["This is a pen.", "That is a book.", "Open your book, please."],
-        vocab: [{ en: "pen", uz: "ruchka" }, { en: "book", uz: "kitob" }, { en: "chair", uz: "stul" }, { en: "bag", uz: "sumka" }, { en: "eraser", uz: "o'chirg'ich" }],
-        quiz: [
-            { q: "'Eraser' oldidan qaysi artikl keladi?", opts: ["a", "an", "two"], ans: 1 },
-            { q: "'Book' oldidan qaysi artikl to'g'ri?", opts: ["a", "an", "many"], ans: 0 },
-            { q: "'Chair' nima?", opts: ["ruchka", "stul", "kitob"], ans: 1 },
-            { q: "'Notebook' ma'nosi nima?", opts: ["daftar", "stul", "sumka"], ans: 0 },
-            { q: "'Pen' qanday buyum?", opts: ["ruchka", "parta", "deraza"], ans: 0 }
-        ]
-    },
-    {
-        id: 7, level: "A0", title: "Days of the Week & Months",
-        videoUrl: "",
-        formula: "Monday–Sunday (7 kun) | January–December (12 oy)",
-        rule: `<p>Hafta kunlari va oylar har doim <strong>bosh harf</strong> bilan yoziladi.</p>`,
-        examples: ["Today is Monday.", "My favorite day is Friday.", "My birthday is in May."],
-        vocab: [{ en: "Monday", uz: "dushanba" }, { en: "Friday", uz: "juma" }, { en: "Sunday", uz: "yakshanba" }, { en: "January", uz: "yanvar" }, { en: "May", uz: "may" }],
-        quiz: [
-            { q: "Hafta kunlari qanday harf bilan yoziladi?", opts: ["kichik harf", "bosh harf", "raqam"], ans: 1 },
-            { q: "'Friday' qaysi kun?", opts: ["juma", "shanba", "yakshanba"], ans: 0 },
-            { q: "'Sunday' qaysi kun?", opts: ["dushanba", "chorshanba", "yakshanba"], ans: 2 },
-            { q: "'January' qaysi oy?", opts: ["mart", "yanvar", "dekabr"], ans: 1 },
-            { q: "Bir haftada nechta kun bor?", opts: ["5 kun", "6 kun", "7 kun"], ans: 2 }
-        ]
-    },
-    {
-        id: 8, level: "A0", title: "Basic Feelings & Adjectives",
-        videoUrl: "",
-        formula: "Happy, sad, tired, hungry | Big, small, good, cold",
-        rule: `<p>Kayfiyat va sifatlar: <em>happy</em> (xursand), <em>sad</em> (xafa), <em>tired</em> (charchagan), <em>big</em> (katta), <em>small</em> (kichik).</p>`,
-        examples: ["I am happy today.", "She is tired.", "This is a big house."],
-        vocab: [{ en: "happy", uz: "xursand" }, { en: "sad", uz: "xafa" }, { en: "tired", uz: "charchagan" }, { en: "big", uz: "katta" }, { en: "small", uz: "kichik" }],
-        quiz: [
-            { q: "'Happy' so'zining ma'nosi nima?", opts: ["xursand", "xafa", "charchagan"], ans: 0 },
-            { q: "'Tired' nimani anglatadi?", opts: ["charchagan", "xursand", "katta"], ans: 0 },
-            { q: "'Small' ga zid sifat qaysi?", opts: ["sad", "big", "cold"], ans: 1 },
-            { q: "'Hungry' ma'nosi nima?", opts: ["chanqagan", "och", "yaxshi"], ans: 1 },
-            { q: "'Cold' so'zining tarjimasi?", opts: ["issiq", "sovuq", "katta"], ans: 1 }
-        ]
-    },
+        const BASE_UNITS = [
+            // ================= A0 (8 ta mavzu — har birida 5 ta test) =================
+            {
+                id: 1, level: "A0", title: "Alphabet & Sounds",
+                videoUrl: "https://youtu.be/3ivpcynGQwA?si=E0BX0EqYe5_a8ARe",
+                formula: "26 ta harf: 5 unli (A, E, I, O, U) + 21 undosh",
+                rule: `<p>Ingliz alifbosida <strong>26 ta harf</strong> bor: <strong>5 ta unli</strong> (<em>A, E, I, O, U</em>) va <strong>21 ta undosh</strong>. <em>SH=[sh]</em>, <em>CH=[ch]</em>, <em>PH=[f]</em>.</p>`,
+                examples: ["Apple [æpl] — olma", "Phone [fəʊn] — telefon", "How do you spell 'pen'? — P-E-N."],
+                vocab: [{ en: "letter", uz: "harf" }, { en: "sound", uz: "tovush" }, { en: "alphabet", uz: "alifbo" }, { en: "spell", uz: "harflab aytmoq" }],
+                quiz: [
+                    { q: "Ingliz alifbosida nechta harf bor?", opts: ["24 ta", "26 ta", "28 ta"], ans: 1 },
+                    { q: "Unli harflar (vowels) nechta?", opts: ["4 ta", "5 ta", "6 ta"], ans: 1 },
+                    { q: "'SH' harf birikmasi qanday tovush beradi?", opts: ["[ch]", "[f]", "[sh]"], ans: 2 },
+                    { q: "'Phone' so'zidagi 'PH' qanday o'qiladi?", opts: ["[p]", "[f]", "[h]"], ans: 1 },
+                    { q: "'Spell' so'zining ma'nosi nima?", opts: ["harflab aytmoq", "uxlamoq", "yugurmoq"], ans: 0 }
+                ]
+            },
+            {
+                id: 2, level: "A0", title: "Numbers 1–20 & 20–100",
+                videoUrl: "",
+                formula: "1–12 asosiy | 13–19: -teen | 20–90: -ty",
+                rule: `<p>Sanoq sonlar: 1–12, 13–19 (-teen), 20–90 (-ty), 100 (one hundred). Diqqat: <strong>forty</strong>.</p>`,
+                examples: ["I have two brothers.", "She is fourteen years old.", "This is twenty dollars."],
+                vocab: [{ en: "one", uz: "bir (1)" }, { en: "ten", uz: "o'n (10)" }, { en: "twenty", uz: "yigirma (20)" }, { en: "forty", uz: "qirq (40)" }, { en: "one hundred", uz: "yuz (100)" }],
+                quiz: [
+                    { q: "'10' inglizchada qanday aytiladi?", opts: ["ten", "two", "twelve"], ans: 0 },
+                    { q: "'15' inglizchada qanday yoziladi?", opts: ["fiveteen", "fifty", "fifteen"], ans: 2 },
+                    { q: "'40' sonining to'g'ri yozilishi qaysi?", opts: ["fourty", "forty", "fourteen"], ans: 1 },
+                    { q: "13–19 sonlari oxirida qaysi qo'shimcha keladi?", opts: ["-teen", "-ty", "-ed"], ans: 0 },
+                    { q: "'One hundred' nechaga teng?", opts: ["10", "50", "100"], ans: 2 }
+                ]
+            },
+            {
+                id: 3, level: "A0", title: "Greetings & Introductions",
+                videoUrl: "",
+                formula: "Hello! My name is ... | Nice to meet you!",
+                rule: `<p><strong>Good morning</strong> (ertalab), <strong>Good afternoon</strong> (tushdan keyin), <strong>Good evening</strong> (kechqurun), <strong>Good night</strong> (xayrlashish/uxlash).</p>`,
+                examples: ["Good morning! How are you?", "My name is Ali. Nice to meet you.", "I'm from Uzbekistan."],
+                vocab: [{ en: "hello / hi", uz: "salom" }, { en: "good morning", uz: "xayrli tong" }, { en: "nice to meet you", uz: "tanishganimdan xursandman" }, { en: "thank you", uz: "rahmat" }],
+                quiz: [
+                    { q: "Ertalabki salomlashish iborasi qaysi?", opts: ["Good night", "Good morning", "Good evening"], ans: 1 },
+                    { q: "'How are you?' savoliga mos javob?", opts: ["I'm fine, thank you.", "My name is Ali.", "Goodbye."], ans: 0 },
+                    { q: "'Good night' qachon ishlatiladi?", opts: ["Ertalab", "Xayrlashish / uxlash oldidan", "Tushlikda"], ans: 1 },
+                    { q: "'Tanishganimdan xursandman' qanday aytiladi?", opts: ["Goodbye", "Nice to meet you", "Sorry"], ans: 1 },
+                    { q: "'You're welcome' nimani bildiradi?", opts: ["Arzimaydi / marhamat", "Xayr", "Iltimos"], ans: 0 }
+                ]
+            },
+            {
+                id: 4, level: "A0", title: "Colors & Shapes",
+                videoUrl: "",
+                formula: "Red, blue, green, yellow | Circle, square, triangle",
+                rule: `<p>Ranglar (<em>colors</em>) va shakllar (<em>shapes</em>) ot oldida keladi: <em>a red apple</em>.</p>`,
+                examples: ["The apple is red.", "The sky is blue.", "This is a circle."],
+                vocab: [{ en: "red", uz: "qizil" }, { en: "blue", uz: "ko'k" }, { en: "green", uz: "yashil" }, { en: "circle", uz: "aylana" }, { en: "square", uz: "kvadrat" }],
+                quiz: [
+                    { q: "'Red' qaysi rang?", opts: ["ko'k", "qizil", "yashil"], ans: 1 },
+                    { q: "'Green' rangining ma'nosi nima?", opts: ["sariq", "qora", "yashil"], ans: 2 },
+                    { q: "'Circle' qanday shakl?", opts: ["kvadrat", "uchburchak", "aylana"], ans: 2 },
+                    { q: "'Square' nimani anglatadi?", opts: ["kvadrat", "aylana", "yulduz"], ans: 0 },
+                    { q: "'Black and white' tarjimasi?", opts: ["oq-qora", "qizil-ko'k", "yashil-sariq"], ans: 0 }
+                ]
+            },
+            {
+                id: 5, level: "A0", title: "Family Members",
+                videoUrl: "",
+                formula: "Mother, father, parents | Brother, sister | Grandmother, grandfather",
+                rule: `<p>Oila a'zolari: <em>mother</em> (ona), <em>father</em> (ota), <em>parents</em> (ota-ona), <em>brother</em> (aka/uka), <em>sister</em> (opa/singil).</p>`,
+                examples: ["This is my mother and father.", "I have one brother and two sisters.", "My grandfather is old."],
+                vocab: [{ en: "family", uz: "oila" }, { en: "mother", uz: "ona" }, { en: "father", uz: "ota" }, { en: "brother", uz: "aka / uka" }, { en: "sister", uz: "opa / singil" }],
+                quiz: [
+                    { q: "'Mother' so'zining ma'nosi nima?", opts: ["ota", "ona", "opa"], ans: 1 },
+                    { q: "'Father' kimni bildiradi?", opts: ["ota", "buvi", "aka"], ans: 0 },
+                    { q: "'Parents' kimlar?", opts: ["ota-ona", "aka-uka", "buvi-buva"], ans: 0 },
+                    { q: "'Brother' inglizchada kim?", opts: ["singil", "aka yoki uka", "ona"], ans: 1 },
+                    { q: "'Grandmother' ma'nosi nima?", opts: ["buvi", "buva", "opa"], ans: 0 }
+                ]
+            },
+            {
+                id: 6, level: "A0", title: "Classroom Objects",
+                videoUrl: "",
+                formula: "a / an + buyum (a book, an eraser, a pen, a chair)",
+                rule: `<p>Undosh tovush oldidan <strong>a</strong>, unli tovush oldidan <strong>an</strong>: <em>a pen</em>, <em>an apple</em>, <em>an eraser</em>.</p>`,
+                examples: ["This is a pen.", "That is a book.", "Open your book, please."],
+                vocab: [{ en: "pen", uz: "ruchka" }, { en: "book", uz: "kitob" }, { en: "chair", uz: "stul" }, { en: "bag", uz: "sumka" }, { en: "eraser", uz: "o'chirg'ich" }],
+                quiz: [
+                    { q: "'Eraser' oldidan qaysi artikl keladi?", opts: ["a", "an", "two"], ans: 1 },
+                    { q: "'Book' oldidan qaysi artikl to'g'ri?", opts: ["a", "an", "many"], ans: 0 },
+                    { q: "'Chair' nima?", opts: ["ruchka", "stul", "kitob"], ans: 1 },
+                    { q: "'Notebook' ma'nosi nima?", opts: ["daftar", "stul", "sumka"], ans: 0 },
+                    { q: "'Pen' qanday buyum?", opts: ["ruchka", "parta", "deraza"], ans: 0 }
+                ]
+            },
+            {
+                id: 7, level: "A0", title: "Days of the Week & Months",
+                videoUrl: "",
+                formula: "Monday–Sunday (7 kun) | January–December (12 oy)",
+                rule: `<p>Hafta kunlari va oylar har doim <strong>bosh harf</strong> bilan yoziladi.</p>`,
+                examples: ["Today is Monday.", "My favorite day is Friday.", "My birthday is in May."],
+                vocab: [{ en: "Monday", uz: "dushanba" }, { en: "Friday", uz: "juma" }, { en: "Sunday", uz: "yakshanba" }, { en: "January", uz: "yanvar" }, { en: "May", uz: "may" }],
+                quiz: [
+                    { q: "Hafta kunlari qanday harf bilan yoziladi?", opts: ["kichik harf", "bosh harf", "raqam"], ans: 1 },
+                    { q: "'Friday' qaysi kun?", opts: ["juma", "shanba", "yakshanba"], ans: 0 },
+                    { q: "'Sunday' qaysi kun?", opts: ["dushanba", "chorshanba", "yakshanba"], ans: 2 },
+                    { q: "'January' qaysi oy?", opts: ["mart", "yanvar", "dekabr"], ans: 1 },
+                    { q: "Bir haftada nechta kun bor?", opts: ["5 kun", "6 kun", "7 kun"], ans: 2 }
+                ]
+            },
+            {
+                id: 8, level: "A0", title: "Basic Feelings & Adjectives",
+                videoUrl: "",
+                formula: "Happy, sad, tired, hungry | Big, small, good, cold",
+                rule: `<p>Kayfiyat va sifatlar: <em>happy</em> (xursand), <em>sad</em> (xafa), <em>tired</em> (charchagan), <em>big</em> (katta), <em>small</em> (kichik).</p>`,
+                examples: ["I am happy today.", "She is tired.", "This is a big house."],
+                vocab: [{ en: "happy", uz: "xursand" }, { en: "sad", uz: "xafa" }, { en: "tired", uz: "charchagan" }, { en: "big", uz: "katta" }, { en: "small", uz: "kichik" }],
+                quiz: [
+                    { q: "'Happy' so'zining ma'nosi nima?", opts: ["xursand", "xafa", "charchagan"], ans: 0 },
+                    { q: "'Tired' nimani anglatadi?", opts: ["charchagan", "xursand", "katta"], ans: 0 },
+                    { q: "'Small' ga zid sifat qaysi?", opts: ["sad", "big", "cold"], ans: 1 },
+                    { q: "'Hungry' ma'nosi nima?", opts: ["chanqagan", "och", "yaxshi"], ans: 1 },
+                    { q: "'Cold' so'zining tarjimasi?", opts: ["issiq", "sovuq", "katta"], ans: 1 }
+                ]
+            },
 
-    // ================= A1 (8 ta mavzu — har birida 5 ta test) =================
-    {
-        id: 9, level: "A1", title: "To Be (am / is / are)",
-        videoUrl: "",
-        formula: "I am | He/She/It is | We/You/They are",
-        rule: `<p><strong>To be</strong> fe'li hozirgi zamonda <strong>am, is, are</strong> shakllarida qo'llanadi.</p>`,
-        examples: ["I am a student.", "She is from Tashkent.", "They are happy."],
-        vocab: [{ en: "student", uz: "talaba" }, { en: "doctor", uz: "shifokor" }, { en: "city", uz: "shahar" }, { en: "country", uz: "mamlakat" }],
-        quiz: [
-            { q: "'I ___ a student.'", opts: ["am", "is", "are"], ans: 0 },
-            { q: "'She ___ my sister.'", opts: ["am", "is", "are"], ans: 1 },
-            { q: "'They ___ at home.'", opts: ["am", "is", "are"], ans: 2 },
-            { q: "'We ___ ready.'", opts: ["is", "are", "am"], ans: 1 },
-            { q: "'It ___ a cat.'", opts: ["am", "are", "is"], ans: 2 }
-        ]
-    },
-    {
-        id: 10, level: "A1", title: "Pronouns & Possessives (my, your, his, her)",
-        videoUrl: "",
-        formula: "I -> my | you -> your | he -> his | she -> her | we -> our | they -> their",
-        rule: `<p>Egalik olmoshlari ot oldida kelib, kimga tegishliligini ko'rsatadi.</p>`,
-        examples: ["This is my book.", "His name is Amir.", "Her bag is new."],
-        vocab: [{ en: "my", uz: "mening" }, { en: "your", uz: "sizning" }, { en: "his", uz: "uning (erkak)" }, { en: "her", uz: "uning (ayol)" }],
-        quiz: [
-            { q: "Qiz bola uchun 'uning kitobi'?", opts: ["his", "her", "their"], ans: 1 },
-            { q: "O'g'il bola uchun 'uning ismi'?", opts: ["her", "his", "our"], ans: 1 },
-            { q: "'We' ga mos egalik olmoshi?", opts: ["our", "my", "your"], ans: 0 },
-            { q: "'They' ga mos egalik olmoshi?", opts: ["their", "his", "my"], ans: 0 },
-            { q: "'This is ___ pen.' (mening)", opts: ["my", "she", "they"], ans: 0 }
-        ]
-    },
-    {
-        id: 11, level: "A1", title: "Present Continuous (I am doing)",
-        videoUrl: "",
-        formula: "Subject + am/is/are + V-ing",
-        rule: `<p>Ayni paytda davom etayotgan harakat uchun <strong>am/is/are + V-ing</strong> ishlatiladi.</p>`,
-        examples: ["I am reading a book right now.", "She is listening to music.", "They are playing football."],
-        vocab: [{ en: "right now", uz: "ayni hozir" }, { en: "cooking", uz: "ovqat pishirish" }, { en: "working", uz: "ishlash" }, { en: "studying", uz: "o'qish" }],
-        quiz: [
-            { q: "Present Continuous formulasi qaysi?", opts: ["am/is/are + V-ing", "did + V1", "have + V3"], ans: 0 },
-            { q: "'They ___ football now.'", opts: ["play", "are playing", "is playing"], ans: 1 },
-            { q: "'She ___ reading.'", opts: ["am", "is", "are"], ans: 1 },
-            { q: "'I ___ working now.'", opts: ["is", "are", "am"], ans: 2 },
-            { q: "Present Continuous qachon ishlatiladi?", opts: ["Hozirgi jarayon", "Kecha", "Doimiy odat"], ans: 0 }
-        ]
-    },
-    {
-        id: 12, level: "A1", title: "Present Simple (I do)",
-        videoUrl: "",
-        formula: "I/You/We/They + V1 | He/She/It + V1-s/-es",
-        rule: `<p>Doimiy odat va haqiqatlar uchun <strong>Present Simple</strong> ishlatiladi.</p>`,
-        examples: ["I drink tea every morning.", "He works in a bank.", "We live in Tashkent."],
-        vocab: [{ en: "every day", uz: "har kuni" }, { en: "always", uz: "har doim" }, { en: "sometimes", uz: "ba'zan" }, { en: "never", uz: "hech qachon" }],
-        quiz: [
-            { q: "'She ___ English well.'", opts: ["speak", "speaks", "speaking"], ans: 1 },
-            { q: "'I ___ tea every day.'", opts: ["drinks", "drink", "drinking"], ans: 1 },
-            { q: "'He ___ to school.'", opts: ["go", "goes", "going"], ans: 1 },
-            { q: "'Always' so'zining ma'nosi?", opts: ["har doim", "hech qachon", "kecha"], ans: 0 },
-            { q: "'Never' nimani bildiradi?", opts: ["hech qachon", "har kuni", "ertaga"], ans: 0 }
-        ]
-    },
-    {
-        id: 13, level: "A1", title: "Daily Routines & Telling Time",
-        videoUrl: "",
-        formula: "What time is it? — It's ... o'clock / half past ...",
-        rule: `<p>Kundalik tartib va soat aytish qoidalari.</p>`,
-        examples: ["I wake up at seven o'clock.", "School starts at half past eight.", "I have dinner at 7 p.m."],
-        vocab: [{ en: "wake up", uz: "uyg'onmoq" }, { en: "breakfast", uz: "nonushta" }, { en: "lunch", uz: "tushlik" }, { en: "o'clock", uz: "soat" }],
-        quiz: [
-            { q: "'Wake up' ma'nosi?", opts: ["uxlamoq", "uyg'onmoq", "yugurmoq"], ans: 1 },
-            { q: "'Half past eight' soat nechini bildiradi?", opts: ["8:30", "8:15", "7:30"], ans: 0 },
-            { q: "'Breakfast' qaysi ovqat?", opts: ["nonushta", "tushlik", "kechki ovqat"], ans: 0 },
-            { q: "'Lunch' nimani anglatadi?", opts: ["tushlik", "nonushta", "choy"], ans: 0 },
-            { q: "'What time is it?' savoli nimani so'raydi?", opts: ["Soatni", "Narxni", "Rangni"], ans: 0 }
-        ]
-    },
-    {
-        id: 14, level: "A1", title: "Food, Drinks & Countable/Uncountable",
-        videoUrl: "",
-        formula: "Countable (apples, eggs) | Uncountable (water, bread, milk, tea)",
-        rule: `<p>Sanaladigan va sanalmaydigan otlar farqi.</p>`,
-        examples: ["I want some water and two apples.", "There is some milk in the fridge.", "She eats bread for breakfast."],
-        vocab: [{ en: "water", uz: "suv" }, { en: "bread", uz: "non" }, { en: "milk", uz: "sut" }, { en: "egg", uz: "tuxum" }],
-        quiz: [
-            { q: "Sanalmaydigan (uncountable) ot qaysi?", opts: ["apple", "water", "book"], ans: 1 },
-            { q: "'Bread' ma'nosi nima?", opts: ["non", "choy", "go'sht"], ans: 0 },
-            { q: "'Milk' qanday ot?", opts: ["sanalmaydigan", "faqat ko'plik", "sifat"], ans: 0 },
-            { q: "'Apple' sanaladigan otmi?", opts: ["Ha", "Yo'q", "Faqat qishda"], ans: 0 },
-            { q: "'Water' so'zining tarjimasi?", opts: ["suv", "non", "tuxum"], ans: 0 }
-        ]
-    },
-    {
-        id: 15, level: "A1", title: "There is / There are & Prepositions of Place",
-        videoUrl: "",
-        formula: "There is (birlik) | There are (ko'plik) | in, on, under, next to",
-        rule: `<p>Borlik va joylashuv predloglari: <em>in, on, under, next to</em>.</p>`,
-        examples: ["There is a book on the table.", "There are many trees in the park.", "The cat is under the chair."],
-        vocab: [{ en: "in", uz: "ichida" }, { en: "on", uz: "ustida" }, { en: "under", uz: "ostida" }, { en: "next to", uz: "yonida" }],
-        quiz: [
-            { q: "'There ___ three chairs.'", opts: ["is", "are", "am"], ans: 1 },
-            { q: "'There ___ a pen on the desk.'", opts: ["is", "are", "were"], ans: 0 },
-            { q: "'Under' ma'nosi nima?", opts: ["ostida", "ichida", "yonida"], ans: 0 },
-            { q: "'On' so'zining tarjimasi?", opts: ["ustida", "ostida", "orqasida"], ans: 0 },
-            { q: "'Next to' nimani bildiradi?", opts: ["yonida", "ichida", "pastida"], ans: 0 }
-        ]
-    },
-    {
-        id: 16, level: "A1", title: "Can / Can't (Ability)",
-        videoUrl: "",
-        formula: "Subject + can / can't + V1",
-        rule: `<p><strong>Can / can't</strong> qobiliyatni bildiradi.</p>`,
-        examples: ["I can speak English.", "He can't drive a car.", "Can you swim?"],
-        vocab: [{ en: "can", uz: "qila olmoq" }, { en: "can't", uz: "qila olmaslik" }, { en: "swim", uz: "suzmoq" }, { en: "drive", uz: "haydamoq" }],
-        quiz: [
-            { q: "'Can' dan keyin fe'l qanday shaklda keladi?", opts: ["to + V1", "V1", "V-ing"], ans: 1 },
-            { q: "'Can't' nimani bildiradi?", opts: ["Qila olmaslik", "O'tgan zamon", "Majburiyat"], ans: 0 },
-            { q: "'Swim' ma'nosi nima?", opts: ["suzmoq", "yozmoq", "o'qimoq"], ans: 0 },
-            { q: "'Drive' so'zining tarjimasi?", opts: ["haydamoq", "uchmoq", "uxlamoq"], ans: 0 },
-            { q: "'I ___ speak Uzbek.'", opts: ["can", "am can", "can to"], ans: 0 }
-        ]
-    },
+            // ================= A1 (8 ta mavzu — har birida 5 ta test) =================
+            {
+                id: 9, level: "A1", title: "To Be (am / is / are)",
+                videoUrl: "",
+                formula: "I am | He/She/It is | We/You/They are",
+                rule: `<p><strong>To be</strong> fe'li hozirgi zamonda <strong>am, is, are</strong> shakllarida qo'llanadi.</p>`,
+                examples: ["I am a student.", "She is from Tashkent.", "They are happy."],
+                vocab: [{ en: "student", uz: "talaba" }, { en: "doctor", uz: "shifokor" }, { en: "city", uz: "shahar" }, { en: "country", uz: "mamlakat" }],
+                quiz: [
+                    { q: "'I ___ a student.'", opts: ["am", "is", "are"], ans: 0 },
+                    { q: "'She ___ my sister.'", opts: ["am", "is", "are"], ans: 1 },
+                    { q: "'They ___ at home.'", opts: ["am", "is", "are"], ans: 2 },
+                    { q: "'We ___ ready.'", opts: ["is", "are", "am"], ans: 1 },
+                    { q: "'It ___ a cat.'", opts: ["am", "are", "is"], ans: 2 }
+                ]
+            },
+            {
+                id: 10, level: "A1", title: "Pronouns & Possessives (my, your, his, her)",
+                videoUrl: "",
+                formula: "I -> my | you -> your | he -> his | she -> her | we -> our | they -> their",
+                rule: `<p>Egalik olmoshlari ot oldida kelib, kimga tegishliligini ko'rsatadi.</p>`,
+                examples: ["This is my book.", "His name is Amir.", "Her bag is new."],
+                vocab: [{ en: "my", uz: "mening" }, { en: "your", uz: "sizning" }, { en: "his", uz: "uning (erkak)" }, { en: "her", uz: "uning (ayol)" }],
+                quiz: [
+                    { q: "Qiz bola uchun 'uning kitobi'?", opts: ["his", "her", "their"], ans: 1 },
+                    { q: "O'g'il bola uchun 'uning ismi'?", opts: ["her", "his", "our"], ans: 1 },
+                    { q: "'We' ga mos egalik olmoshi?", opts: ["our", "my", "your"], ans: 0 },
+                    { q: "'They' ga mos egalik olmoshi?", opts: ["their", "his", "my"], ans: 0 },
+                    { q: "'This is ___ pen.' (mening)", opts: ["my", "she", "they"], ans: 0 }
+                ]
+            },
+            {
+                id: 11, level: "A1", title: "Present Continuous (I am doing)",
+                videoUrl: "",
+                formula: "Subject + am/is/are + V-ing",
+                rule: `<p>Ayni paytda davom etayotgan harakat uchun <strong>am/is/are + V-ing</strong> ishlatiladi.</p>`,
+                examples: ["I am reading a book right now.", "She is listening to music.", "They are playing football."],
+                vocab: [{ en: "right now", uz: "ayni hozir" }, { en: "cooking", uz: "ovqat pishirish" }, { en: "working", uz: "ishlash" }, { en: "studying", uz: "o'qish" }],
+                quiz: [
+                    { q: "Present Continuous formulasi qaysi?", opts: ["am/is/are + V-ing", "did + V1", "have + V3"], ans: 0 },
+                    { q: "'They ___ football now.'", opts: ["play", "are playing", "is playing"], ans: 1 },
+                    { q: "'She ___ reading.'", opts: ["am", "is", "are"], ans: 1 },
+                    { q: "'I ___ working now.'", opts: ["is", "are", "am"], ans: 2 },
+                    { q: "Present Continuous qachon ishlatiladi?", opts: ["Hozirgi jarayon", "Kecha", "Doimiy odat"], ans: 0 }
+                ]
+            },
+            {
+                id: 12, level: "A1", title: "Present Simple (I do)",
+                videoUrl: "",
+                formula: "I/You/We/They + V1 | He/She/It + V1-s/-es",
+                rule: `<p>Doimiy odat va haqiqatlar uchun <strong>Present Simple</strong> ishlatiladi.</p>`,
+                examples: ["I drink tea every morning.", "He works in a bank.", "We live in Tashkent."],
+                vocab: [{ en: "every day", uz: "har kuni" }, { en: "always", uz: "har doim" }, { en: "sometimes", uz: "ba'zan" }, { en: "never", uz: "hech qachon" }],
+                quiz: [
+                    { q: "'She ___ English well.'", opts: ["speak", "speaks", "speaking"], ans: 1 },
+                    { q: "'I ___ tea every day.'", opts: ["drinks", "drink", "drinking"], ans: 1 },
+                    { q: "'He ___ to school.'", opts: ["go", "goes", "going"], ans: 1 },
+                    { q: "'Always' so'zining ma'nosi?", opts: ["har doim", "hech qachon", "kecha"], ans: 0 },
+                    { q: "'Never' nimani bildiradi?", opts: ["hech qachon", "har kuni", "ertaga"], ans: 0 }
+                ]
+            },
+            {
+                id: 13, level: "A1", title: "Daily Routines & Telling Time",
+                videoUrl: "",
+                formula: "What time is it? — It's ... o'clock / half past ...",
+                rule: `<p>Kundalik tartib va soat aytish qoidalari.</p>`,
+                examples: ["I wake up at seven o'clock.", "School starts at half past eight.", "I have dinner at 7 p.m."],
+                vocab: [{ en: "wake up", uz: "uyg'onmoq" }, { en: "breakfast", uz: "nonushta" }, { en: "lunch", uz: "tushlik" }, { en: "o'clock", uz: "soat" }],
+                quiz: [
+                    { q: "'Wake up' ma'nosi?", opts: ["uxlamoq", "uyg'onmoq", "yugurmoq"], ans: 1 },
+                    { q: "'Half past eight' soat nechini bildiradi?", opts: ["8:30", "8:15", "7:30"], ans: 0 },
+                    { q: "'Breakfast' qaysi ovqat?", opts: ["nonushta", "tushlik", "kechki ovqat"], ans: 0 },
+                    { q: "'Lunch' nimani anglatadi?", opts: ["tushlik", "nonushta", "choy"], ans: 0 },
+                    { q: "'What time is it?' savoli nimani so'raydi?", opts: ["Soatni", "Narxni", "Rangni"], ans: 0 }
+                ]
+            },
+            {
+                id: 14, level: "A1", title: "Food, Drinks & Countable/Uncountable",
+                videoUrl: "",
+                formula: "Countable (apples, eggs) | Uncountable (water, bread, milk, tea)",
+                rule: `<p>Sanaladigan va sanalmaydigan otlar farqi.</p>`,
+                examples: ["I want some water and two apples.", "There is some milk in the fridge.", "She eats bread for breakfast."],
+                vocab: [{ en: "water", uz: "suv" }, { en: "bread", uz: "non" }, { en: "milk", uz: "sut" }, { en: "egg", uz: "tuxum" }],
+                quiz: [
+                    { q: "Sanalmaydigan (uncountable) ot qaysi?", opts: ["apple", "water", "book"], ans: 1 },
+                    { q: "'Bread' ma'nosi nima?", opts: ["non", "choy", "go'sht"], ans: 0 },
+                    { q: "'Milk' qanday ot?", opts: ["sanalmaydigan", "faqat ko'plik", "sifat"], ans: 0 },
+                    { q: "'Apple' sanaladigan otmi?", opts: ["Ha", "Yo'q", "Faqat qishda"], ans: 0 },
+                    { q: "'Water' so'zining tarjimasi?", opts: ["suv", "non", "tuxum"], ans: 0 }
+                ]
+            },
+            {
+                id: 15, level: "A1", title: "There is / There are & Prepositions of Place",
+                videoUrl: "",
+                formula: "There is (birlik) | There are (ko'plik) | in, on, under, next to",
+                rule: `<p>Borlik va joylashuv predloglari: <em>in, on, under, next to</em>.</p>`,
+                examples: ["There is a book on the table.", "There are many trees in the park.", "The cat is under the chair."],
+                vocab: [{ en: "in", uz: "ichida" }, { en: "on", uz: "ustida" }, { en: "under", uz: "ostida" }, { en: "next to", uz: "yonida" }],
+                quiz: [
+                    { q: "'There ___ three chairs.'", opts: ["is", "are", "am"], ans: 1 },
+                    { q: "'There ___ a pen on the desk.'", opts: ["is", "are", "were"], ans: 0 },
+                    { q: "'Under' ma'nosi nima?", opts: ["ostida", "ichida", "yonida"], ans: 0 },
+                    { q: "'On' so'zining tarjimasi?", opts: ["ustida", "ostida", "orqasida"], ans: 0 },
+                    { q: "'Next to' nimani bildiradi?", opts: ["yonida", "ichida", "pastida"], ans: 0 }
+                ]
+            },
+            {
+                id: 16, level: "A1", title: "Can / Can't (Ability)",
+                videoUrl: "",
+                formula: "Subject + can / can't + V1",
+                rule: `<p><strong>Can / can't</strong> qobiliyatni bildiradi.</p>`,
+                examples: ["I can speak English.", "He can't drive a car.", "Can you swim?"],
+                vocab: [{ en: "can", uz: "qila olmoq" }, { en: "can't", uz: "qila olmaslik" }, { en: "swim", uz: "suzmoq" }, { en: "drive", uz: "haydamoq" }],
+                quiz: [
+                    { q: "'Can' dan keyin fe'l qanday shaklda keladi?", opts: ["to + V1", "V1", "V-ing"], ans: 1 },
+                    { q: "'Can't' nimani bildiradi?", opts: ["Qila olmaslik", "O'tgan zamon", "Majburiyat"], ans: 0 },
+                    { q: "'Swim' ma'nosi nima?", opts: ["suzmoq", "yozmoq", "o'qimoq"], ans: 0 },
+                    { q: "'Drive' so'zining tarjimasi?", opts: ["haydamoq", "uchmoq", "uxlamoq"], ans: 0 },
+                    { q: "'I ___ speak Uzbek.'", opts: ["can", "am can", "can to"], ans: 0 }
+                ]
+            },
 
-    // ================= A2 (8 ta mavzu — har birida 5 ta test) =================
-    {
-        id: 17, level: "A2", title: "Past Simple (Regular & Irregular Verbs)",
-        videoUrl: "",
-        formula: "Regular: V + -ed (worked) | Irregular: V2 (went, saw, had)",
-        rule: `<p>O'tgan zamonda tugallangan harakat uchun <strong>Past Simple</strong>.</p>`,
-        examples: ["We visited Samarkand last year.", "She bought a new phone yesterday.", "He went home early."],
-        vocab: [{ en: "yesterday", uz: "kecha" }, { en: "last week", uz: "o'tgan hafta" }, { en: "went", uz: "bordi (go)" }, { en: "saw", uz: "ko'rdi (see)" }],
-        quiz: [
-            { q: "'Go' fe'lining V2 shakli qaysi?", opts: ["goed", "went", "gone"], ans: 1 },
-            { q: "'Play' fe'lining o'tgan shakli?", opts: ["played", "plaied", "playd"], ans: 0 },
-            { q: "'See' fe'lining V2 shakli?", opts: ["seed", "saw", "seen"], ans: 1 },
-            { q: "'Yesterday' nimani anglatadi?", opts: ["kecha", "ertaga", "har kuni"], ans: 0 },
-            { q: "Muntazam fe'llarga o'tgan zamonda nima qo'shiladi?", opts: ["-ed", "-ing", "-s"], ans: 0 }
-        ]
-    },
-    {
-        id: 18, level: "A2", title: "Past Simple: Questions & Negatives",
-        videoUrl: "",
-        formula: "Did + Subject + V1? | Subject + didn't + V1",
-        rule: `<p>Inkor va so'roqda <strong>did / didn't + V1</strong> ishlatiladi.</p>`,
-        examples: ["Did you watch the film?", "I didn't go to work yesterday.", "Where did they stay?"],
-        vocab: [{ en: "didn't", uz: "qilmadi" }, { en: "question", uz: "savol" }, { en: "answer", uz: "javob" }, { en: "arrive", uz: "yetib kelmoq" }],
-        quiz: [
-            { q: "'Did she ___ the letter?'", opts: ["wrote", "write", "written"], ans: 1 },
-            { q: "Past Simple inkor formulasi?", opts: ["didn't + V1", "don't + V1", "not + V2"], ans: 0 },
-            { q: "'Did you ___ yesterday?'", opts: ["work", "worked", "working"], ans: 0 },
-            { q: "'I ___ see him.' (inkor)", opts: ["didn't", "don't", "wasn't"], ans: 0 },
-            { q: "'Answer' ma'nosi nima?", opts: ["javob", "savol", "vaqt"], ans: 0 }
-        ]
-    },
-    {
-        id: 19, level: "A2", title: "Going to vs. Will",
-        videoUrl: "",
-        formula: "be going to + V1 (reja) | will + V1 (qaror/va'da)",
-        rule: `<p>Reja uchun <strong>be going to</strong>, qaror/va'da uchun <strong>will</strong>.</p>`,
-        examples: ["I am going to study medicine.", "I will help you.", "It will rain tomorrow."],
-        vocab: [{ en: "plan", uz: "reja" }, { en: "promise", uz: "va'da" }, { en: "tomorrow", uz: "ertaga" }, { en: "future", uz: "kelajak" }],
-        quiz: [
-            { q: "Oldindan o'ylangan reja uchun qaysi biri mos?", opts: ["be going to", "did", "was"], ans: 0 },
-            { q: "Gap paytida tez qaror qilganda nima ishlatiladi?", opts: ["will", "ago", "yesterday"], ans: 0 },
-            { q: "'Tomorrow' ma'nosi nima?", opts: ["ertaga", "kecha", "bugun"], ans: 0 },
-            { q: "'Promise' so'zining tarjimasi?", opts: ["va'da", "xato", "safar"], ans: 0 },
-            { q: "'I ___ call you later.'", opts: ["will", "did", "was"], ans: 0 }
-        ]
-    },
-    {
-        id: 20, level: "A2", title: "Comparatives & Superlatives",
-        videoUrl: "",
-        formula: "Comparative: -er / more ... than | Superlative: the -est / the most ...",
-        rule: `<p>Qiyosiy va orttirma darajalar.</p>`,
-        examples: ["This car is faster than that one.", "Mount Everest is the highest mountain.", "This book is more interesting."],
-        vocab: [{ en: "faster", uz: "tezroq" }, { en: "bigger", uz: "kattaroq" }, { en: "the best", uz: "eng yaxshi" }, { en: "more expensive", uz: "qimmatroq" }],
-        quiz: [
-            { q: "'Good' orttirma shakli qaysi?", opts: ["goodest", "more good", "the best"], ans: 2 },
-            { q: "Qisqa sifatga qiyosiy darajada qaysi qo'shimcha qo'shiladi?", opts: ["-er", "-est", "-ing"], ans: 0 },
-            { q: "'Faster' ma'nosi nima?", opts: ["tezroq", "sekinroq", "eng tez"], ans: 0 },
-            { q: "'The best' nimani bildiradi?", opts: ["eng yaxshi", "yaxshiroq", "eng yomon"], ans: 0 },
-            { q: "'More expensive' tarjimasi?", opts: ["qimmatroq", "arzonroq", "eng qimmat"], ans: 0 }
-        ]
-    },
-    {
-        id: 21, level: "A2", title: "Modal Verbs: Must, Have to, Should",
-        videoUrl: "",
-        formula: "must / have to (majburiyat) | should (maslahat)",
-        rule: `<p>Majburiyat va maslahat modal fe'llari.</p>`,
-        examples: ["You should drink more water.", "Students must wear uniforms.", "I have to go now."],
-        vocab: [{ en: "should", uz: "kerak (maslahat)" }, { en: "must", uz: "shart" }, { en: "have to", uz: "majbur bo'lmoq" }, { en: "rule", uz: "qoida" }],
-        quiz: [
-            { q: "Maslahat berishda qaysi modal fe'l mos?", opts: ["should", "yesterday", "ago"], ans: 0 },
-            { q: "'Don't have to' nimani bildiradi?", opts: ["Majbur emaslik", "Taqiq", "O'tgan zamon"], ans: 0 },
-            { q: "'Rule' ma'nosi nima?", opts: ["qoida", "imtihon", "xona"], ans: 0 },
-            { q: "'You ___ see a doctor.' (maslahat)", opts: ["should", "did", "was"], ans: 0 },
-            { q: "'Must' kuchli majburiyat yoki qoidani bildiradimi?", opts: ["Ha", "Yo'q", "Faqat o'tmishda"], ans: 0 }
-        ]
-    },
-    {
-        id: 22, level: "A2", title: "Past Continuous (I was doing)",
-        videoUrl: "",
-        formula: "Subject + was/were + V-ing",
-        rule: `<p>O'tgan zamondagi davomli harakat.</p>`,
-        examples: ["I was sleeping at 11 p.m.", "They were talking when I arrived.", "She was reading."],
-        vocab: [{ en: "was / were", uz: "edi" }, { en: "while", uz: "...paytda" }, { en: "when", uz: "...ganda" }, { en: "happen", uz: "sodir bo'lmoq" }],
-        quiz: [
-            { q: "'She ___ cooking at 6 p.m.'", opts: ["was", "were", "are"], ans: 0 },
-            { q: "'They ___ sleeping.'", opts: ["was", "were", "is"], ans: 1 },
-            { q: "Past Continuous formulasi?", opts: ["was/were + V-ing", "did + V1", "has + V3"], ans: 0 },
-            { q: "'While' ma'nosi nima?", opts: ["...paytda", "keyin", "chunki"], ans: 0 },
-            { q: "'Happen' so'zining tarjimasi?", opts: ["sodir bo'lmoq", "yopmoq", "boshlamoq"], ans: 0 }
-        ]
-    },
-    {
-        id: 23, level: "A2", title: "At the Airport & Traveling",
-        videoUrl: "",
-        formula: "Passport, boarding pass, flight, luggage, gate",
-        rule: `<p>Sayohat va aeroport lug'ati hamda iboralari.</p>`,
-        examples: ["Where is gate number four?", "Here is my passport and boarding pass.", "The flight is delayed."],
-        vocab: [{ en: "airport", uz: "aeroport" }, { en: "flight", uz: "parvoz" }, { en: "ticket", uz: "chipta" }, { en: "luggage", uz: "yuk / bagaj" }],
-        quiz: [
-            { q: "'Flight' ma'nosi nima?", opts: ["parvoz / reys", "mehmonxona", "stansiya"], ans: 0 },
-            { q: "'Luggage' nimani anglatadi?", opts: ["yuk / bagaj", "xarita", "vaqt"], ans: 0 },
-            { q: "'Ticket' tarjimasi?", opts: ["chipta", "pasport", "o'rindiq"], ans: 0 },
-            { q: "'Airport' so'zining ma'nosi?", opts: ["aeroport", "bozor", "maktab"], ans: 0 },
-            { q: "'Passport' sayohatda nima uchun kerak?", opts: ["Shaxsni tasdiqlash uchun", "Ovqat buyurtma qilishga", "Soat bilishga"], ans: 0 }
-        ]
-    },
-    {
-        id: 24, level: "A2", title: "Shopping & Money",
-        videoUrl: "",
-        formula: "How much is this? | Can I pay by card?",
-        rule: `<p>Narx so'rash va xarid iboralari.</p>`,
-        examples: ["How much is this jacket?", "It's on sale for twenty dollars.", "Can I pay by card?"],
-        vocab: [{ en: "price", uz: "narx" }, { en: "cheap", uz: "arzon" }, { en: "expensive", uz: "qimmat" }, { en: "pay", uz: "to'lamoq" }],
-        quiz: [
-            { q: "'How much is it?' savoli nimani so'raydi?", opts: ["Narxini", "Rangini", "Soatni"], ans: 0 },
-            { q: "'Expensive' ma'nosi nima?", opts: ["qimmat", "arzon", "yangi"], ans: 0 },
-            { q: "'Cheap' so'zining tarjimasi?", opts: ["arzon", "qimmat", "og'ir"], ans: 0 },
-            { q: "'Pay' nimani bildiradi?", opts: ["to'lamoq", "sotmoq", "o'lchamoq"], ans: 0 },
-            { q: "'Price' ma'nosi nima?", opts: ["narx", "sumka", "do'kon"], ans: 0 }
-        ]
-    },
+            // ================= A2 (8 ta mavzu — har birida 5 ta test) =================
+            {
+                id: 17, level: "A2", title: "Past Simple (Regular & Irregular Verbs)",
+                videoUrl: "",
+                formula: "Regular: V + -ed (worked) | Irregular: V2 (went, saw, had)",
+                rule: `<p>O'tgan zamonda tugallangan harakat uchun <strong>Past Simple</strong>.</p>`,
+                examples: ["We visited Samarkand last year.", "She bought a new phone yesterday.", "He went home early."],
+                vocab: [{ en: "yesterday", uz: "kecha" }, { en: "last week", uz: "o'tgan hafta" }, { en: "went", uz: "bordi (go)" }, { en: "saw", uz: "ko'rdi (see)" }],
+                quiz: [
+                    { q: "'Go' fe'lining V2 shakli qaysi?", opts: ["goed", "went", "gone"], ans: 1 },
+                    { q: "'Play' fe'lining o'tgan shakli?", opts: ["played", "plaied", "playd"], ans: 0 },
+                    { q: "'See' fe'lining V2 shakli?", opts: ["seed", "saw", "seen"], ans: 1 },
+                    { q: "'Yesterday' nimani anglatadi?", opts: ["kecha", "ertaga", "har kuni"], ans: 0 },
+                    { q: "Muntazam fe'llarga o'tgan zamonda nima qo'shiladi?", opts: ["-ed", "-ing", "-s"], ans: 0 }
+                ]
+            },
+            {
+                id: 18, level: "A2", title: "Past Simple: Questions & Negatives",
+                videoUrl: "",
+                formula: "Did + Subject + V1? | Subject + didn't + V1",
+                rule: `<p>Inkor va so'roqda <strong>did / didn't + V1</strong> ishlatiladi.</p>`,
+                examples: ["Did you watch the film?", "I didn't go to work yesterday.", "Where did they stay?"],
+                vocab: [{ en: "didn't", uz: "qilmadi" }, { en: "question", uz: "savol" }, { en: "answer", uz: "javob" }, { en: "arrive", uz: "yetib kelmoq" }],
+                quiz: [
+                    { q: "'Did she ___ the letter?'", opts: ["wrote", "write", "written"], ans: 1 },
+                    { q: "Past Simple inkor formulasi?", opts: ["didn't + V1", "don't + V1", "not + V2"], ans: 0 },
+                    { q: "'Did you ___ yesterday?'", opts: ["work", "worked", "working"], ans: 0 },
+                    { q: "'I ___ see him.' (inkor)", opts: ["didn't", "don't", "wasn't"], ans: 0 },
+                    { q: "'Answer' ma'nosi nima?", opts: ["javob", "savol", "vaqt"], ans: 0 }
+                ]
+            },
+            {
+                id: 19, level: "A2", title: "Going to vs. Will",
+                videoUrl: "",
+                formula: "be going to + V1 (reja) | will + V1 (qaror/va'da)",
+                rule: `<p>Reja uchun <strong>be going to</strong>, qaror/va'da uchun <strong>will</strong>.</p>`,
+                examples: ["I am going to study medicine.", "I will help you.", "It will rain tomorrow."],
+                vocab: [{ en: "plan", uz: "reja" }, { en: "promise", uz: "va'da" }, { en: "tomorrow", uz: "ertaga" }, { en: "future", uz: "kelajak" }],
+                quiz: [
+                    { q: "Oldindan o'ylangan reja uchun qaysi biri mos?", opts: ["be going to", "did", "was"], ans: 0 },
+                    { q: "Gap paytida tez qaror qilganda nima ishlatiladi?", opts: ["will", "ago", "yesterday"], ans: 0 },
+                    { q: "'Tomorrow' ma'nosi nima?", opts: ["ertaga", "kecha", "bugun"], ans: 0 },
+                    { q: "'Promise' so'zining tarjimasi?", opts: ["va'da", "xato", "safar"], ans: 0 },
+                    { q: "'I ___ call you later.'", opts: ["will", "did", "was"], ans: 0 }
+                ]
+            },
+            {
+                id: 20, level: "A2", title: "Comparatives & Superlatives",
+                videoUrl: "",
+                formula: "Comparative: -er / more ... than | Superlative: the -est / the most ...",
+                rule: `<p>Qiyosiy va orttirma darajalar.</p>`,
+                examples: ["This car is faster than that one.", "Mount Everest is the highest mountain.", "This book is more interesting."],
+                vocab: [{ en: "faster", uz: "tezroq" }, { en: "bigger", uz: "kattaroq" }, { en: "the best", uz: "eng yaxshi" }, { en: "more expensive", uz: "qimmatroq" }],
+                quiz: [
+                    { q: "'Good' orttirma shakli qaysi?", opts: ["goodest", "more good", "the best"], ans: 2 },
+                    { q: "Qisqa sifatga qiyosiy darajada qaysi qo'shimcha qo'shiladi?", opts: ["-er", "-est", "-ing"], ans: 0 },
+                    { q: "'Faster' ma'nosi nima?", opts: ["tezroq", "sekinroq", "eng tez"], ans: 0 },
+                    { q: "'The best' nimani bildiradi?", opts: ["eng yaxshi", "yaxshiroq", "eng yomon"], ans: 0 },
+                    { q: "'More expensive' tarjimasi?", opts: ["qimmatroq", "arzonroq", "eng qimmat"], ans: 0 }
+                ]
+            },
+            {
+                id: 21, level: "A2", title: "Modal Verbs: Must, Have to, Should",
+                videoUrl: "",
+                formula: "must / have to (majburiyat) | should (maslahat)",
+                rule: `<p>Majburiyat va maslahat modal fe'llari.</p>`,
+                examples: ["You should drink more water.", "Students must wear uniforms.", "I have to go now."],
+                vocab: [{ en: "should", uz: "kerak (maslahat)" }, { en: "must", uz: "shart" }, { en: "have to", uz: "majbur bo'lmoq" }, { en: "rule", uz: "qoida" }],
+                quiz: [
+                    { q: "Maslahat berishda qaysi modal fe'l mos?", opts: ["should", "yesterday", "ago"], ans: 0 },
+                    { q: "'Don't have to' nimani bildiradi?", opts: ["Majbur emaslik", "Taqiq", "O'tgan zamon"], ans: 0 },
+                    { q: "'Rule' ma'nosi nima?", opts: ["qoida", "imtihon", "xona"], ans: 0 },
+                    { q: "'You ___ see a doctor.' (maslahat)", opts: ["should", "did", "was"], ans: 0 },
+                    { q: "'Must' kuchli majburiyat yoki qoidani bildiradimi?", opts: ["Ha", "Yo'q", "Faqat o'tmishda"], ans: 0 }
+                ]
+            },
+            {
+                id: 22, level: "A2", title: "Past Continuous (I was doing)",
+                videoUrl: "",
+                formula: "Subject + was/were + V-ing",
+                rule: `<p>O'tgan zamondagi davomli harakat.</p>`,
+                examples: ["I was sleeping at 11 p.m.", "They were talking when I arrived.", "She was reading."],
+                vocab: [{ en: "was / were", uz: "edi" }, { en: "while", uz: "...paytda" }, { en: "when", uz: "...ganda" }, { en: "happen", uz: "sodir bo'lmoq" }],
+                quiz: [
+                    { q: "'She ___ cooking at 6 p.m.'", opts: ["was", "were", "are"], ans: 0 },
+                    { q: "'They ___ sleeping.'", opts: ["was", "were", "is"], ans: 1 },
+                    { q: "Past Continuous formulasi?", opts: ["was/were + V-ing", "did + V1", "has + V3"], ans: 0 },
+                    { q: "'While' ma'nosi nima?", opts: ["...paytda", "keyin", "chunki"], ans: 0 },
+                    { q: "'Happen' so'zining tarjimasi?", opts: ["sodir bo'lmoq", "yopmoq", "boshlamoq"], ans: 0 }
+                ]
+            },
+            {
+                id: 23, level: "A2", title: "At the Airport & Traveling",
+                videoUrl: "",
+                formula: "Passport, boarding pass, flight, luggage, gate",
+                rule: `<p>Sayohat va aeroport lug'ati hamda iboralari.</p>`,
+                examples: ["Where is gate number four?", "Here is my passport and boarding pass.", "The flight is delayed."],
+                vocab: [{ en: "airport", uz: "aeroport" }, { en: "flight", uz: "parvoz" }, { en: "ticket", uz: "chipta" }, { en: "luggage", uz: "yuk / bagaj" }],
+                quiz: [
+                    { q: "'Flight' ma'nosi nima?", opts: ["parvoz / reys", "mehmonxona", "stansiya"], ans: 0 },
+                    { q: "'Luggage' nimani anglatadi?", opts: ["yuk / bagaj", "xarita", "vaqt"], ans: 0 },
+                    { q: "'Ticket' tarjimasi?", opts: ["chipta", "pasport", "o'rindiq"], ans: 0 },
+                    { q: "'Airport' so'zining ma'nosi?", opts: ["aeroport", "bozor", "maktab"], ans: 0 },
+                    { q: "'Passport' sayohatda nima uchun kerak?", opts: ["Shaxsni tasdiqlash uchun", "Ovqat buyurtma qilishga", "Soat bilishga"], ans: 0 }
+                ]
+            },
+            {
+                id: 24, level: "A2", title: "Shopping & Money",
+                videoUrl: "",
+                formula: "How much is this? | Can I pay by card?",
+                rule: `<p>Narx so'rash va xarid iboralari.</p>`,
+                examples: ["How much is this jacket?", "It's on sale for twenty dollars.", "Can I pay by card?"],
+                vocab: [{ en: "price", uz: "narx" }, { en: "cheap", uz: "arzon" }, { en: "expensive", uz: "qimmat" }, { en: "pay", uz: "to'lamoq" }],
+                quiz: [
+                    { q: "'How much is it?' savoli nimani so'raydi?", opts: ["Narxini", "Rangini", "Soatni"], ans: 0 },
+                    { q: "'Expensive' ma'nosi nima?", opts: ["qimmat", "arzon", "yangi"], ans: 0 },
+                    { q: "'Cheap' so'zining tarjimasi?", opts: ["arzon", "qimmat", "og'ir"], ans: 0 },
+                    { q: "'Pay' nimani bildiradi?", opts: ["to'lamoq", "sotmoq", "o'lchamoq"], ans: 0 },
+                    { q: "'Price' ma'nosi nima?", opts: ["narx", "sumka", "do'kon"], ans: 0 }
+                ]
+            },
 
-    // ================= B1 (8 ta mavzu — har birida 5 ta test) =================
-    {
-        id: 25, level: "B1", title: "Present Perfect (I have done)",
-        videoUrl: "",
-        formula: "Subject + have/has + V3",
-        rule: `<p>Tajriba va natija uchun <strong>have/has + V3</strong>.</p>`,
-        examples: ["I have visited London twice.", "She has finished her homework.", "Have you ever eaten sushi?"],
-        vocab: [{ en: "already", uz: "allaqachon" }, { en: "yet", uz: "hali" }, { en: "ever", uz: "hech qachon" }, { en: "experience", uz: "tajriba" }],
-        quiz: [
-            { q: "'He ___ just arrived.'", opts: ["has", "have", "did"], ans: 0 },
-            { q: "Present Perfect da fe'l shakli?", opts: ["V3", "V1", "V-ing"], ans: 0 },
-            { q: "'Already' ma'nosi nima?", opts: ["allaqachon", "hali", "kecha"], ans: 0 },
-            { q: "'Experience' tarjimasi?", opts: ["tajriba", "xarita", "maslahat"], ans: 0 },
-            { q: "'I ___ never been there.'", opts: ["have", "has", "am"], ans: 0 }
-        ]
-    },
-    {
-        id: 26, level: "B1", title: "Present Perfect vs. Past Simple",
-        videoUrl: "",
-        formula: "Present Perfect: natija/tajriba | Past Simple: yesterday, last night, in 2022",
-        rule: `<p>Aniq o'tgan vaqt bo'lsa <strong>Past Simple</strong>, natija muhim bo'lsa <strong>Present Perfect</strong>.</p>`,
-        examples: ["I lost my keys yesterday.", "I have lost my keys!", "We met in 2021."],
-        vocab: [{ en: "ago", uz: "oldin" }, { en: "recently", uz: "yaqinda" }, { en: "since", uz: "...dan beri" }, { en: "for", uz: "davomida" }],
-        quiz: [
-            { q: "'I ___ him two days ago.'", opts: ["saw", "have seen", "see"], ans: 0 },
-            { q: "'Yesterday' bilan qaysi zamon ishlatiladi?", opts: ["Past Simple", "Present Perfect", "Future"], ans: 0 },
-            { q: "'Ago' ma'nosi nima?", opts: ["oldin", "keyin", "hozir"], ans: 0 },
-            { q: "'Since' nimani bildiradi?", opts: ["...dan beri", "uchun", "qarshi"], ans: 0 },
-            { q: "Aniq o'tgan yil (masalan, 'in 2020') qaysi zamonga ishora qiladi?", opts: ["Past Simple", "Present Perfect", "Present Continuous"], ans: 0 }
-        ]
-    },
-    {
-        id: 27, level: "B1", title: "Zero & First Conditionals",
-        videoUrl: "",
-        formula: "Zero: If + Present, Present | First: If + Present, will + V1",
-        rule: `<p>Umumiy haqiqat va real kelajak sharti.</p>`,
-        examples: ["If you heat ice, it melts.", "If it rains tomorrow, we will stay home.", "If I have time, I will call you."],
-        vocab: [{ en: "if", uz: "agar" }, { en: "condition", uz: "shart" }, { en: "result", uz: "natija" }, { en: "melt", uz: "erimoq" }],
-        quiz: [
-            { q: "First Conditional 'if' qismida qaysi zamon keladi?", opts: ["Present Simple", "Past Simple", "will + V1"], ans: 0 },
-            { q: "'If I study hard, I ___ pass.'", opts: ["will", "did", "was"], ans: 0 },
-            { q: "Zero Conditional nimani bildiradi?", opts: ["Umumiy haqiqat", "O'tmish afsus", "Xayoliy orzu"], ans: 0 },
-            { q: "'Melt' ma'nosi nima?", opts: ["erimoq", "muzlamoq", "qaynamoq"], ans: 0 },
-            { q: "'Result' tarjimasi?", opts: ["natija", "shart", "savol"], ans: 0 }
-        ]
-    },
-    {
-        id: 28, level: "B1", title: "Second Conditional",
-        videoUrl: "",
-        formula: "If + Past Simple, would + V1",
-        rule: `<p>Xayoliy yoki kam ehtimolli vaziyatlar.</p>`,
-        examples: ["If I had more time, I would learn guitar.", "If I were you, I would talk to him.", "If she knew, she would tell us."],
-        vocab: [{ en: "would", uz: "...ardi" }, { en: "imaginary", uz: "xayoliy" }, { en: "advice", uz: "maslahat" }, { en: "rich", uz: "boy" }],
-        quiz: [
-            { q: "Second Conditional formulasi qaysi?", opts: ["If + Past Simple, would + V1", "If + Present, will + V1", "If + had + V3, would have + V3"], ans: 0 },
-            { q: "'If I ___ rich, I would travel.'", opts: ["were", "am", "will be"], ans: 0 },
-            { q: "'If he ___ here, he would help.'", opts: ["were", "is", "will"], ans: 0 },
-            { q: "'Advice' ma'nosi nima?", opts: ["maslahat", "sayohat", "xabar"], ans: 0 },
-            { q: "Second Conditional qanday vaziyat uchun?", opts: ["Xayoliy / kam ehtimol", "Kundalik jadval", "Aniq o'tmish"], ans: 0 }
-        ]
-    },
-    {
-        id: 29, level: "B1", title: "Passive Voice (Present & Past)",
-        videoUrl: "",
-        formula: "Present: am/is/are + V3 | Past: was/were + V3",
-        rule: `<p>Majhul nisbat (Passive Voice) asosiy qoidalari.</p>`,
-        examples: ["English is spoken in many countries.", "This bridge was built in 2010.", "The cars are made here."],
-        vocab: [{ en: "built", uz: "qurilgan" }, { en: "written", uz: "yozilgan" }, { en: "made", uz: "yasalgan" }, { en: "by", uz: "tomonidan" }],
-        quiz: [
-            { q: "'The letter ___ sent yesterday.'", opts: ["was", "is", "has"], ans: 0 },
-            { q: "Passive Voice da asosiy fe'l qaysi shaklda?", opts: ["V3", "V1", "V-ing"], ans: 0 },
-            { q: "'English ___ spoken here.'", opts: ["is", "are", "was"], ans: 0 },
-            { q: "'Built' qaysi fe'ldan?", opts: ["build", "buy", "bring"], ans: 0 },
-            { q: "Harakat bajaruvchisini ko'rsatishda qaysi predlog ishlatiladi?", opts: ["by", "to", "for"], ans: 0 }
-        ]
-    },
-    {
-        id: 30, level: "B1", title: "Modal Verbs of Deduction",
-        videoUrl: "",
-        formula: "must be (aniq) | might/could be (balki) | can't be (mumkin emas)",
-        rule: `<p>Taxmin va xulosa chiqarish modal fe'llari.</p>`,
-        examples: ["He must be tired.", "That can't be true!", "She might be at home."],
-        vocab: [{ en: "must be", uz: "bo'lsa kerak" }, { en: "might be", uz: "balki ...dir" }, { en: "can't be", uz: "mumkin emas" }, { en: "clue", uz: "belgi" }],
-        quiz: [
-            { q: "Mutlaqo inkor xulosa uchun qaysi biri mos?", opts: ["can't be", "must be", "might be"], ans: 0 },
-            { q: "'She isn't here; she ___ at home.' (taxmin)", opts: ["might be", "mustn't", "did"], ans: 0 },
-            { q: "Yuqori ehtimolli xulosa?", opts: ["must be", "can't be", "wasn't"], ans: 0 },
-            { q: "'Clue' ma'nosi nima?", opts: ["belgi / ishora", "kitob", "savol"], ans: 0 },
-            { q: "'Might be' nimani bildiradi?", opts: ["Ehtimol shundaydir", "Albatta emas", "Kecha bo'lgan"], ans: 0 }
-        ]
-    },
-    {
-        id: 31, level: "B1", title: "Phrasal Verbs in Daily Life",
-        videoUrl: "",
-        formula: "Verb + Particle (look for, turn on, give up, find out)",
-        rule: `<p>Kundalik frazal fe'llar.</p>`,
-        examples: ["I am looking for my glasses.", "Don't give up!", "Please turn on the light."],
-        vocab: [{ en: "look for", uz: "qidirmoq" }, { en: "turn on / off", uz: "yoqmoq / o'chirmoq" }, { en: "give up", uz: "taslim bo'lmoq" }, { en: "find out", uz: "aniqlamoq" }],
-        quiz: [
-            { q: "'Give up' frazal fe'lining ma'nosi nima?", opts: ["taslim bo'lmoq", "uyg'onmoq", "kirmoq"], ans: 0 },
-            { q: "'Look for' tarjimasi?", opts: ["qidirmoq", "qarab turmoq", "yopmoq"], ans: 0 },
-            { q: "'Turn off the light' nimani anglatadi?", opts: ["Chiroqni o'chiring", "Chiroqni yoqing", "Artib oling"], ans: 0 },
-            { q: "'Find out' ma'nosi?", opts: ["aniqlamoq / bilib olmoq", "yo'qotmoq", "sotmoq"], ans: 0 },
-            { q: "'Turn on' nimani bildiradi?", opts: ["yoqmoq", "o'chirmoq", "tashlamoq"], ans: 0 }
-        ]
-    },
-    {
-        id: 32, level: "B1", title: "Speaking Tips & Linking Words",
-        videoUrl: "",
-        formula: "However, therefore, although, because, in my opinion",
-        rule: `<p>Fikrni bog'lovchi so'zlar.</p>`,
-        examples: ["Although it was cold, we went for a walk.", "I was tired; therefore, I went to bed early.", "In my opinion, reading helps."],
-        vocab: [{ en: "however", uz: "biroq" }, { en: "therefore", uz: "shuning uchun" }, { en: "although", uz: "garchi" }, { en: "in my opinion", uz: "menimcha" }],
-        quiz: [
-            { q: "Ziddiyatni bildirish uchun qaysi so'z mos?", opts: ["However", "Therefore", "Firstly"], ans: 0 },
-            { q: "'Although' ma'nosi nima?", opts: ["garchi", "chunki", "keyin"], ans: 0 },
-            { q: "'Therefore' tarjimasi?", opts: ["shuning uchun", "biroq", "balki"], ans: 0 },
-            { q: "'In my opinion' nimani anglatadi?", opts: ["menimcha", "kechagidek", "oxirida"], ans: 0 },
-            { q: "Bog'lovchi so'zlar nutqda nima uchun kerak?", opts: ["Fikrni izchil bog'lashga", "Faqat son yozishga", "Faqat alifboga"], ans: 0 }
-        ]
-    },
+            // ================= B1 (8 ta mavzu — har birida 5 ta test) =================
+            {
+                id: 25, level: "B1", title: "Present Perfect (I have done)",
+                videoUrl: "",
+                formula: "Subject + have/has + V3",
+                rule: `<p>Tajriba va natija uchun <strong>have/has + V3</strong>.</p>`,
+                examples: ["I have visited London twice.", "She has finished her homework.", "Have you ever eaten sushi?"],
+                vocab: [{ en: "already", uz: "allaqachon" }, { en: "yet", uz: "hali" }, { en: "ever", uz: "hech qachon" }, { en: "experience", uz: "tajriba" }],
+                quiz: [
+                    { q: "'He ___ just arrived.'", opts: ["has", "have", "did"], ans: 0 },
+                    { q: "Present Perfect da fe'l shakli?", opts: ["V3", "V1", "V-ing"], ans: 0 },
+                    { q: "'Already' ma'nosi nima?", opts: ["allaqachon", "hali", "kecha"], ans: 0 },
+                    { q: "'Experience' tarjimasi?", opts: ["tajriba", "xarita", "maslahat"], ans: 0 },
+                    { q: "'I ___ never been there.'", opts: ["have", "has", "am"], ans: 0 }
+                ]
+            },
+            {
+                id: 26, level: "B1", title: "Present Perfect vs. Past Simple",
+                videoUrl: "",
+                formula: "Present Perfect: natija/tajriba | Past Simple: yesterday, last night, in 2022",
+                rule: `<p>Aniq o'tgan vaqt bo'lsa <strong>Past Simple</strong>, natija muhim bo'lsa <strong>Present Perfect</strong>.</p>`,
+                examples: ["I lost my keys yesterday.", "I have lost my keys!", "We met in 2021."],
+                vocab: [{ en: "ago", uz: "oldin" }, { en: "recently", uz: "yaqinda" }, { en: "since", uz: "...dan beri" }, { en: "for", uz: "davomida" }],
+                quiz: [
+                    { q: "'I ___ him two days ago.'", opts: ["saw", "have seen", "see"], ans: 0 },
+                    { q: "'Yesterday' bilan qaysi zamon ishlatiladi?", opts: ["Past Simple", "Present Perfect", "Future"], ans: 0 },
+                    { q: "'Ago' ma'nosi nima?", opts: ["oldin", "keyin", "hozir"], ans: 0 },
+                    { q: "'Since' nimani bildiradi?", opts: ["...dan beri", "uchun", "qarshi"], ans: 0 },
+                    { q: "Aniq o'tgan yil (masalan, 'in 2020') qaysi zamonga ishora qiladi?", opts: ["Past Simple", "Present Perfect", "Present Continuous"], ans: 0 }
+                ]
+            },
+            {
+                id: 27, level: "B1", title: "Zero & First Conditionals",
+                videoUrl: "",
+                formula: "Zero: If + Present, Present | First: If + Present, will + V1",
+                rule: `<p>Umumiy haqiqat va real kelajak sharti.</p>`,
+                examples: ["If you heat ice, it melts.", "If it rains tomorrow, we will stay home.", "If I have time, I will call you."],
+                vocab: [{ en: "if", uz: "agar" }, { en: "condition", uz: "shart" }, { en: "result", uz: "natija" }, { en: "melt", uz: "erimoq" }],
+                quiz: [
+                    { q: "First Conditional 'if' qismida qaysi zamon keladi?", opts: ["Present Simple", "Past Simple", "will + V1"], ans: 0 },
+                    { q: "'If I study hard, I ___ pass.'", opts: ["will", "did", "was"], ans: 0 },
+                    { q: "Zero Conditional nimani bildiradi?", opts: ["Umumiy haqiqat", "O'tmish afsus", "Xayoliy orzu"], ans: 0 },
+                    { q: "'Melt' ma'nosi nima?", opts: ["erimoq", "muzlamoq", "qaynamoq"], ans: 0 },
+                    { q: "'Result' tarjimasi?", opts: ["natija", "shart", "savol"], ans: 0 }
+                ]
+            },
+            {
+                id: 28, level: "B1", title: "Second Conditional",
+                videoUrl: "",
+                formula: "If + Past Simple, would + V1",
+                rule: `<p>Xayoliy yoki kam ehtimolli vaziyatlar.</p>`,
+                examples: ["If I had more time, I would learn guitar.", "If I were you, I would talk to him.", "If she knew, she would tell us."],
+                vocab: [{ en: "would", uz: "...ardi" }, { en: "imaginary", uz: "xayoliy" }, { en: "advice", uz: "maslahat" }, { en: "rich", uz: "boy" }],
+                quiz: [
+                    { q: "Second Conditional formulasi qaysi?", opts: ["If + Past Simple, would + V1", "If + Present, will + V1", "If + had + V3, would have + V3"], ans: 0 },
+                    { q: "'If I ___ rich, I would travel.'", opts: ["were", "am", "will be"], ans: 0 },
+                    { q: "'If he ___ here, he would help.'", opts: ["were", "is", "will"], ans: 0 },
+                    { q: "'Advice' ma'nosi nima?", opts: ["maslahat", "sayohat", "xabar"], ans: 0 },
+                    { q: "Second Conditional qanday vaziyat uchun?", opts: ["Xayoliy / kam ehtimol", "Kundalik jadval", "Aniq o'tmish"], ans: 0 }
+                ]
+            },
+            {
+                id: 29, level: "B1", title: "Passive Voice (Present & Past)",
+                videoUrl: "",
+                formula: "Present: am/is/are + V3 | Past: was/were + V3",
+                rule: `<p>Majhul nisbat (Passive Voice) asosiy qoidalari.</p>`,
+                examples: ["English is spoken in many countries.", "This bridge was built in 2010.", "The cars are made here."],
+                vocab: [{ en: "built", uz: "qurilgan" }, { en: "written", uz: "yozilgan" }, { en: "made", uz: "yasalgan" }, { en: "by", uz: "tomonidan" }],
+                quiz: [
+                    { q: "'The letter ___ sent yesterday.'", opts: ["was", "is", "has"], ans: 0 },
+                    { q: "Passive Voice da asosiy fe'l qaysi shaklda?", opts: ["V3", "V1", "V-ing"], ans: 0 },
+                    { q: "'English ___ spoken here.'", opts: ["is", "are", "was"], ans: 0 },
+                    { q: "'Built' qaysi fe'ldan?", opts: ["build", "buy", "bring"], ans: 0 },
+                    { q: "Harakat bajaruvchisini ko'rsatishda qaysi predlog ishlatiladi?", opts: ["by", "to", "for"], ans: 0 }
+                ]
+            },
+            {
+                id: 30, level: "B1", title: "Modal Verbs of Deduction",
+                videoUrl: "",
+                formula: "must be (aniq) | might/could be (balki) | can't be (mumkin emas)",
+                rule: `<p>Taxmin va xulosa chiqarish modal fe'llari.</p>`,
+                examples: ["He must be tired.", "That can't be true!", "She might be at home."],
+                vocab: [{ en: "must be", uz: "bo'lsa kerak" }, { en: "might be", uz: "balki ...dir" }, { en: "can't be", uz: "mumkin emas" }, { en: "clue", uz: "belgi" }],
+                quiz: [
+                    { q: "Mutlaqo inkor xulosa uchun qaysi biri mos?", opts: ["can't be", "must be", "might be"], ans: 0 },
+                    { q: "'She isn't here; she ___ at home.' (taxmin)", opts: ["might be", "mustn't", "did"], ans: 0 },
+                    { q: "Yuqori ehtimolli xulosa?", opts: ["must be", "can't be", "wasn't"], ans: 0 },
+                    { q: "'Clue' ma'nosi nima?", opts: ["belgi / ishora", "kitob", "savol"], ans: 0 },
+                    { q: "'Might be' nimani bildiradi?", opts: ["Ehtimol shundaydir", "Albatta emas", "Kecha bo'lgan"], ans: 0 }
+                ]
+            },
+            {
+                id: 31, level: "B1", title: "Phrasal Verbs in Daily Life",
+                videoUrl: "",
+                formula: "Verb + Particle (look for, turn on, give up, find out)",
+                rule: `<p>Kundalik frazal fe'llar.</p>`,
+                examples: ["I am looking for my glasses.", "Don't give up!", "Please turn on the light."],
+                vocab: [{ en: "look for", uz: "qidirmoq" }, { en: "turn on / off", uz: "yoqmoq / o'chirmoq" }, { en: "give up", uz: "taslim bo'lmoq" }, { en: "find out", uz: "aniqlamoq" }],
+                quiz: [
+                    { q: "'Give up' frazal fe'lining ma'nosi nima?", opts: ["taslim bo'lmoq", "uyg'onmoq", "kirmoq"], ans: 0 },
+                    { q: "'Look for' tarjimasi?", opts: ["qidirmoq", "qarab turmoq", "yopmoq"], ans: 0 },
+                    { q: "'Turn off the light' nimani anglatadi?", opts: ["Chiroqni o'chiring", "Chiroqni yoqing", "Artib oling"], ans: 0 },
+                    { q: "'Find out' ma'nosi?", opts: ["aniqlamoq / bilib olmoq", "yo'qotmoq", "sotmoq"], ans: 0 },
+                    { q: "'Turn on' nimani bildiradi?", opts: ["yoqmoq", "o'chirmoq", "tashlamoq"], ans: 0 }
+                ]
+            },
+            {
+                id: 32, level: "B1", title: "Speaking Tips & Linking Words",
+                videoUrl: "",
+                formula: "However, therefore, although, because, in my opinion",
+                rule: `<p>Fikrni bog'lovchi so'zlar.</p>`,
+                examples: ["Although it was cold, we went for a walk.", "I was tired; therefore, I went to bed early.", "In my opinion, reading helps."],
+                vocab: [{ en: "however", uz: "biroq" }, { en: "therefore", uz: "shuning uchun" }, { en: "although", uz: "garchi" }, { en: "in my opinion", uz: "menimcha" }],
+                quiz: [
+                    { q: "Ziddiyatni bildirish uchun qaysi so'z mos?", opts: ["However", "Therefore", "Firstly"], ans: 0 },
+                    { q: "'Although' ma'nosi nima?", opts: ["garchi", "chunki", "keyin"], ans: 0 },
+                    { q: "'Therefore' tarjimasi?", opts: ["shuning uchun", "biroq", "balki"], ans: 0 },
+                    { q: "'In my opinion' nimani anglatadi?", opts: ["menimcha", "kechagidek", "oxirida"], ans: 0 },
+                    { q: "Bog'lovchi so'zlar nutqda nima uchun kerak?", opts: ["Fikrni izchil bog'lashga", "Faqat son yozishga", "Faqat alifboga"], ans: 0 }
+                ]
+            },
 
-    // ================= B2 (8 ta mavzu — har birida 5 ta test) =================
-    {
-        id: 33, level: "B2", title: "Narrative Tenses (Past Simple, Past Continuous, Past Perfect)",
-        videoUrl: "",
-        formula: "Past Perfect: had + V3 | Past Continuous + Past Simple",
-        rule: `<p>O'tgan zamondagi voqealar ketma-ketligi.</p>`,
-        examples: ["When we arrived, the train had already left.", "She was reading while he was cooking.", "He had forgotten his ticket."],
-        vocab: [{ en: "had + V3", uz: "Past Perfect" }, { en: "by the time", uz: "...ga kelib" }, { en: "narrative", uz: "hikoya" }, { en: "previously", uz: "avvalroq" }],
-        quiz: [
-            { q: "Undan oldin bo'lgan o'tgan voqea uchun qaysi zamon mos?", opts: ["Past Perfect", "Present Continuous", "Future Simple"], ans: 0 },
-            { q: "'Had + V3' formulasi qaysi zamon?", opts: ["Past Perfect", "Past Simple", "Present Perfect"], ans: 0 },
-            { q: "'By the time' ma'nosi?", opts: ["...ga kelib", "ertaga", "hech qachon"], ans: 0 },
-            { q: "'Previously' tarjimasi?", opts: ["avvalroq", "keyinroq", "hozircha"], ans: 0 },
-            { q: "'She ___ left before I arrived.'", opts: ["had", "has", "is"], ans: 0 }
-        ]
-    },
-    {
-        id: 34, level: "B2", title: "Used to, Would & Be/Get Used to",
-        videoUrl: "",
-        formula: "used to + V1 (o'tmish odati) | be/get used to + V-ing (ko'nikish)",
-        rule: `<p>O'tmish odati va ko'nikish tuzilmalari.</p>`,
-        examples: ["I used to live in a small town.", "I am getting used to waking up early.", "She is used to busy schedules."],
-        vocab: [{ en: "used to + V1", uz: "avval ...ar edi" }, { en: "be used to + V-ing", uz: "...ga ko'nikkan" }, { en: "get used to + V-ing", uz: "...ga ko'nikmoq" }, { en: "habit", uz: "odat" }],
-        quiz: [
-            { q: "Ko'nikish jarayonini bildirish uchun qaysi biri to'g'ri?", opts: ["get used to + V-ing", "used to + V-ing", "would + V3"], ans: 0 },
-            { q: "Savol/inkorda 'used to' qanday yoziladi?", opts: ["use to", "used to", "using to"], ans: 0 },
-            { q: "'Be used to + V-ing' nimani bildiradi?", opts: ["...ga ko'nikkanligini", "Kelajak rejasini", "Buyruqni"], ans: 0 },
-            { q: "'Habit' ma'nosi nima?", opts: ["odat", "qoida", "shahar"], ans: 0 },
-            { q: "'I used to ___ tennis.'", opts: ["play", "playing", "played"], ans: 0 }
-        ]
-    },
-    {
-        id: 35, level: "B2", title: "Future Forms & Future Continuous / Future Perfect",
-        videoUrl: "",
-        formula: "Future Continuous: will be + V-ing | Future Perfect: will have + V3",
-        rule: `<p>Kelajakdagi davomli va tugallangan zamonlar.</p>`,
-        examples: ["This time tomorrow I will be flying to London.", "By next month, I will have finished the course.", "They will be waiting."],
-        vocab: [{ en: "will be + V-ing", uz: "Future Continuous" }, { en: "will have + V3", uz: "Future Perfect" }, { en: "by then", uz: "o'sha paytga kelib" }, { en: "deadline", uz: "muddat" }],
-        quiz: [
-            { q: "Muayyan vaqtgacha tugaydigan ish uchun qaysi zamon?", opts: ["Future Perfect", "Present Simple", "Past Continuous"], ans: 0 },
-            { q: "'Will be + V-ing' qaysi zamon?", opts: ["Future Continuous", "Past Perfect", "Present Perfect"], ans: 0 },
-            { q: "'Deadline' ma'nosi nima?", opts: ["oxirgi muddat", "nonushta", "sayohat"], ans: 0 },
-            { q: "'By then' tarjimasi?", opts: ["o'sha paytga kelib", "kecha", "har kuni"], ans: 0 },
-            { q: "'By Friday I ___ finished it.'", opts: ["will have", "am", "was"], ans: 0 }
-        ]
-    },
-    {
-        id: 36, level: "B2", title: "Third & Mixed Conditionals",
-        videoUrl: "",
-        formula: "Third: If + had + V3, would have + V3 | Mixed: o'tmish -> hozir",
-        rule: `<p>O'tmishdagi amalga oshmagan shart va aralash shart gaplar.</p>`,
-        examples: ["If I had studied harder, I would have passed.", "If she had taken that job, she would be rich now.", "If we had left earlier, we wouldn't have missed it."],
-        vocab: [{ en: "would have + V3", uz: "bo'lgan bo'lardi" }, { en: "regret", uz: "afsus" }, { en: "past condition", uz: "o'tmish sharti" }, { en: "consequence", uz: "natija" }],
-        quiz: [
-            { q: "Third Conditional asosiy qismi formulasi?", opts: ["would have + V3", "will + V1", "would + V1"], ans: 0 },
-            { q: "Third Conditional nimani bildiradi?", opts: ["O'tmishdagi amalga oshmagan shartni", "Kundalik odatni", "Jadvalni"], ans: 0 },
-            { q: "'If + had + V3' qaysi shart gapga tegishli?", opts: ["Third Conditional", "Zero Conditional", "First Conditional"], ans: 0 },
-            { q: "'Consequence' ma'nosi nima?", opts: ["oqibat / natija", "savol", "sabab"], ans: 0 },
-            { q: "'If I had known, I ___ come.'", opts: ["would have", "will", "am"], ans: 0 }
-        ]
-    },
-    {
-        id: 37, level: "B2", title: "Reported Speech (Statements, Questions, Commands)",
-        videoUrl: "",
-        formula: "Say / Tell + zamonning orqaga siljishi (backshift)",
-        rule: `<p>Bilvosita nutqda zamon siljishi qoidalari.</p>`,
-        examples: ["He said that he was busy.", "She asked me where I lived.", "They told us to wait."],
-        vocab: [{ en: "reported speech", uz: "bilvosita nutq" }, { en: "asked", uz: "so'radi" }, { en: "told", uz: "aytdi" }, { en: "statement", uz: "darak gap" }],
-        quiz: [
-            { q: "'Will' bilvosita nutqda ko'pincha nimaga aylanadi?", opts: ["would", "can", "must"], ans: 0 },
-            { q: "'Tell' fe'lidan keyin odatda nima keladi?", opts: ["tinglovchi (me, him)", "faqat 'that'", "hech narsa"], ans: 0 },
-            { q: "'Am/is' o'tgan bilvosita nutqda ko'pincha nima bo'ladi?", opts: ["was", "are", "will"], ans: 0 },
-            { q: "'Statement' ma'nosi nima?", opts: ["darak gap", "buyruq", "so'roq"], ans: 0 },
-            { q: "'She said she ___ tired.'", opts: ["was", "is", "will"], ans: 0 }
-        ]
-    },
-    {
-        id: 38, level: "B2", title: "Relative Clauses (Defining & Non-defining)",
-        videoUrl: "",
-        formula: "who (odam), which (narsa), where (joy), whose (egalik)",
-        rule: `<p>Aniqlov ergash gaplar turlari va vergul qoidalari.</p>`,
-        examples: ["The woman who lives next door is a doctor.", "Tashkent, which is the capital of Uzbekistan, is growing fast.", "That is the house where I grew up."],
-        vocab: [{ en: "who", uz: "kimki" }, { en: "which", uz: "qaysiki" }, { en: "where", uz: "qayerdaki" }, { en: "whose", uz: "kimningki" }],
-        quiz: [
-            { q: "Non-defining (vergulli) gapda qaysi olmosh ishlatilmaydi?", opts: ["that", "which", "who"], ans: 0 },
-            { q: "Joy uchun qaysi nisbiy so'z mos?", opts: ["where", "who", "whose"], ans: 0 },
-            { q: "Odam uchun qaysi nisbiy olmosh ishlatiladi?", opts: ["who", "where", "which"], ans: 0 },
-            { q: "'Whose' nimani bildiradi?", opts: ["egalikni (kimningki)", "joyni", "vaqtni"], ans: 0 },
-            { q: "'The book ___ I bought is good.'", opts: ["which", "where", "who"], ans: 0 }
-        ]
-    },
-    {
-        id: 39, level: "B2", title: "Wish & If Only (Regrets and Wishes)",
-        videoUrl: "",
-        formula: "wish + Past Simple (hozirgi istak) | wish + had + V3 (o'tmish afsusi)",
-        rule: `<p>Istak va afsusni ifodalash.</p>`,
-        examples: ["I wish I spoke Spanish.", "If only I had listened to your advice!", "She wishes she had more time."],
-        vocab: [{ en: "wish", uz: "istamoq" }, { en: "if only", uz: "qaniydi" }, { en: "regret", uz: "afsuslanish" }, { en: "present wish", uz: "hozirgi istak" }],
-        quiz: [
-            { q: "O'tmish afsusi uchun 'I wish + ...' qanday davom etadi?", opts: ["had + V3", "will + V1", "am + V-ing"], ans: 0 },
-            { q: "Hozirgi holatni o'zgartirish istagi uchun 'I wish + ...'?", opts: ["Past Simple", "Present Continuous", "Future Simple"], ans: 0 },
-            { q: "'If only' ma'nosi nima?", opts: ["qaniydi", "chunki", "keyin"], ans: 0 },
-            { q: "'Regret' tarjimasi?", opts: ["afsus / afsuslanish", "reja", "tabrik"], ans: 0 },
-            { q: "'I wish I ___ taller.' (hozir)", opts: ["were", "will be", "have been"], ans: 0 }
-        ]
-    },
-    {
-        id: 40, level: "B2", title: "Academic & Opinion Vocabulary / Discourse Markers",
-        videoUrl: "",
-        formula: "On the one hand ... on the other hand | In contrast | Consequently",
-        rule: `<p>Tahliliy nutq va bog'lovchi iboralar.</p>`,
-        examples: ["On the one hand, technology saves time; on the other hand, it can distract us.", "Consequently, more people are working remotely.", "Furthermore, costs decreased."],
-        vocab: [{ en: "consequently", uz: "natijada" }, { en: "in contrast", uz: "farqli o'laroq" }, { en: "furthermore", uz: "bundan tashqari" }, { en: "overall", uz: "umumiy olganda" }],
-        quiz: [
-            { q: "'Furthermore' qanday vazifani bajaradi?", opts: ["Qo'shimcha fikr qo'shadi", "Vaqtni o'zgartiradi", "Savol yasaydi"], ans: 0 },
-            { q: "'Consequently' ma'nosi nima?", opts: ["Natija / oqibat", "Joy", "Sana"], ans: 0 },
-            { q: "'In contrast' tarjimasi?", opts: ["farqli o'laroq", "birinchidan", "masalan"], ans: 0 },
-            { q: "'Overall' nimani bildiradi?", opts: ["umumiy olganda", "faqat kecha", "hech qachon"], ans: 0 },
-            { q: "'On the other hand' qachon ishlatiladi?", opts: ["Boshqa nuqtai nazarni ko'rsatishda", "Soat aytishda", "Son sanashda"], ans: 0 }
-        ]
-    },
+            // ================= B2 (8 ta mavzu — har birida 5 ta test) =================
+            {
+                id: 33, level: "B2", title: "Narrative Tenses (Past Simple, Past Continuous, Past Perfect)",
+                videoUrl: "",
+                formula: "Past Perfect: had + V3 | Past Continuous + Past Simple",
+                rule: `<p>O'tgan zamondagi voqealar ketma-ketligi.</p>`,
+                examples: ["When we arrived, the train had already left.", "She was reading while he was cooking.", "He had forgotten his ticket."],
+                vocab: [{ en: "had + V3", uz: "Past Perfect" }, { en: "by the time", uz: "...ga kelib" }, { en: "narrative", uz: "hikoya" }, { en: "previously", uz: "avvalroq" }],
+                quiz: [
+                    { q: "Undan oldin bo'lgan o'tgan voqea uchun qaysi zamon mos?", opts: ["Past Perfect", "Present Continuous", "Future Simple"], ans: 0 },
+                    { q: "'Had + V3' formulasi qaysi zamon?", opts: ["Past Perfect", "Past Simple", "Present Perfect"], ans: 0 },
+                    { q: "'By the time' ma'nosi?", opts: ["...ga kelib", "ertaga", "hech qachon"], ans: 0 },
+                    { q: "'Previously' tarjimasi?", opts: ["avvalroq", "keyinroq", "hozircha"], ans: 0 },
+                    { q: "'She ___ left before I arrived.'", opts: ["had", "has", "is"], ans: 0 }
+                ]
+            },
+            {
+                id: 34, level: "B2", title: "Used to, Would & Be/Get Used to",
+                videoUrl: "",
+                formula: "used to + V1 (o'tmish odati) | be/get used to + V-ing (ko'nikish)",
+                rule: `<p>O'tmish odati va ko'nikish tuzilmalari.</p>`,
+                examples: ["I used to live in a small town.", "I am getting used to waking up early.", "She is used to busy schedules."],
+                vocab: [{ en: "used to + V1", uz: "avval ...ar edi" }, { en: "be used to + V-ing", uz: "...ga ko'nikkan" }, { en: "get used to + V-ing", uz: "...ga ko'nikmoq" }, { en: "habit", uz: "odat" }],
+                quiz: [
+                    { q: "Ko'nikish jarayonini bildirish uchun qaysi biri to'g'ri?", opts: ["get used to + V-ing", "used to + V-ing", "would + V3"], ans: 0 },
+                    { q: "Savol/inkorda 'used to' qanday yoziladi?", opts: ["use to", "used to", "using to"], ans: 0 },
+                    { q: "'Be used to + V-ing' nimani bildiradi?", opts: ["...ga ko'nikkanligini", "Kelajak rejasini", "Buyruqni"], ans: 0 },
+                    { q: "'Habit' ma'nosi nima?", opts: ["odat", "qoida", "shahar"], ans: 0 },
+                    { q: "'I used to ___ tennis.'", opts: ["play", "playing", "played"], ans: 0 }
+                ]
+            },
+            {
+                id: 35, level: "B2", title: "Future Forms & Future Continuous / Future Perfect",
+                videoUrl: "",
+                formula: "Future Continuous: will be + V-ing | Future Perfect: will have + V3",
+                rule: `<p>Kelajakdagi davomli va tugallangan zamonlar.</p>`,
+                examples: ["This time tomorrow I will be flying to London.", "By next month, I will have finished the course.", "They will be waiting."],
+                vocab: [{ en: "will be + V-ing", uz: "Future Continuous" }, { en: "will have + V3", uz: "Future Perfect" }, { en: "by then", uz: "o'sha paytga kelib" }, { en: "deadline", uz: "muddat" }],
+                quiz: [
+                    { q: "Muayyan vaqtgacha tugaydigan ish uchun qaysi zamon?", opts: ["Future Perfect", "Present Simple", "Past Continuous"], ans: 0 },
+                    { q: "'Will be + V-ing' qaysi zamon?", opts: ["Future Continuous", "Past Perfect", "Present Perfect"], ans: 0 },
+                    { q: "'Deadline' ma'nosi nima?", opts: ["oxirgi muddat", "nonushta", "sayohat"], ans: 0 },
+                    { q: "'By then' tarjimasi?", opts: ["o'sha paytga kelib", "kecha", "har kuni"], ans: 0 },
+                    { q: "'By Friday I ___ finished it.'", opts: ["will have", "am", "was"], ans: 0 }
+                ]
+            },
+            {
+                id: 36, level: "B2", title: "Third & Mixed Conditionals",
+                videoUrl: "",
+                formula: "Third: If + had + V3, would have + V3 | Mixed: o'tmish -> hozir",
+                rule: `<p>O'tmishdagi amalga oshmagan shart va aralash shart gaplar.</p>`,
+                examples: ["If I had studied harder, I would have passed.", "If she had taken that job, she would be rich now.", "If we had left earlier, we wouldn't have missed it."],
+                vocab: [{ en: "would have + V3", uz: "bo'lgan bo'lardi" }, { en: "regret", uz: "afsus" }, { en: "past condition", uz: "o'tmish sharti" }, { en: "consequence", uz: "natija" }],
+                quiz: [
+                    { q: "Third Conditional asosiy qismi formulasi?", opts: ["would have + V3", "will + V1", "would + V1"], ans: 0 },
+                    { q: "Third Conditional nimani bildiradi?", opts: ["O'tmishdagi amalga oshmagan shartni", "Kundalik odatni", "Jadvalni"], ans: 0 },
+                    { q: "'If + had + V3' qaysi shart gapga tegishli?", opts: ["Third Conditional", "Zero Conditional", "First Conditional"], ans: 0 },
+                    { q: "'Consequence' ma'nosi nima?", opts: ["oqibat / natija", "savol", "sabab"], ans: 0 },
+                    { q: "'If I had known, I ___ come.'", opts: ["would have", "will", "am"], ans: 0 }
+                ]
+            },
+            {
+                id: 37, level: "B2", title: "Reported Speech (Statements, Questions, Commands)",
+                videoUrl: "",
+                formula: "Say / Tell + zamonning orqaga siljishi (backshift)",
+                rule: `<p>Bilvosita nutqda zamon siljishi qoidalari.</p>`,
+                examples: ["He said that he was busy.", "She asked me where I lived.", "They told us to wait."],
+                vocab: [{ en: "reported speech", uz: "bilvosita nutq" }, { en: "asked", uz: "so'radi" }, { en: "told", uz: "aytdi" }, { en: "statement", uz: "darak gap" }],
+                quiz: [
+                    { q: "'Will' bilvosita nutqda ko'pincha nimaga aylanadi?", opts: ["would", "can", "must"], ans: 0 },
+                    { q: "'Tell' fe'lidan keyin odatda nima keladi?", opts: ["tinglovchi (me, him)", "faqat 'that'", "hech narsa"], ans: 0 },
+                    { q: "'Am/is' o'tgan bilvosita nutqda ko'pincha nima bo'ladi?", opts: ["was", "are", "will"], ans: 0 },
+                    { q: "'Statement' ma'nosi nima?", opts: ["darak gap", "buyruq", "so'roq"], ans: 0 },
+                    { q: "'She said she ___ tired.'", opts: ["was", "is", "will"], ans: 0 }
+                ]
+            },
+            {
+                id: 38, level: "B2", title: "Relative Clauses (Defining & Non-defining)",
+                videoUrl: "",
+                formula: "who (odam), which (narsa), where (joy), whose (egalik)",
+                rule: `<p>Aniqlov ergash gaplar turlari va vergul qoidalari.</p>`,
+                examples: ["The woman who lives next door is a doctor.", "Tashkent, which is the capital of Uzbekistan, is growing fast.", "That is the house where I grew up."],
+                vocab: [{ en: "who", uz: "kimki" }, { en: "which", uz: "qaysiki" }, { en: "where", uz: "qayerdaki" }, { en: "whose", uz: "kimningki" }],
+                quiz: [
+                    { q: "Non-defining (vergulli) gapda qaysi olmosh ishlatilmaydi?", opts: ["that", "which", "who"], ans: 0 },
+                    { q: "Joy uchun qaysi nisbiy so'z mos?", opts: ["where", "who", "whose"], ans: 0 },
+                    { q: "Odam uchun qaysi nisbiy olmosh ishlatiladi?", opts: ["who", "where", "which"], ans: 0 },
+                    { q: "'Whose' nimani bildiradi?", opts: ["egalikni (kimningki)", "joyni", "vaqtni"], ans: 0 },
+                    { q: "'The book ___ I bought is good.'", opts: ["which", "where", "who"], ans: 0 }
+                ]
+            },
+            {
+                id: 39, level: "B2", title: "Wish & If Only (Regrets and Wishes)",
+                videoUrl: "",
+                formula: "wish + Past Simple (hozirgi istak) | wish + had + V3 (o'tmish afsusi)",
+                rule: `<p>Istak va afsusni ifodalash.</p>`,
+                examples: ["I wish I spoke Spanish.", "If only I had listened to your advice!", "She wishes she had more time."],
+                vocab: [{ en: "wish", uz: "istamoq" }, { en: "if only", uz: "qaniydi" }, { en: "regret", uz: "afsuslanish" }, { en: "present wish", uz: "hozirgi istak" }],
+                quiz: [
+                    { q: "O'tmish afsusi uchun 'I wish + ...' qanday davom etadi?", opts: ["had + V3", "will + V1", "am + V-ing"], ans: 0 },
+                    { q: "Hozirgi holatni o'zgartirish istagi uchun 'I wish + ...'?", opts: ["Past Simple", "Present Continuous", "Future Simple"], ans: 0 },
+                    { q: "'If only' ma'nosi nima?", opts: ["qaniydi", "chunki", "keyin"], ans: 0 },
+                    { q: "'Regret' tarjimasi?", opts: ["afsus / afsuslanish", "reja", "tabrik"], ans: 0 },
+                    { q: "'I wish I ___ taller.' (hozir)", opts: ["were", "will be", "have been"], ans: 0 }
+                ]
+            },
+            {
+                id: 40, level: "B2", title: "Academic & Opinion Vocabulary / Discourse Markers",
+                videoUrl: "",
+                formula: "On the one hand ... on the other hand | In contrast | Consequently",
+                rule: `<p>Tahliliy nutq va bog'lovchi iboralar.</p>`,
+                examples: ["On the one hand, technology saves time; on the other hand, it can distract us.", "Consequently, more people are working remotely.", "Furthermore, costs decreased."],
+                vocab: [{ en: "consequently", uz: "natijada" }, { en: "in contrast", uz: "farqli o'laroq" }, { en: "furthermore", uz: "bundan tashqari" }, { en: "overall", uz: "umumiy olganda" }],
+                quiz: [
+                    { q: "'Furthermore' qanday vazifani bajaradi?", opts: ["Qo'shimcha fikr qo'shadi", "Vaqtni o'zgartiradi", "Savol yasaydi"], ans: 0 },
+                    { q: "'Consequently' ma'nosi nima?", opts: ["Natija / oqibat", "Joy", "Sana"], ans: 0 },
+                    { q: "'In contrast' tarjimasi?", opts: ["farqli o'laroq", "birinchidan", "masalan"], ans: 0 },
+                    { q: "'Overall' nimani bildiradi?", opts: ["umumiy olganda", "faqat kecha", "hech qachon"], ans: 0 },
+                    { q: "'On the other hand' qachon ishlatiladi?", opts: ["Boshqa nuqtai nazarni ko'rsatishda", "Soat aytishda", "Son sanashda"], ans: 0 }
+                ]
+            },
 
-    // ================= C1 (8 ta mavzu — har birida 5 ta test) =================
-    {
-        id: 41, level: "C1", title: "Advanced Tense Nuances & Continuous Aspect",
-        videoUrl: "",
-        formula: "Continuous aspect: jarayon, o'zgarish yoki nozik ohang",
-        rule: `<p>Davomli shakllarning nozik ma'nolari.</p>`,
-        examples: ["Living standards are gradually rising across the region.", "I've been thinking about your proposal all week.", "She is constantly interrupting."],
-        vocab: [{ en: "gradually", uz: "bosqichma-bosqich" }, { en: "nuance", uz: "nozik farq" }, { en: "ongoing", uz: "davom etayotgan" }, { en: "proposal", uz: "taklif" }],
-        quiz: [
-            { q: "C1 da davomli shakllar qanday qo'shimcha ma'no berishi mumkin?", opts: ["Jarayon, o'zgarish yoki ohang", "Faqat buyruq", "Faqat o'tgan zamon"], ans: 0 },
-            { q: "'Gradually' ma'nosi nima?", opts: ["bosqichma-bosqich", "to'satdan", "hech qachon"], ans: 0 },
-            { q: "'Nuance' tarjimasi?", opts: ["nozik farq", "katta hajm", "xulosa"], ans: 0 },
-            { q: "'Ongoing' nimani anglatadi?", opts: ["davom etayotgan", "tugagan", "bekor qilingan"], ans: 0 },
-            { q: "'Proposal' ma'nosi?", opts: ["taklif / loyiha", "shikoyat", "xato"], ans: 0 }
-        ]
-    },
-    {
-        id: 42, level: "C1", title: "Inversion & Emphasis (Not only..., Seldom..., Had I known...)",
-        videoUrl: "",
-        formula: "Negative/restrictive adverbial boshda + yordamchi fe'l + ega",
-        rule: `<p>Ta'kid va rasmiy uslubda inversiya.</p>`,
-        examples: ["Not only did she finish early, but she also helped others.", "Had I known about the delay, I would have taken an earlier train.", "Seldom have we seen such results."],
-        vocab: [{ en: "not only ... but also", uz: "nafaqat ... balki" }, { en: "seldom / rarely", uz: "kamdan-kam" }, { en: "inversion", uz: "inversiya" }, { en: "emphasis", uz: "ta'kid" }],
-        quiz: [
-            { q: "'Not only ___ he speak English, but he also speaks German.'", opts: ["does", "he does", "is"], ans: 0 },
-            { q: "'Had I known...' qanday tuzilma?", opts: ["Inversiyali shart gap", "Oddiy hozirgi zamon", "Buyruq gap"], ans: 0 },
-            { q: "'Seldom' ma'nosi nima?", opts: ["kamdan-kam", "har doim", "har kuni"], ans: 0 },
-            { q: "Inversiyada gap boshida inkor/cheklov ravishi kelsa, nima oldinga chiqadi?", opts: ["Yordamchi fe'l", "Sifat", "Artikl"], ans: 0 },
-            { q: "'Emphasis' tarjimasi?", opts: ["ta'kid / urg'u", "inkor", "safar"], ans: 0 }
-        ]
-    },
-    {
-        id: 43, level: "C1", title: "Cleft Sentences & Hedging Language",
-        videoUrl: "",
-        formula: "It is/was ... that/who | Hedging: tend to, appear to, arguably",
-        rule: `<p>Ajratib ta'kidlovchi gaplar va ehtiyotkor akademik ifoda.</p>`,
-        examples: ["It was timing that made the difference.", "Policies of this kind tend to reduce volatility.", "What matters most is consistency."],
-        vocab: [{ en: "tend to", uz: "moyil bo'lmoq" }, { en: "arguably", uz: "asosli aytganda" }, { en: "cleft sentence", uz: "ajratib ta'kidlovchi gap" }, { en: "hedging", uz: "ehtiyotkor ifoda" }],
-        quiz: [
-            { q: "Akademik matnda qat'iy hukmni yumshatib ifodalash nima deyiladi?", opts: ["Hedging", "Spelling", "Pluralization"], ans: 0 },
-            { q: "'Arguably' ma'nosi nima?", opts: ["asosli aytganda / fikrimcha", "darhol", "hech qachon"], ans: 0 },
-            { q: "'Tend to' tarjimasi?", opts: ["moyil bo'lmoq", "inkor etmoq", "unutmoq"], ans: 0 },
-            { q: "'It was timing ___ mattered.'", opts: ["that", "what", "whom"], ans: 0 },
-            { q: "Cleft sentence nimaga xizmat qiladi?", opts: ["Muayyan qismni ajratib ta'kidlashga", "Zamonni o'zgartirishga", "Son sanashga"], ans: 0 }
-        ]
-    },
-    {
-        id: 44, level: "C1", title: "Participle Clauses & Gerund/Infinitive Shifts",
-        videoUrl: "",
-        formula: "V-ing / V3 / Having + V3 | stop/try/remember + to V1 vs. V-ing",
-        rule: `<p>Sifatdosh oborotlari va fe'l shakllarining ma'no farqi.</p>`,
-        examples: ["Having completed the report, she submitted it.", "I stopped to buy water vs. I stopped smoking.", "Exhausted by the trip, they slept early."],
-        vocab: [{ en: "having + V3", uz: "...gandan so'ng" }, { en: "participle clause", uz: "sifatdosh oboroti" }, { en: "submit", uz: "topshirmoq" }, { en: "shift in meaning", uz: "ma'no siljishi" }],
-        quiz: [
-            { q: "'Having finished work, he went home.' nimani bildiradi?", opts: ["Ishni tugatgach, uyga ketdi", "Ishni boshlayotgan edi", "Hech qachon"], ans: 0 },
-            { q: "'Stop doing something' nimani anglatadi?", opts: ["Biror ishni to'xtatmoq / tashlamoq", "To'xtab boshqa ish qilmoq", "Reja tuzmoq"], ans: 0 },
-            { q: "'Submit' ma'nosi nima?", opts: ["topshirmoq / taqdim etmoq", "o'chirmoq", "boshlamoq"], ans: 0 },
-            { q: "'Stop to do something' nimani bildiradi?", opts: ["Boshqa ish qilish uchun to'xtamoq", "Odatni tashlamoq", "Kecha qilgan ish"], ans: 0 },
-            { q: "'Having + V3' qanday ma'no beradi?", opts: ["Avval tugagan harakatni", "Kelajakdagi reja", "Oddiy savol"], ans: 0 }
-        ]
-    },
-    {
-        id: 45, level: "C1", title: "Subjunctive & Formal/Legal Expressions",
-        videoUrl: "",
-        formula: "recommend / insist / vital that + Subject + (should) + V1",
-        rule: `<p>Rasmiy va tavsiyaviy tuzilmalarda asosiy fe'l shakli.</p>`,
-        examples: ["The committee recommended that the policy be revised.", "It is vital that every participant arrive on time.", "They insisted that he attend."],
-        vocab: [{ en: "subjunctive", uz: "asosiy fe'l shakli" }, { en: "vital / essential", uz: "o'ta muhim" }, { en: "recommend", uz: "tavsiya etmoq" }, { en: "revise", uz: "qayta ko'rib chiqmoq" }],
-        quiz: [
-            { q: "'It is essential that he ___ present.' rasmiy shaklda qaysi biri mos?", opts: ["be", "is", "was"], ans: 0 },
-            { q: "'Vital' ma'nosi nima?", opts: ["o'ta muhim / zarur", "tasodifiy", "eski"], ans: 0 },
-            { q: "'Recommend' tarjimasi?", opts: ["tavsiya etmoq", "taqiqlamoq", "unutmoq"], ans: 0 },
-            { q: "'Revise' nimani anglatadi?", opts: ["qayta ko'rib chiqmoq", "bekor qilmoq", "yashirmoq"], ans: 0 },
-            { q: "'They recommended that she ___ early.'", opts: ["leave", "leaves", "left"], ans: 0 }
-        ]
-    },
-    {
-        id: 46, level: "C1", title: "Collocations, Idioms & Nuanced Vocabulary",
-        videoUrl: "",
-        formula: "Natural word combinations (collocations) + figurative idioms",
-        rule: `<p>Tabiiy so'z birikmalari va idiomalarni kontekstda qo'llash.</p>`,
-        examples: ["We need to reach a consensus before Friday.", "Let's not jump to conclusions.", "This plays a crucial role."],
-        vocab: [{ en: "reach a consensus", uz: "kelishuvga erishmoq" }, { en: "jump to conclusions", uz: "shoshilinch xulosa chiqarmoq" }, { en: "crucial", uz: "hal qiluvchi" }, { en: "ambiguous", uz: "noaniq" }],
-        quiz: [
-            { q: "'Jump to conclusions' idiomasining ma'nosi nima?", opts: ["Dalilsiz tez xulosa chiqarmoq", "Baland sakramoq", "Xonadan chiqmoq"], ans: 0 },
-            { q: "'Ambiguous' qanday so'z?", opts: ["noaniq / ko'p ma'noli", "aniq va qisqa", "quvnoq"], ans: 0 },
-            { q: "'Crucial' tarjimasi?", opts: ["hal qiluvchi / muhim", "arzimas", "bo'sh"], ans: 0 },
-            { q: "'Reach a consensus' nimani bildiradi?", opts: ["umumiy kelishuvga erishmoq", "bahsni to'xtatmaslik", "kech qolmoq"], ans: 0 },
-            { q: "'Collocation' nima?", opts: ["Tabiiy birga keladigan so'zlar birikmasi", "Faqat bitta harf", "Tinish belgisi"], ans: 0 }
-        ]
-    },
-    {
-        id: 47, level: "C1", title: "Cohesion, Register & Tone (Formal vs. Informal)",
-        videoUrl: "",
-        formula: "Register: formal / neutral / informal | Cohesion: logical transitions",
-        rule: `<p>Uslub, ohang va matn bog'liqligi.</p>`,
-        examples: ["Formal: We regret to inform you...", "Informal: Sorry to tell you that...", "Cohesive writing uses clear logical links."],
-        vocab: [{ en: "register", uz: "nutq uslubi" }, { en: "tone", uz: "ohang" }, { en: "cohesion", uz: "matn bog'liqligi" }, { en: "concise", uz: "ixcham" }],
-        quiz: [
-            { q: "'Register' tilshunoslikda nimani anglatadi?", opts: ["Rasmiy yoki norasmiy uslub darajasini", "Faqat lug'at hajmini", "Tinish belgilarini"], ans: 0 },
-            { q: "'Concise' ma'nosi nima?", opts: ["ixcham va lo'nda", "uzun va chigal", "shovqinli"], ans: 0 },
-            { q: "'Cohesion' tarjimasi?", opts: ["matn bog'liqligi / yaxlitligi", "xato yozuv", "tarjima"], ans: 0 },
-            { q: "'Tone' so'zining ma'nosi?", opts: ["ohang", "raqam", "xarita"], ans: 0 },
-            { q: "Rasmiy matnda qaysi uslub saqlanadi?", opts: ["Formal register", "Slang", "Tasodifiy so'zlar"], ans: 0 }
-        ]
-    },
-    {
-        id: 48, level: "C1", title: "Argumentation, Nuance & Critical Reading/Speaking",
-        videoUrl: "",
-        formula: "Claim -> Evidence / Counterargument -> Rebuttal -> Conclusion",
-        rule: `<p>Tanqidiy o'qish va dalilli argumentatsiya tuzilmasi.</p>`,
-        examples: ["While critics argue that..., empirical evidence suggests...", "A nuanced view acknowledges both costs and benefits.", "The counterargument overlooks long-term effects."],
-        vocab: [{ en: "counterargument", uz: "qarshi dalil" }, { en: "rebuttal", uz: "asosli javob" }, { en: "evidence", uz: "dalil" }, { en: "acknowledge", uz: "tan olmoq" }],
-        quiz: [
-            { q: "'Counterargument' ma'nosi nima?", opts: ["Qarshi dalil / e'tiroz", "Yakuniy xulosa", "Sarlavha"], ans: 0 },
-            { q: "'Acknowledge' tarjimasi?", opts: ["tan olmoq / e'tirof etmoq", "inkor qilmoq", "unutmoq"], ans: 0 },
-            { q: "'Evidence' nimani bildiradi?", opts: ["dalil / isbot", "taxminiy rang", "soat"], ans: 0 },
-            { q: "'Rebuttal' ma'nosi nima?", opts: ["e'tirozga asosli javob", "boshlanish", "savol"], ans: 0 },
-            { q: "Argumentatsiyada 'claim' nima?", opts: ["Asosiy da'vo / fikr", "Yakuniy nuqta", "Xulosa raqami"], ans: 0 }
-        ]
-    }
-];
+            // ================= C1 (8 ta mavzu — har birida 5 ta test) =================
+            {
+                id: 41, level: "C1", title: "Advanced Tense Nuances & Continuous Aspect",
+                videoUrl: "",
+                formula: "Continuous aspect: jarayon, o'zgarish yoki nozik ohang",
+                rule: `<p>Davomli shakllarning nozik ma'nolari.</p>`,
+                examples: ["Living standards are gradually rising across the region.", "I've been thinking about your proposal all week.", "She is constantly interrupting."],
+                vocab: [{ en: "gradually", uz: "bosqichma-bosqich" }, { en: "nuance", uz: "nozik farq" }, { en: "ongoing", uz: "davom etayotgan" }, { en: "proposal", uz: "taklif" }],
+                quiz: [
+                    { q: "C1 da davomli shakllar qanday qo'shimcha ma'no berishi mumkin?", opts: ["Jarayon, o'zgarish yoki ohang", "Faqat buyruq", "Faqat o'tgan zamon"], ans: 0 },
+                    { q: "'Gradually' ma'nosi nima?", opts: ["bosqichma-bosqich", "to'satdan", "hech qachon"], ans: 0 },
+                    { q: "'Nuance' tarjimasi?", opts: ["nozik farq", "katta hajm", "xulosa"], ans: 0 },
+                    { q: "'Ongoing' nimani anglatadi?", opts: ["davom etayotgan", "tugagan", "bekor qilingan"], ans: 0 },
+                    { q: "'Proposal' ma'nosi?", opts: ["taklif / loyiha", "shikoyat", "xato"], ans: 0 }
+                ]
+            },
+            {
+                id: 42, level: "C1", title: "Inversion & Emphasis (Not only..., Seldom..., Had I known...)",
+                videoUrl: "",
+                formula: "Negative/restrictive adverbial boshda + yordamchi fe'l + ega",
+                rule: `<p>Ta'kid va rasmiy uslubda inversiya.</p>`,
+                examples: ["Not only did she finish early, but she also helped others.", "Had I known about the delay, I would have taken an earlier train.", "Seldom have we seen such results."],
+                vocab: [{ en: "not only ... but also", uz: "nafaqat ... balki" }, { en: "seldom / rarely", uz: "kamdan-kam" }, { en: "inversion", uz: "inversiya" }, { en: "emphasis", uz: "ta'kid" }],
+                quiz: [
+                    { q: "'Not only ___ he speak English, but he also speaks German.'", opts: ["does", "he does", "is"], ans: 0 },
+                    { q: "'Had I known...' qanday tuzilma?", opts: ["Inversiyali shart gap", "Oddiy hozirgi zamon", "Buyruq gap"], ans: 0 },
+                    { q: "'Seldom' ma'nosi nima?", opts: ["kamdan-kam", "har doim", "har kuni"], ans: 0 },
+                    { q: "Inversiyada gap boshida inkor/cheklov ravishi kelsa, nima oldinga chiqadi?", opts: ["Yordamchi fe'l", "Sifat", "Artikl"], ans: 0 },
+                    { q: "'Emphasis' tarjimasi?", opts: ["ta'kid / urg'u", "inkor", "safar"], ans: 0 }
+                ]
+            },
+            {
+                id: 43, level: "C1", title: "Cleft Sentences & Hedging Language",
+                videoUrl: "",
+                formula: "It is/was ... that/who | Hedging: tend to, appear to, arguably",
+                rule: `<p>Ajratib ta'kidlovchi gaplar va ehtiyotkor akademik ifoda.</p>`,
+                examples: ["It was timing that made the difference.", "Policies of this kind tend to reduce volatility.", "What matters most is consistency."],
+                vocab: [{ en: "tend to", uz: "moyil bo'lmoq" }, { en: "arguably", uz: "asosli aytganda" }, { en: "cleft sentence", uz: "ajratib ta'kidlovchi gap" }, { en: "hedging", uz: "ehtiyotkor ifoda" }],
+                quiz: [
+                    { q: "Akademik matnda qat'iy hukmni yumshatib ifodalash nima deyiladi?", opts: ["Hedging", "Spelling", "Pluralization"], ans: 0 },
+                    { q: "'Arguably' ma'nosi nima?", opts: ["asosli aytganda / fikrimcha", "darhol", "hech qachon"], ans: 0 },
+                    { q: "'Tend to' tarjimasi?", opts: ["moyil bo'lmoq", "inkor etmoq", "unutmoq"], ans: 0 },
+                    { q: "'It was timing ___ mattered.'", opts: ["that", "what", "whom"], ans: 0 },
+                    { q: "Cleft sentence nimaga xizmat qiladi?", opts: ["Muayyan qismni ajratib ta'kidlashga", "Zamonni o'zgartirishga", "Son sanashga"], ans: 0 }
+                ]
+            },
+            {
+                id: 44, level: "C1", title: "Participle Clauses & Gerund/Infinitive Shifts",
+                videoUrl: "",
+                formula: "V-ing / V3 / Having + V3 | stop/try/remember + to V1 vs. V-ing",
+                rule: `<p>Sifatdosh oborotlari va fe'l shakllarining ma'no farqi.</p>`,
+                examples: ["Having completed the report, she submitted it.", "I stopped to buy water vs. I stopped smoking.", "Exhausted by the trip, they slept early."],
+                vocab: [{ en: "having + V3", uz: "...gandan so'ng" }, { en: "participle clause", uz: "sifatdosh oboroti" }, { en: "submit", uz: "topshirmoq" }, { en: "shift in meaning", uz: "ma'no siljishi" }],
+                quiz: [
+                    { q: "'Having finished work, he went home.' nimani bildiradi?", opts: ["Ishni tugatgach, uyga ketdi", "Ishni boshlayotgan edi", "Hech qachon"], ans: 0 },
+                    { q: "'Stop doing something' nimani anglatadi?", opts: ["Biror ishni to'xtatmoq / tashlamoq", "To'xtab boshqa ish qilmoq", "Reja tuzmoq"], ans: 0 },
+                    { q: "'Submit' ma'nosi nima?", opts: ["topshirmoq / taqdim etmoq", "o'chirmoq", "boshlamoq"], ans: 0 },
+                    { q: "'Stop to do something' nimani bildiradi?", opts: ["Boshqa ish qilish uchun to'xtamoq", "Odatni tashlamoq", "Kecha qilgan ish"], ans: 0 },
+                    { q: "'Having + V3' qanday ma'no beradi?", opts: ["Avval tugagan harakatni", "Kelajakdagi reja", "Oddiy savol"], ans: 0 }
+                ]
+            },
+            {
+                id: 45, level: "C1", title: "Subjunctive & Formal/Legal Expressions",
+                videoUrl: "",
+                formula: "recommend / insist / vital that + Subject + (should) + V1",
+                rule: `<p>Rasmiy va tavsiyaviy tuzilmalarda asosiy fe'l shakli.</p>`,
+                examples: ["The committee recommended that the policy be revised.", "It is vital that every participant arrive on time.", "They insisted that he attend."],
+                vocab: [{ en: "subjunctive", uz: "asosiy fe'l shakli" }, { en: "vital / essential", uz: "o'ta muhim" }, { en: "recommend", uz: "tavsiya etmoq" }, { en: "revise", uz: "qayta ko'rib chiqmoq" }],
+                quiz: [
+                    { q: "'It is essential that he ___ present.' rasmiy shaklda qaysi biri mos?", opts: ["be", "is", "was"], ans: 0 },
+                    { q: "'Vital' ma'nosi nima?", opts: ["o'ta muhim / zarur", "tasodifiy", "eski"], ans: 0 },
+                    { q: "'Recommend' tarjimasi?", opts: ["tavsiya etmoq", "taqiqlamoq", "unutmoq"], ans: 0 },
+                    { q: "'Revise' nimani anglatadi?", opts: ["qayta ko'rib chiqmoq", "bekor qilmoq", "yashirmoq"], ans: 0 },
+                    { q: "'They recommended that she ___ early.'", opts: ["leave", "leaves", "left"], ans: 0 }
+                ]
+            },
+            {
+                id: 46, level: "C1", title: "Collocations, Idioms & Nuanced Vocabulary",
+                videoUrl: "",
+                formula: "Natural word combinations (collocations) + figurative idioms",
+                rule: `<p>Tabiiy so'z birikmalari va idiomalarni kontekstda qo'llash.</p>`,
+                examples: ["We need to reach a consensus before Friday.", "Let's not jump to conclusions.", "This plays a crucial role."],
+                vocab: [{ en: "reach a consensus", uz: "kelishuvga erishmoq" }, { en: "jump to conclusions", uz: "shoshilinch xulosa chiqarmoq" }, { en: "crucial", uz: "hal qiluvchi" }, { en: "ambiguous", uz: "noaniq" }],
+                quiz: [
+                    { q: "'Jump to conclusions' idiomasining ma'nosi nima?", opts: ["Dalilsiz tez xulosa chiqarmoq", "Baland sakramoq", "Xonadan chiqmoq"], ans: 0 },
+                    { q: "'Ambiguous' qanday so'z?", opts: ["noaniq / ko'p ma'noli", "aniq va qisqa", "quvnoq"], ans: 0 },
+                    { q: "'Crucial' tarjimasi?", opts: ["hal qiluvchi / muhim", "arzimas", "bo'sh"], ans: 0 },
+                    { q: "'Reach a consensus' nimani bildiradi?", opts: ["umumiy kelishuvga erishmoq", "bahsni to'xtatmaslik", "kech qolmoq"], ans: 0 },
+                    { q: "'Collocation' nima?", opts: ["Tabiiy birga keladigan so'zlar birikmasi", "Faqat bitta harf", "Tinish belgisi"], ans: 0 }
+                ]
+            },
+            {
+                id: 47, level: "C1", title: "Cohesion, Register & Tone (Formal vs. Informal)",
+                videoUrl: "",
+                formula: "Register: formal / neutral / informal | Cohesion: logical transitions",
+                rule: `<p>Uslub, ohang va matn bog'liqligi.</p>`,
+                examples: ["Formal: We regret to inform you...", "Informal: Sorry to tell you that...", "Cohesive writing uses clear logical links."],
+                vocab: [{ en: "register", uz: "nutq uslubi" }, { en: "tone", uz: "ohang" }, { en: "cohesion", uz: "matn bog'liqligi" }, { en: "concise", uz: "ixcham" }],
+                quiz: [
+                    { q: "'Register' tilshunoslikda nimani anglatadi?", opts: ["Rasmiy yoki norasmiy uslub darajasini", "Faqat lug'at hajmini", "Tinish belgilarini"], ans: 0 },
+                    { q: "'Concise' ma'nosi nima?", opts: ["ixcham va lo'nda", "uzun va chigal", "shovqinli"], ans: 0 },
+                    { q: "'Cohesion' tarjimasi?", opts: ["matn bog'liqligi / yaxlitligi", "xato yozuv", "tarjima"], ans: 0 },
+                    { q: "'Tone' so'zining ma'nosi?", opts: ["ohang", "raqam", "xarita"], ans: 0 },
+                    { q: "Rasmiy matnda qaysi uslub saqlanadi?", opts: ["Formal register", "Slang", "Tasodifiy so'zlar"], ans: 0 }
+                ]
+            },
+            {
+                id: 48, level: "C1", title: "Argumentation, Nuance & Critical Reading/Speaking",
+                videoUrl: "",
+                formula: "Claim -> Evidence / Counterargument -> Rebuttal -> Conclusion",
+                rule: `<p>Tanqidiy o'qish va dalilli argumentatsiya tuzilmasi.</p>`,
+                examples: ["While critics argue that..., empirical evidence suggests...", "A nuanced view acknowledges both costs and benefits.", "The counterargument overlooks long-term effects."],
+                vocab: [{ en: "counterargument", uz: "qarshi dalil" }, { en: "rebuttal", uz: "asosli javob" }, { en: "evidence", uz: "dalil" }, { en: "acknowledge", uz: "tan olmoq" }],
+                quiz: [
+                    { q: "'Counterargument' ma'nosi nima?", opts: ["Qarshi dalil / e'tiroz", "Yakuniy xulosa", "Sarlavha"], ans: 0 },
+                    { q: "'Acknowledge' tarjimasi?", opts: ["tan olmoq / e'tirof etmoq", "inkor qilmoq", "unutmoq"], ans: 0 },
+                    { q: "'Evidence' nimani bildiradi?", opts: ["dalil / isbot", "taxminiy rang", "soat"], ans: 0 },
+                    { q: "'Rebuttal' ma'nosi nima?", opts: ["e'tirozga asosli javob", "boshlanish", "savol"], ans: 0 },
+                    { q: "Argumentatsiyada 'claim' nima?", opts: ["Asosiy da'vo / fikr", "Yakuniy nuqta", "Xulosa raqami"], ans: 0 }
+                ]
+            }
+        ];
+
         let currentLevel = "A0";
         let currentUnitFilter = "all";
         let selectedUnitId = null;
+        let activeQuizSession = { unitId: null, startTime: 0, answers: {} };
+
+        function getSavedResults() {
+            try { return JSON.parse(localStorage.getItem(RESULTS_STORAGE_KEY) || "{}"); }
+            catch (e) { return {}; }
+        }
+
+        function saveSavedResults(data) {
+            localStorage.setItem(RESULTS_STORAGE_KEY, JSON.stringify(data));
+        }
+
+        function formatDuration(sec) {
+            const s = Math.max(0, Math.floor(sec));
+            const m = Math.floor(s / 60);
+            const r = s % 60;
+            return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+        }
+
+        function getMedalInfo(percent) {
+            if (percent >= 90) return { label: "🥇 Oltin medal", short: "🥇", tier: "gold" };
+            if (percent >= 70) return { label: "🥈 Kumush medal", short: "🥈", tier: "silver" };
+            if (percent >= 50) return { label: "🥉 Bronza medal", short: "🥉", tier: "bronze" };
+            return { label: "Medal yo'q (50%+ kerak)", short: "", tier: "none" };
+        }
+
+        function computeUnitCompletionPercent(unit, savedRec, isMarkedDone) {
+            const quizPct = savedRec && typeof savedRec.percent === "number" ? savedRec.percent : null;
+            if (quizPct !== null && isMarkedDone) {
+                return Math.round((quizPct + 100) / 2);
+            }
+            if (quizPct !== null) {
+                return quizPct;
+            }
+            if (isMarkedDone) {
+                return 60;
+            }
+            return 0;
+        }
+
+        function startQuizSession(unitId) {
+            activeQuizSession = { unitId: Number(unitId), startTime: Date.now(), answers: {} };
+        }
+
+        function renderUnitResultPanel(unitId) {
+            const box = document.getElementById("unitResultSummary");
+            if (!box) return;
+            const unit = getAllUnits().find(u => Number(u.id) === Number(unitId));
+            if (!unit) return;
+
+            const user = getCurrentUsername();
+            const savedRec = (user && getSavedResults()[user] && getSavedResults()[user][unitId]) || null;
+            const isMarkedDone = getCompletedUnits().includes(unit.id);
+            const totalQ = unit.quiz.length;
+
+            const sessionAnswered = activeQuizSession.unitId === Number(unitId) ? Object.keys(activeQuizSession.answers).length : 0;
+            const sessionCorrect = activeQuizSession.unitId === Number(unitId) ? Object.values(activeQuizSession.answers).filter(Boolean).length : 0;
+            const sessionSec = activeQuizSession.unitId === Number(unitId) && activeQuizSession.startTime ? (Date.now() - activeQuizSession.startTime) / 1000 : 0;
+
+            let correct = 0;
+            let total = totalQ;
+            let testPct = 0;
+            let elapsedSec = 0;
+            let isFinished = false;
+
+            if (sessionAnswered > 0) {
+                correct = sessionCorrect;
+                total = totalQ;
+                testPct = totalQ ? Math.round((correct / totalQ) * 100) : 0;
+                elapsedSec = sessionSec;
+                isFinished = sessionAnswered === totalQ;
+            } else if (savedRec) {
+                correct = savedRec.correct;
+                total = savedRec.total;
+                testPct = savedRec.percent;
+                elapsedSec = savedRec.seconds || 0;
+                isFinished = true;
+            }
+
+            const combinedPct = computeUnitCompletionPercent(
+                unit,
+                sessionAnswered === totalQ ? { percent: testPct } : savedRec,
+                isMarkedDone
+            );
+            const medal = getMedalInfo(Math.max(testPct, combinedPct));
+
+            box.innerHTML = `
+                <div class="result-box">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                        <strong>${isFinished ? "📊 Dars va sinov testi natijasi" : "⏱️ Sinov testi jarayoni"}</strong>
+                        <span class="medal-chip ${medal.tier}">${medal.label}</span>
+                    </div>
+                    <div class="result-stats">
+                        <span class="stat-pill">Test: ${correct} / ${total} (${testPct}%)</span>
+                        <span class="stat-pill">Dars bajarilishi: ${combinedPct}%</span>
+                        <span class="stat-pill">Sarflangan vaqt: ${formatDuration(elapsedSec)}</span>
+                        <span class="stat-pill">Holat: ${isMarkedDone ? "Bajarilgan ✓" : "Jarayonda"}</span>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderAllLevelSummaries() {
+            const user = getCurrentUsername();
+            const userResults = (user && getSavedResults()[user]) || {};
+            const doneIds = getCompletedUnits();
+            const levels = ["A0", "A1", "A2", "B1", "B2", "C1"];
+
+            levels.forEach(lvl => {
+                const lvlUnits = getAllUnits().filter(u => u.level === lvl);
+                let sumPct = 0;
+                lvlUnits.forEach(u => {
+                    sumPct += computeUnitCompletionPercent(u, userResults[u.id] || null, doneIds.includes(u.id));
+                });
+                const avgPct = lvlUnits.length ? Math.round(sumPct / lvlUnits.length) : 0;
+                const medal = getMedalInfo(avgPct);
+
+                const inlineBadge = document.querySelector(`[data-level-medal="${lvl}"]`);
+                if (inlineBadge) {
+                    inlineBadge.textContent = medal.short ? medal.short : "";
+                }
+
+                if (lvl === currentLevel) {
+                    const summaryEl = document.getElementById("levelSummaryBox");
+                    if (summaryEl) {
+                        const completedTests = lvlUnits.filter(u => Boolean(userResults[u.id])).length;
+                        summaryEl.innerHTML = `
+                            <div class="level-summary-card">
+                                <div>
+                                    <div style="font-weight:800; color:#111827;">${lvl} daraja umumiy yakuni: ${avgPct}%</div>
+                                    <div style="font-size:0.86rem; color:#4b5563;">Test topshirilgan darslar: ${completedTests} / ${lvlUnits.length} · 90%+ Oltin, 70–89% Kumush, 50–69% Bronza</div>
+                                </div>
+                                <span class="medal-chip ${medal.tier}">${medal.label}</span>
+                            </div>
+                        `;
+                    }
+                }
+            });
+        }
 
         function getJournalChecks() {
             try { return JSON.parse(localStorage.getItem(JOURNAL_STORAGE_KEY) || "{}"); }
@@ -1782,11 +1978,16 @@ const BASE_UNITS = [
             users[u].completedUnits = Array.from(set);
             saveUsers(users);
             renderUnits();
-            if (selectedUnitId === unitId) openUnitDetail(unitId);
+            if (selectedUnitId === unitId) openUnitDetail(unitId, { keepSession: true });
         }
 
-        function openUnitDetail(unitId) {
+        function openUnitDetail(unitId, opts = {}) {
+            const isSameUnit = Number(selectedUnitId) === Number(unitId);
             selectedUnitId = unitId;
+            if (!opts.keepSession || !isSameUnit || activeQuizSession.unitId !== Number(unitId)) {
+                startQuizSession(unitId);
+            }
+
             const unit = getAllUnits().find(u => Number(u.id) === Number(unitId));
             if (!unit) return;
             const isDone = getCompletedUnits().includes(unit.id);
@@ -1812,14 +2013,15 @@ const BASE_UNITS = [
                             <div class="quiz-q-text">${idx + 1}. ${item.q}</div>
                             <div class="quiz-opts">
                                 ${item.opts.map((opt, oIdx) => `
-                                    <button type="button" class="quiz-opt-btn" onclick="checkSinovQuiz(this, ${oIdx === item.ans})">${opt}</button>
+                                    <button type="button" class="quiz-opt-btn" onclick="checkSinovQuiz(this, ${unit.id}, ${idx}, ${oIdx === item.ans})">${opt}</button>
                                 `).join("")}
                             </div>
                             <div class="quiz-msg"></div>
                         </div>
                     `).join("")}
+                    <div id="unitResultSummary"></div>
                 </div>
-            ` : "";
+            ` : `<div id="unitResultSummary"></div>`;
 
             box.innerHTML = `
                 <div class="lesson-detail-header">
@@ -1839,10 +2041,18 @@ const BASE_UNITS = [
                 ${vocabHtml}
                 ${quizHtml}
             `;
-            box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            renderUnitResultPanel(unit.id);
+            if (!opts.keepSession) {
+                box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            }
         }
 
-        function checkSinovQuiz(btn, isCorrect) {
+        function checkSinovQuiz(btn, unitId, qIndex, isCorrect) {
+            if (activeQuizSession.unitId !== Number(unitId) || !activeQuizSession.startTime) {
+                startQuizSession(unitId);
+            }
+            activeQuizSession.answers[qIndex] = Boolean(isCorrect);
+
             const card = btn.closest(".quiz-card");
             const msg = card.querySelector(".quiz-msg");
             card.querySelectorAll(".quiz-opt-btn").forEach(b => {
@@ -1853,11 +2063,34 @@ const BASE_UNITS = [
             btn.classList.add(isCorrect ? "locked-correct" : "locked-wrong");
             msg.textContent = isCorrect ? "To'g'ri javob!" : "Noto'g'ri, qoidani yana bir bor ko'ring.";
             msg.style.color = isCorrect ? "#15803d" : "#dc2626";
+
+            const unit = getAllUnits().find(u => Number(u.id) === Number(unitId));
+            if (unit && unit.quiz.length) {
+                const totalQ = unit.quiz.length;
+                const answeredCount = Object.keys(activeQuizSession.answers).length;
+                if (answeredCount === totalQ) {
+                    const correctCount = Object.values(activeQuizSession.answers).filter(Boolean).length;
+                    const percent = Math.round((correctCount / totalQ) * 100);
+                    const seconds = Math.max(1, Math.round((Date.now() - activeQuizSession.startTime) / 1000));
+                    const user = getCurrentUsername();
+                    if (user) {
+                        const all = getSavedResults();
+                        all[user] = all[user] || {};
+                        all[user][unitId] = { correct: correctCount, total: totalQ, percent, seconds };
+                        saveSavedResults(all);
+                    }
+                }
+            }
+
+            renderUnitResultPanel(unitId);
+            renderAllLevelSummaries();
         }
 
         function renderUnits() {
             const levelUnits = getAllUnits().filter(u => u.level === currentLevel);
             const doneList = getCompletedUnits();
+            const user = getCurrentUsername();
+            const userResults = (user && getSavedResults()[user]) || {};
             const total = levelUnits.length;
             const doneCount = levelUnits.filter(u => doneList.includes(u.id)).length;
 
@@ -1874,18 +2107,24 @@ const BASE_UNITS = [
             const container = document.getElementById("unitList");
             if (!filtered.length) {
                 container.innerHTML = `<div class="panel-card" style="text-align:center;color:#6b7280;">Bu bosqichda hali dars joylanmagan.</div>`;
+                renderAllLevelSummaries();
                 return;
             }
 
             container.innerHTML = filtered.map((u, i) => {
                 const isDone = doneList.includes(u.id);
+                const r = userResults[u.id];
+                const medal = r ? getMedalInfo(r.percent) : null;
+                const subText = r
+                    ? `${u.formula} · Test: ${r.percent}% (${formatDuration(r.seconds || 0)}) ${medal && medal.short ? medal.short : ""}`
+                    : u.formula;
                 return `
                     <div class="unit-row" onclick="openUnitDetail(${u.id})">
                         <div class="unit-row-left">
                             <span class="unit-num">${i + 1}</span>
                             <div>
                                 <div class="unit-title">${u.title}</div>
-                                <div class="unit-sub">${u.formula}</div>
+                                <div class="unit-sub">${subText}</div>
                             </div>
                         </div>
                         <div class="unit-row-right">
@@ -1895,6 +2134,8 @@ const BASE_UNITS = [
                     </div>
                 `;
             }).join("");
+
+            renderAllLevelSummaries();
         }
 
         function switchGateMode(mode) {
@@ -2097,6 +2338,7 @@ const BASE_UNITS = [
             const user = getCurrentUsername();
             if (user) openWorkspace(user); else lockWorkspace();
             initWordMatchGame();
+            renderAllLevelSummaries();
         })();
     </script>
 </body>
