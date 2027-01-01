@@ -1,4 +1,4 @@
-import os, secrets
+import os, re, secrets
 from flask import Flask, request, session, jsonify
 from flask_sqlalchemy import SQLAlchemy
 from werkzeug.security import generate_password_hash, check_password_hash
@@ -61,9 +61,14 @@ def auth(action):
 def me():
     user = db.session.get(User, session.get("uid", 0))
     if not user:
-        return jsonify(name=None, scores=[])
+        return jsonify(name=None, scores=[], coins=0, best={})
     rows = Score.query.filter_by(user_id=user.id).order_by(Score.id.desc()).limit(10)
-    return jsonify(name=user.name, scores=[
+    best = {}
+    for r in Score.query.filter_by(user_id=user.id):
+        best[r.activity] = max(best.get(r.activity, 0), r.points)
+    coins = sum(v * 10 + (20 if v == 5 else 0) if k.startswith("L") else v * 2
+                for k, v in best.items() if k == "game" or k.startswith("L"))
+    return jsonify(name=user.name, coins=coins, best=best, scores=[
         {"activity": r.activity, "points": r.points, "total": r.total} for r in rows])
 
 @app.post("/api/scores/save")
@@ -72,7 +77,7 @@ def save_score():
         return fail("Natijani saqlash uchun kiring.", 401)
     d = request.get_json(silent=True) or {}
     a, p, t = d.get("activity"), d.get("points"), d.get("total")
-    if a not in ("test", "game") or type(p) is not int or type(t) is not int or not 0 <= p <= t <= 100:
+    if not re.fullmatch(r"L[0-9]{1,2}|game", str(a)) or type(p) is not int or type(t) is not int or not 0 <= p <= t <= 100:
         return fail("Natija noto‘g‘ri.")
     db.session.add(Score(user_id=session["uid"], activity=a, points=p, total=t))
     db.session.commit()
