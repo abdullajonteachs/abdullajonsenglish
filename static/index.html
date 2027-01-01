@@ -6,29 +6,47 @@
 <title>Abdullajon’s English</title>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#231d5c;--bg:#e9f4ff;--card:#fff;--coral:#ff5d73;--sun:#ffc83d;--mint:#14a87d;--violet:#5b4bdb}
+:root{--ink:#231d5c;--bg:#dff1ff;--card:#fff;--coral:#ff5d73;--sun:#ffc83d;--mint:#14a87d;--violet:#5b4bdb}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,sans-serif}
-header{background:var(--violet);color:#fff;padding:28px 16px;border-bottom:8px solid var(--sun)}
-.wrap{max-width:720px;margin:auto}
-h1,h2,h3{font-family:'Baloo 2',sans-serif;line-height:1.2;margin:0 0 12px}
-nav{display:flex;flex-wrap:wrap;gap:8px;padding:16px 0}
-button,input{font:inherit;border-radius:12px;border:2px solid var(--ink);padding:8px 14px}
-button{background:var(--card);color:var(--ink);cursor:pointer;font-weight:700;box-shadow:0 4px 0 var(--ink)}
-button:active{transform:translateY(4px);box-shadow:none}
-button.on{background:var(--sun)}
+body{margin:0;color:var(--ink);font:18px/1.6 Nunito,sans-serif;background:var(--bg) radial-gradient(#b9dcf7 2px,transparent 2px) 0 0/26px 26px}
+.wrap{max-width:760px;margin:auto}
+header{background:var(--violet);color:#fff;text-align:center;padding:36px 16px 56px;border-radius:0 0 50% 50%/0 0 44px 44px}
+.abc span{display:inline-block;width:54px;height:58px;margin:0 5px;border:3px solid var(--ink);border-radius:12px;background:var(--sun);color:var(--ink);font:700 32px/52px 'Baloo 2';box-shadow:0 6px 0 var(--ink);transform:rotate(-8deg)}
+.abc span:nth-child(2){background:var(--coral);transform:rotate(5deg) translateY(-8px)}
+.abc span:nth-child(3){background:#5ee0b5}
+h1,h2{font-family:'Baloo 2',sans-serif;line-height:1.15;margin:0 0 12px}
+header h1{font-size:clamp(30px,8vw,50px);margin:18px 0 4px}
 main{padding:0 16px 40px}
-section{background:var(--card);border-radius:20px;padding:20px;margin-bottom:16px}
-.opt{display:block;width:100%;text-align:left;margin-bottom:10px}
-.tiles button{background:var(--coral);font-size:24px;margin:0 6px 10px 0;min-width:48px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:-24px 0 24px}
+button,input{font:inherit;border:3px solid var(--ink);border-radius:16px;padding:10px 14px;color:var(--ink)}
+button{background:var(--card);cursor:pointer;font-weight:700;box-shadow:0 5px 0 var(--ink)}
+button:active{transform:translateY(5px);box-shadow:none}
+button:focus-visible,input:focus-visible{outline:4px solid var(--coral);outline-offset:2px}
+nav button{padding:10px 4px;line-height:1.3}
+nav button::before{display:block;font-size:30px}
+nav button:nth-child(1)::before{content:"📘"}
+nav button:nth-child(2)::before{content:"🔤"}
+nav button:nth-child(3)::before{content:"✅"}
+nav button:nth-child(4)::before{content:"🧩"}
+nav button:nth-child(5)::before{content:"🎬"}
+nav button:nth-child(6)::before{content:"🙂"}
+nav button.on{background:var(--sun);transform:translateY(5px);box-shadow:none}
+section{background:var(--card);border:3px solid var(--ink);border-radius:28px;padding:24px;box-shadow:8px 8px 0 var(--violet)}
+h2{font-size:28px}
+details{border:3px solid var(--ink);border-radius:16px;padding:12px 16px;margin-bottom:12px;background:#fff4cc}
+details:nth-of-type(2){background:#ffe0e5}
+details:nth-of-type(3){background:#d8f7ec}
+summary{cursor:pointer;font:700 20px 'Baloo 2'}
+.opt{display:block;width:100%;text-align:left;margin-bottom:14px}
+.tiles button{background:var(--coral);font-size:26px;margin:0 8px 14px 0;min-width:54px}
 .tiles button:disabled{opacity:.25}
-.answer{font:700 32px 'Baloo 2';min-height:52px;letter-spacing:4px}
-input{width:100%;margin-bottom:10px}
-a{color:var(--violet)}
+.answer{font:700 34px 'Baloo 2';min-height:60px;letter-spacing:6px;border-bottom:4px dashed var(--violet);margin-bottom:18px}
+input{width:100%;margin-bottom:12px;background:#fff}
+a{color:var(--violet);font-weight:700;font-size:22px}
 </style>
 </head>
 <body>
-<header><div class="wrap"><h1>Abdullajon’s English</h1><div id="who">Ingliz tilini o‘ynab o‘rganamiz!</div></div></header>
+<header><div class="wrap"><div class="abc" aria-hidden="true"><span>A</span><span>B</span><span>C</span></div><h1>Abdullajon’s English</h1><div id="who">Ingliz tilini o‘ynab o‘rganamiz!</div></div></header>
 <main class="wrap"><nav id="nav"></nav><div id="view"></div></main>
 <script>
 // DARSLAR, SO‘ZLAR, TESTLAR: shu yerga o‘zingiznikini qo‘shing
