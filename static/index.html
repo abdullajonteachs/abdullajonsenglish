@@ -6,43 +6,53 @@
 <title>Abdullajon’s English</title>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1e2a3a;--bg:#faf9f7;--card:#fff;--accent:#b45309;--soft:#fdf0e1;--line:#e8e4de;--mint:#bfe8d3;--coral:#f8c4c4}
+:root{--ink:#14183d;--navy:#0b1040;--bg:#f7f7fd;--card:#fff;--accent:#5b4be8;--line:#e6e5f4;--mint:#bfe8d3;--coral:#f8c4c4}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,sans-serif}
-.wrap{max-width:900px;margin:auto;padding:0 16px}
-header{background:var(--card);border-bottom:1px solid var(--line);padding:10px 0}
+.wrap{max-width:1040px;margin:auto;padding:0 16px}
+header{background:var(--navy);color:#fff;padding:14px 0}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}
-.logo{width:34px;height:34px;border-radius:10px 10px 10px 2px;background:var(--accent);color:#fff;display:grid;place-items:center}
-h1,h2{line-height:1.2;margin:0 0 12px}
-nav{display:flex;flex-wrap:wrap;gap:8px;padding:16px 0}
-button,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 16px}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--accent);display:grid;place-items:center}
+nav{display:flex;flex-wrap:wrap;gap:4px}
+button,input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 16px}
 button{cursor:pointer;font-weight:600}
 button:hover{border-color:var(--accent)}
-button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-nav button.on{background:var(--accent);border-color:var(--accent);color:#fff}
-#banner{background:var(--accent);color:#fff;border-radius:18px;padding:24px;margin-bottom:16px}
-#banner h1{font-size:clamp(26px,6vw,36px);margin:0}
-#banner p{margin:6px 0 0}
-section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:32px}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #f2a93b;outline-offset:2px}
+nav button{background:none;border-color:transparent;color:#fff;padding:6px 10px}
+nav button.on{background:var(--accent)}
+h1,h2,h3{line-height:1.15;margin:0 0 12px}
+#banner{background:var(--navy);color:#fff;padding:28px max(16px,calc(50% - 504px)) 40px;margin-bottom:24px}
+#banner h1{font-size:clamp(30px,6vw,52px);margin:0}
+#banner p{margin:10px 0 0;color:#c9ccee;max-width:520px}
+#banner button{margin:22px 10px 0 0}
+.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.home #banner{padding-top:56px;padding-bottom:72px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:24px;box-shadow:0 8px 24px #14183d0f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:32px}
+.grid section{margin:0}
+.grid span{font-size:32px}
+.center{text-align:center}
+.stats{background:var(--navy);color:#fff;border-radius:16px;display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:20px;margin-bottom:32px}
+.stats b{display:block;font-size:32px}
 .bar{height:8px;border-radius:8px;background:var(--line);overflow:hidden;margin:6px 0 10px}
-.bar div{height:100%;background:#2e7d5b}
+.bar div{height:100%;background:var(--accent)}
 details{border-bottom:1px solid var(--line);padding:14px 0}
 summary{cursor:pointer;font-weight:600}
-details p{margin:8px 0 0;background:var(--soft);border-radius:12px;padding:12px}
 .opt{display:block;width:100%;text-align:left;margin-bottom:10px}
-.tiles button{font-size:24px;min-width:50px;margin:0 8px 10px 0;background:var(--soft)}
+.tiles button{font-size:24px;min-width:50px;margin:0 8px 10px 0}
 .tiles button:disabled{opacity:.3}
 .answer{font-size:32px;font-weight:800;min-height:56px;letter-spacing:5px;border-bottom:3px dashed var(--accent);margin-bottom:16px}
 input{width:100%;margin-bottom:10px}
-a{color:var(--accent);font-weight:600}
 iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:10px}
 .levels{display:flex;flex-wrap:wrap;gap:8px}
-.levels button.on{background:var(--ink);color:#fff}
+.levels button.on{background:var(--accent);color:#fff}
+footer{background:var(--navy);color:#c9ccee;padding:24px 0;text-align:center}
 </style>
 </head>
 <body>
-<header><div class="wrap brand"><span class="logo">A</span>Abdullajon’s English</div></header>
-<main class="wrap"><nav id="nav"></nav><div id="banner"></div><div id="view"></div></main>
+<header><div class="wrap"><div class="brand"><span class="logo">A</span>Abdullajon’s English</div><nav id="nav"></nav></div></header>
+<div id="banner"></div><main class="wrap"><div id="view"></div></main><footer>Abdullajon’s English. Ingliz tilini birga o‘rganamiz.</footer>
 <script>
 // DARSLAR, SO‘ZLAR, TESTLAR: shu yerga o‘zingiznikini qo‘shing
 // DARS: [daraja, nomi, matni, YouTube video kodi (bo‘lmasa yozilmaydi)]
@@ -75,6 +85,15 @@ async function save(activity,points,total,box){
   catch(e){msg.textContent=e.message}}
 
 const pages={
+ "Bosh sahifa"(){view.replaceChildren();const B=$("#banner");
+   [["Darslarni boshlash","Grammatika","primary"],["Videoni ko‘rish","Videolar",""]].forEach(([t,p,c])=>el("button",t,B,c).onclick=()=>open_(p));
+   el("h2","Bu yerda nima bor?",view,"center");let g=el("div","",view,"grid");
+   [["🎬","Video darslar","Videoni saytning o‘zida ko‘ring.","Videolar"],["✅","Testlar","Bilimingizni tekshiring.","Test"],["🧩","So‘z o‘yini","Harflardan so‘z tuzing.","So‘z o‘yini"],["📈","Natijalar","Kirib, natijangizni saqlang.","Profil"]]
+   .forEach(([i,t,x,p])=>{const s=el("section","",g);el("span",i,s);el("h3",t,s);el("p",x,s);el("button","Ochish",s).onclick=()=>open_(p)});
+   el("h2","Darajani tanlang",view,"center");g=el("div","",view,"grid");
+   levels.forEach((n,i)=>{const s=el("section","",g);el("h3",n,s);el("p",`${lessons.filter(l=>l[0]==i).length} ta dars`,s);el("button","Boshlash",s,"primary").onclick=()=>{level=i;open_("Grammatika")}});
+   const st=el("div","",view,"stats");
+   [[lessons.length,"dars"],[words.length,"so‘z"],[levels.length,"daraja"]].forEach(([n,t])=>{const d=el("div","",st);el("b",n,d);el("span",t,d)})},
  "Grammatika"(){const s=card("Darslar");let read=[];
    try{read=JSON.parse(localStorage.getItem("read"))||[]}catch{}
    const tabs=el("div","",s,"levels");
@@ -115,10 +134,10 @@ const pages={
    [["Kirish","login"],["Ro‘yxatdan o‘tish","register"]].forEach(([t,a])=>{const b=el("button",t,s);b.style.marginRight="8px";
      b.onclick=async()=>{try{await api(a,{name:n.value,password:p.value});open_("Profil")}catch(e){err.textContent=e.message}}})}
 };
- const banners={"Grammatika":["Grammatika darslari","Darsni oching va o‘qing"],"Lug‘at":["Lug‘at","So‘zni bosib tarjimasini ko‘ring"],"Test":["Testlar","Bilimingizni sinab ko‘ring"],"So‘z o‘yini":["So‘z o‘yini","Harflardan so‘z tuzing"],"Videolar":["Video darslar","YouTube’da davom eting"],"Profil":["Profil","Natijalaringiz shu yerda"]};
-function open_(name){const [t,sub]=banners[name];$("#banner").replaceChildren();el("h1",t,$("#banner"));el("p",sub,$("#banner"));[...$("#nav").children].forEach(b=>b.classList.toggle("on",b.textContent==name));pages[name]()}
+ const banners={"Bosh sahifa":["Ingliz tilini oson o‘rganing","Video darslar, testlar va so‘z o‘yinlari bitta joyda."],"Grammatika":["Grammatika darslari","Darsni oching va o‘qing"],"Lug‘at":["Lug‘at","So‘zni bosib tarjimasini ko‘ring"],"Test":["Testlar","Bilimingizni sinab ko‘ring"],"So‘z o‘yini":["So‘z o‘yini","Harflardan so‘z tuzing"],"Videolar":["Video darslar","YouTube’da davom eting"],"Profil":["Profil","Natijalaringiz shu yerda"]};
+function open_(name){document.body.classList.toggle("home",name=="Bosh sahifa");scrollTo(0,0);const [t,sub]=banners[name];$("#banner").replaceChildren();el("h1",t,$("#banner"));el("p",sub,$("#banner"));[...$("#nav").children].forEach(b=>b.classList.toggle("on",b.textContent==name));pages[name]()}
 Object.keys(pages).forEach(n=>el("button",n,$("#nav")).onclick=()=>open_(n));
-open_("Grammatika");
+open_("Bosh sahifa");
 </script>
 </body>
 </html>
