@@ -35,6 +35,9 @@ details p{margin:8px 0 0;background:var(--soft);border-radius:12px;padding:12px}
 .answer{font-size:32px;font-weight:800;min-height:56px;letter-spacing:5px;border-bottom:3px dashed var(--accent);margin-bottom:16px}
 input{width:100%;margin-bottom:10px}
 a{color:var(--accent);font-weight:600}
+iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:10px}
+.levels{display:flex;flex-wrap:wrap;gap:8px}
+.levels button.on{background:var(--ink);color:#fff}
 </style>
 </head>
 <body>
@@ -42,17 +45,23 @@ a{color:var(--accent);font-weight:600}
 <main class="wrap"><nav id="nav"></nav><div id="banner"></div><div id="view"></div></main>
 <script>
 // DARSLAR, SO‘ZLAR, TESTLAR: shu yerga o‘zingiznikini qo‘shing
+// DARS: [daraja, nomi, matni, YouTube video kodi (bo‘lmasa yozilmaydi)]
+const levels=["Beginner (A1)","Elementary (A2)","Pre-Intermediate (B1)"];
 const lessons=[
- ["To be: am, is, are","I am, he/she/it is, you/we/they are. Masalan: She is a teacher."],
- ["Present Simple","Odatiy ishlar uchun. He, she, it bilan fe’lga -s qo‘shiladi: He plays football."],
- ["Articles: a, an, the","Unli tovush oldidan an: an apple. Aniq narsa uchun the: the sun."]];
+ [0,"Ingliz tili alifbosi","Alifboda 26 ta harf bor. Videoni ko‘rib, harflarni ovoz chiqarib takrorlang.","x6Zty_EOrRk"],
+ [0,"To be: am, is, are","I am, he/she/it is, you/we/they are. Masalan: She is a teacher."],
+ [0,"Articles: a, an, the","Unli tovush oldidan an: an apple. Aniq narsa uchun the: the sun."],
+ [0,"Present Simple","Odatiy ishlar uchun. He, she, it bilan fe’lga -s qo‘shiladi: He plays football."],
+ [1,"Past Simple","O‘tgan zamondagi tugagan ishlar uchun. To‘g‘ri fe’lga -ed qo‘shiladi: I played yesterday."],
+ [2,"Present Perfect","have/has + fe’lning 3-shakli. Natijasi hozir muhim ishlar uchun: I have finished."]];
 const words=[["apple","olma"],["book","kitob"],["school","maktab"],["teacher","o‘qituvchi"],["water","suv"],["friend","do‘st"]];
 const quiz=[
  ["She ___ a student.",["am","is","are"],1],
  ["He ___ tea every day.",["drink","drinks","drinking"],1],
  ["I eat ___ apple.",["a","an","the"],1],
  ["They ___ my friends.",["is","am","are"],2]];
-const videos=[["1-video dars","https://youtu.be/x6Zty_EOrRk"]];
+function player(id,parent){const f=el("iframe","",parent);f.src="https://www.youtube-nocookie.com/embed/"+id;f.title="Video dars";f.referrerPolicy="strict-origin-when-cross-origin";f.allow="encrypted-media; picture-in-picture";f.allowFullscreen=true}
+let level=0;
 
 const $=s=>document.querySelector(s), view=$("#view");
 function el(tag,text,parent=view,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;parent.append(e);return e}
@@ -68,10 +77,13 @@ async function save(activity,points,total,box){
 const pages={
  "Grammatika"(){const s=card("Darslar");let read=[];
    try{read=JSON.parse(localStorage.getItem("read"))||[]}catch{}
-   const info=el("div","",s),bar=el("div","",el("div","",s,"bar"));
-   const show=()=>{const k=lessons.filter(l=>read.includes(l[0])).length;info.textContent=`O‘qilgan darslar: ${k} / ${lessons.length}`;bar.style.width=k/lessons.length*100+"%"};
-   lessons.forEach(([t,x],i)=>{const d=el("details","",s);el("summary",`${i+1}. ${t}`,d);el("p",x,d);
-     d.ontoggle=()=>{if(d.open&&!read.includes(t)){read.push(t);try{localStorage.setItem("read",JSON.stringify(read))}catch{}show()}}});
+   const tabs=el("div","",s,"levels");
+   levels.forEach((n,i)=>{const b=el("button",n,tabs,i==level?"on":"");b.onclick=()=>{level=i;pages["Grammatika"]()}});
+   const list=lessons.filter(l=>l[0]==level),info=el("p","",s),bar=el("div","",el("div","",s,"bar"));
+   const show=()=>{const k=list.filter(l=>read.includes(l[1])).length;info.textContent=`O‘qilgan darslar: ${k} / ${list.length}`;bar.style.width=k/list.length*100+"%"};
+   list.forEach(([,t,x,v],i)=>{const d=el("details","",s);el("summary",`${i+1}. ${t}${v?" 🎬":""}`,d);el("p",x,d);let loaded=false;
+     d.ontoggle=()=>{if(!d.open)return;if(v&&!loaded){loaded=true;player(v,d)}
+       if(!read.includes(t)){read.push(t);try{localStorage.setItem("read",JSON.stringify(read))}catch{}show()}}});
    show()},
  "Lug‘at"(){const s=card("So‘zni bosing, tarjimasi chiqadi");words.forEach(([en,uz])=>{const b=el("button",en,s,"opt");let f=false;b.onclick=()=>{f=!f;b.textContent=f?uz:en}})},
  "Test"(){let i=0,score=0;(function next(){
@@ -90,7 +102,7 @@ const pages={
        tiles.querySelectorAll("button").forEach(x=>x.disabled=true);
        setTimeout(()=>{if(s.isConnected){i++;next()}},1500)}}});
    el("button","Tozalash",s).onclick=()=>{if(msg.textContent)return;out.textContent="";tiles.querySelectorAll("button").forEach(x=>x.disabled=false)}})()},
- "Videolar"(){const s=card("Video darslar");videos.forEach(([t,u])=>{const a=el("a",t,el("p","",s));a.href=u;a.target="_blank"})},
+ "Videolar"(){const s=card("Video darslar");lessons.filter(l=>l[3]).forEach(([,t,,v])=>{el("h2",t,s);player(v,s)})},
  async "Profil"(){const s=card("Profil");let me;
    try{me=await api("me")}catch{el("p","Serverga ulanib bo‘lmadi.",s);return}
    if(!s.isConnected)return;
