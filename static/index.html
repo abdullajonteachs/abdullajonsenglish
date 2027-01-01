@@ -1,8 +1,5 @@
 <!doctype html>
-<html lang="uz">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abdullajon’s English</title>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -48,96 +45,82 @@ iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:10px}
 .levels{display:flex;flex-wrap:wrap;gap:8px}
 .levels button.on{background:var(--accent);color:#fff}
 footer{background:var(--navy);color:#c9ccee;padding:24px 0;text-align:center}
+.time{font-weight:800;color:var(--accent);font-size:22px}
 </style>
-</head>
-<body>
+</head><body>
 <header><div class="wrap"><div class="brand"><span class="logo">A</span>Abdullajon’s English</div><nav id="nav"></nav></div></header>
-<div id="banner"></div><main class="wrap"><div id="view"></div></main><footer>Abdullajon’s English. Ingliz tilini birga o‘rganamiz.</footer>
+<div id="banner"></div><main class="wrap"><div id="view"></div></main>
+<footer>Abdullajon’s English. Ingliz tilini birga o‘rganamiz.</footer>
+<script>window.C={}</script>
+<script src="/static/a1.js"></script><script src="/static/a2.js"></script><script src="/static/b1.js"></script><script src="/static/b2.js"></script><script src="/static/c1.js"></script>
 <script>
-// DARSLAR, SO‘ZLAR, TESTLAR: shu yerga o‘zingiznikini qo‘shing
-// DARS: [daraja, nomi, matni, YouTube video kodi (bo‘lmasa yozilmaydi)]
-const levels=["Beginner (A1)","Elementary (A2)","Pre-Intermediate (B1)"];
-const lessons=[
- [0,"Ingliz tili alifbosi","Alifboda 26 ta harf bor. Videoni ko‘rib, harflarni ovoz chiqarib takrorlang.","x6Zty_EOrRk"],
- [0,"To be: am, is, are","I am, he/she/it is, you/we/they are. Masalan: She is a teacher."],
- [0,"Articles: a, an, the","Unli tovush oldidan an: an apple. Aniq narsa uchun the: the sun."],
- [0,"Present Simple","Odatiy ishlar uchun. He, she, it bilan fe’lga -s qo‘shiladi: He plays football."],
- [1,"Past Simple","O‘tgan zamondagi tugagan ishlar uchun. To‘g‘ri fe’lga -ed qo‘shiladi: I played yesterday."],
- [2,"Present Perfect","have/has + fe’lning 3-shakli. Natijasi hozir muhim ishlar uchun: I have finished."]];
-const words=[["apple","olma"],["book","kitob"],["school","maktab"],["teacher","o‘qituvchi"],["water","suv"],["friend","do‘st"]];
-const quiz=[
- ["She ___ a student.",["am","is","are"],1],
- ["He ___ tea every day.",["drink","drinks","drinking"],1],
- ["I eat ___ apple.",["a","an","the"],1],
- ["They ___ my friends.",["is","am","are"],2]];
-function player(id,parent){const f=el("iframe","",parent);f.src="https://www.youtube-nocookie.com/embed/"+id;f.title="Video dars";f.referrerPolicy="strict-origin-when-cross-origin";f.allow="encrypted-media; picture-in-picture";f.allowFullscreen=true}
+// VIDEO QO‘SHISH: dars raqami : "YouTube video kodi", masalan 2:"abc123"
+const videos={1:"x6Zty_EOrRk"};
+const levels=["A1","A2","B1","B2","C1"],start=[1,13,25,37,49,59];
+const titles=`Alifbo va talaffuz|Olmoshlar va to be|Articles: a, an, the|Ko‘plik; this, that, these, those|Egalik: my, your, ’s|There is / There are|Have got / has got|Present Simple|Takrorlash ravishlari|Can / can’t|Predloglar: in, on, at|Present Continuous; buyruq gaplar|Present Simple va Continuous|Past Simple: was, were|Past Simple fe’llari|Past Continuous|Sanaladigan va sanalmaydigan otlar|some, any, much, many|Sifat darajalari|be going to va will|Present Continuous (kelasi zamon)|Present Perfect|must, have to, should|Gerund va infinitive|Present Perfect va Past Simple|Present Perfect Continuous|Past Perfect|used to, would|Kelasi zamon shakllari|Zero va First Conditional|Second Conditional|Passive voice|Reported speech|Relative clauses|might, may, could|Phrasal verbs|Zamonlarni takrorlash|Future Continuous va Perfect|Third Conditional|Mixed Conditionals|wish / if only|Murakkab passive|Have something done|Reported savol va buyruqlar|Gerund va infinitive (chuqur)|must have, can’t have|Non-defining relative clauses|Linking words|Inversion|Cleft sentences|Participle clauses|Subjunctive|He is said to...|Nominalisation|Hedging|Ellipsis va substitution|Discourse markers|Idiomalar va collocations`.split("|");
+const vocab=n=>C[n]?C[n][1].split(",").map(p=>p.split(":")):[];
+const $=s=>document.querySelector(s),view=$("#view");
 let level=0;
-
-const $=s=>document.querySelector(s), view=$("#view");
 function el(tag,text,parent=view,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;parent.append(e);return e}
 function card(title){view.replaceChildren();const s=el("section","");el("h2",title,s);return s}
-async function api(path,body){
-  const r=await fetch("/api/"+path,body&&{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
-  const d=await r.json(); if(!r.ok) throw Error(d.error); return d}
-async function save(activity,points,total,box){
-  const msg=el("p","Saqlanmoqda…",box);
-  try{await api("scores/save",{activity,points,total});msg.textContent="Natija saqlandi."}
-  catch(e){msg.textContent=e.message}}
+const mix=a=>[...a].sort(()=>Math.random()-.5);
+async function api(path,body){const r=await fetch("/api/"+path,body&&{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  const d=await r.json();if(!r.ok)throw Error(d.error);return d}
+const me=()=>api("me").catch(()=>({name:null,scores:[],coins:0,best:{}}));
+function player(id,p){const f=el("iframe","",p);f.src="https://www.youtube-nocookie.com/embed/"+id;f.title="Video dars";f.referrerPolicy="strict-origin-when-cross-origin";f.allowFullscreen=true}
+
+function lesson(n){const s=card(`${n}. ${titles[n-1]}`);scrollTo(0,0);
+  el("button","Darslar ro‘yxati",s).onclick=()=>pages["Darslar"]();
+  if(videos[n])player(videos[n],s);
+  if(!C[n]){el("p","Bu darsning matni va testi tez orada qo‘shiladi.",s);return}
+  C[n][0].split("\n").forEach(t=>el("p",t,s));
+  el("h3","Yangi so‘zlar",s);vocab(n).forEach(([en,uz])=>el("div",`${en}: ${uz}`,s));
+  el("p","5 ta savol, 100 soniya.",s);el("button","Testni boshlash",s,"primary").onclick=()=>test(n)}
+
+function test(n){const qs=C[n][2],wrong=[];let i=0,score=0;const end=Date.now()+100000;
+  const s=card("Test"),time=el("div","",s,"time"),box=el("div","",s);
+  const tick=setInterval(()=>{if(!s.isConnected)return clearInterval(tick);const left=Math.max(0,Math.ceil((end-Date.now())/1000));time.textContent=`⏱ ${left} soniya`;if(!left)finish()},250);
+  function next(){if(i==qs.length)return finish();const [q,o]=qs[i],opts=o.split("|");box.replaceChildren();el("h3",`${i+1}/5. ${q}`,box);
+    mix(opts).forEach(x=>el("button",x,box,"opt").onclick=()=>{if(x==opts[0])score++;else wrong.push(`${q} → ${opts[0]}`);i++;next()})}
+  async function finish(){clearInterval(tick);const r=card(`Natija: ${score} / 5 (${score*20}%)`);
+    el("p",score>=4?"Dars o‘zlashtirildi! 🎉":"Darsni qayta o‘qib, yana urinib ko‘ring.",r);
+    wrong.forEach(w=>el("p",w,r));const msg=el("p","Saqlanmoqda…",r);
+    el("button","Darsga qaytish",r).onclick=()=>lesson(n);
+    try{const before=(await me()).coins;await api("scores/save",{activity:"L"+n,points:score,total:5});const now=(await me()).coins;
+      msg.textContent=`🪙 +${now-before} coin. Jami: ${now}`}catch(e){msg.textContent=e.message}}
+  next()}
 
 const pages={
- "Bosh sahifa"(){view.replaceChildren();const B=$("#banner");
-   [["Darslarni boshlash","Grammatika","primary"],["Videoni ko‘rish","Videolar",""]].forEach(([t,p,c])=>el("button",t,B,c).onclick=()=>open_(p));
-   el("h2","Bu yerda nima bor?",view,"center");let g=el("div","",view,"grid");
-   [["🎬","Video darslar","Videoni saytning o‘zida ko‘ring.","Videolar"],["✅","Testlar","Bilimingizni tekshiring.","Test"],["🧩","So‘z o‘yini","Harflardan so‘z tuzing.","So‘z o‘yini"],["📈","Natijalar","Kirib, natijangizni saqlang.","Profil"]]
-   .forEach(([i,t,x,p])=>{const s=el("section","",g);el("span",i,s);el("h3",t,s);el("p",x,s);el("button","Ochish",s).onclick=()=>open_(p)});
-   el("h2","Darajani tanlang",view,"center");g=el("div","",view,"grid");
-   levels.forEach((n,i)=>{const s=el("section","",g);el("h3",n,s);el("p",`${lessons.filter(l=>l[0]==i).length} ta dars`,s);el("button","Boshlash",s,"primary").onclick=()=>{level=i;open_("Grammatika")}});
-   const st=el("div","",view,"stats");
-   [[lessons.length,"dars"],[words.length,"so‘z"],[levels.length,"daraja"]].forEach(([n,t])=>{const d=el("div","",st);el("b",n,d);el("span",t,d)})},
- "Grammatika"(){const s=card("Darslar");let read=[];
-   try{read=JSON.parse(localStorage.getItem("read"))||[]}catch{}
-   const tabs=el("div","",s,"levels");
-   levels.forEach((n,i)=>{const b=el("button",n,tabs,i==level?"on":"");b.onclick=()=>{level=i;pages["Grammatika"]()}});
-   const list=lessons.filter(l=>l[0]==level),info=el("p","",s),bar=el("div","",el("div","",s,"bar"));
-   const show=()=>{const k=list.filter(l=>read.includes(l[1])).length;info.textContent=`O‘qilgan darslar: ${k} / ${list.length}`;bar.style.width=k/list.length*100+"%"};
-   list.forEach(([,t,x,v],i)=>{const d=el("details","",s);el("summary",`${i+1}. ${t}${v?" 🎬":""}`,d);el("p",x,d);let loaded=false;
-     d.ontoggle=()=>{if(!d.open)return;if(v&&!loaded){loaded=true;player(v,d)}
-       if(!read.includes(t)){read.push(t);try{localStorage.setItem("read",JSON.stringify(read))}catch{}show()}}});
-   show()},
- "Lug‘at"(){const s=card("So‘zni bosing, tarjimasi chiqadi");words.forEach(([en,uz])=>{const b=el("button",en,s,"opt");let f=false;b.onclick=()=>{f=!f;b.textContent=f?uz:en}})},
- "Test"(){let i=0,score=0;(function next(){
-   if(i==quiz.length){const s=card(`Natija: ${score} / ${quiz.length}`);save("test",score,quiz.length,s);return}
-   const [q,opts,right]=quiz[i],s=card(q);let done=false;
-   opts.forEach((o,n)=>{const b=el("button",o,s,"opt");b.onclick=()=>{if(done)return;done=true;
-     if(n==right){score++;b.style.background="var(--mint)"}else b.style.background="var(--coral)";
-     setTimeout(()=>{if(s.isConnected){i++;next()}},900)}})})()},
- "So‘z o‘yini"(){let i=0,score=0;const list=[...words].sort(()=>Math.random()-.5);(function next(){
-   if(i==list.length){const s=card(`O‘yin tugadi: ${score} / ${list.length}`);save("game",score,list.length,s);return}
-   const [en,uz]=list[i],s=card(`Harflardan so‘z tuzing: ${uz}`),out=el("div","",s,"answer"),tiles=el("div","",s,"tiles"),msg=el("p","",s);
-   let mix=[...en];while(mix.join("")==en)mix.sort(()=>Math.random()-.5);
-   mix.forEach(ch=>{const b=el("button",ch,tiles);b.onclick=()=>{b.disabled=true;out.textContent+=ch;
-     if(out.textContent.length==en.length){const ok=out.textContent==en;if(ok)score++;
-       msg.textContent=ok?"To‘g‘ri!":"To‘g‘ri javob: "+en;
-       tiles.querySelectorAll("button").forEach(x=>x.disabled=true);
-       setTimeout(()=>{if(s.isConnected){i++;next()}},1500)}}});
-   el("button","Tozalash",s).onclick=()=>{if(msg.textContent)return;out.textContent="";tiles.querySelectorAll("button").forEach(x=>x.disabled=false)}})()},
- "Videolar"(){const s=card("Video darslar");lessons.filter(l=>l[3]).forEach(([,t,,v])=>{el("h2",t,s);player(v,s)})},
- async "Profil"(){const s=card("Profil");let me;
-   try{me=await api("me")}catch{el("p","Serverga ulanib bo‘lmadi.",s);return}
-   if(!s.isConnected)return;
-   if(me.name){el("p","Salom, "+me.name+"! Oxirgi natijalaringiz:",s);
-     me.scores.forEach(r=>el("p",`${r.activity=="test"?"Test":"So‘z o‘yini"}: ${r.points} / ${r.total}`,s));
-     if(!me.scores.length)el("p","Hali natija yo‘q. Test yoki o‘yinni sinab ko‘ring.",s);
+ "Bosh sahifa"(){view.replaceChildren();el("button","Darslarni boshlash",$("#banner"),"primary").onclick=()=>open_("Darslar");
+   el("h2","Darajani tanlang",view,"center");const g=el("div","",view,"grid");
+   levels.forEach((n,i)=>{const s=el("section","",g);el("h3",n,s);el("p",`${start[i+1]-start[i]} ta dars`,s);el("button","Boshlash",s,"primary").onclick=()=>{level=i;open_("Darslar")}});
+   el("p","Har bir testdan coin yig‘ing: to‘g‘ri javob 10 coin, 5/5 uchun yana 20 coin.",view,"center")},
+ async "Darslar"(){const s=card("Darslar"),tabs=el("div","",s,"levels");
+   levels.forEach((n,i)=>el("button",n,tabs,i==level?"on":"").onclick=()=>{level=i;pages["Darslar"]()});
+   const info=el("p","",s),bar=el("div","",el("div","",s,"bar")),list=el("div","",s),rows={};
+   for(let n=start[level];n<start[level+1];n++){rows[n]=el("button",`${n}. ${titles[n-1]}${videos[n]?" 🎬":""}`,list,"opt");rows[n].onclick=()=>lesson(n)}
+   const {best}=await me();let done=0;for(const n in rows)if(best["L"+n]>=4){done++;rows[n].textContent+=" ✅"}
+   const total=start[level+1]-start[level];info.textContent=`O‘zlashtirilgan: ${done} / ${total}`;bar.style.width=done/total*100+"%"},
+ "Lug‘at"(){const s=card("Lug‘at"),all=Object.keys(C).flatMap(vocab);el("p","So‘zni bosing, tarjimasi chiqadi.",s);
+   all.forEach(([en,uz])=>{const b=el("button",en,s,"opt");let f=false;b.onclick=()=>{f=!f;b.textContent=f?uz:en}})},
+ "So‘z o‘yini"(){const list=mix(Object.keys(C).flatMap(vocab).filter(w=>/^[a-z]{3,8}$/.test(w[0]))).slice(0,6);let i=0,score=0;
+   (function next(){if(i==list.length){const s=card(`O‘yin tugadi: ${score} / ${list.length}`),m=el("p","",s);
+       api("scores/save",{activity:"game",points:score,total:list.length}).then(()=>m.textContent="Natija saqlandi.",e=>m.textContent=e.message);return}
+     const [en,uz]=list[i],s=card(`Harflardan so‘z tuzing: ${uz}`),out=el("div","",s,"answer"),tiles=el("div","",s,"tiles"),msg=el("p","",s);
+     mix(en).forEach(ch=>{const b=el("button",ch,tiles);b.onclick=()=>{b.disabled=true;out.textContent+=ch;if(out.textContent.length<en.length)return;
+       const ok=out.textContent==en;if(ok)score++;msg.textContent=ok?"To‘g‘ri!":"To‘g‘ri javob: "+en;setTimeout(()=>{if(s.isConnected){i++;next()}},1500)}});
+     el("button","Tozalash",s).onclick=()=>{if(msg.textContent)return;out.textContent="";tiles.querySelectorAll("button").forEach(x=>x.disabled=false)}})()},
+ async "Profil"(){const s=card("Profil"),u=await me();if(!s.isConnected)return;
+   if(u.name){const c=u.coins,rank=c>=1500?"Ustoz 🏆":c>=600?"Bilimdon 🥇":c>=200?"Izlanuvchi 🥈":"Boshlovchi 🥉";
+     el("p",`Salom, ${u.name}! 🪙 ${c} coin. Unvon: ${rank}`,s);
+     u.scores.forEach(r=>el("p",`${r.activity=="game"?"So‘z o‘yini":r.activity=="test"?"Eski test":r.activity.slice(1)+"-dars testi"}: ${r.points} / ${r.total}`,s));
      el("button","Chiqish",s).onclick=async()=>{await api("logout",{});open_("Profil")};return}
-   const n=el("input","",s),p=el("input","",s);n.placeholder="Ismingiz";p.placeholder="Parol (kamida 6 belgi)";p.type="password";
-   const err=el("p","",s);
-   [["Kirish","login"],["Ro‘yxatdan o‘tish","register"]].forEach(([t,a])=>{const b=el("button",t,s);b.style.marginRight="8px";
-     b.onclick=async()=>{try{await api(a,{name:n.value,password:p.value});open_("Profil")}catch(e){err.textContent=e.message}}})}
+   const n=el("input","",s),p=el("input","",s);n.placeholder="Ismingiz";p.placeholder="Parol (kamida 6 belgi)";p.type="password";const err=el("p","",s);
+   [["Kirish","login"],["Ro‘yxatdan o‘tish","register"]].forEach(([t,a])=>el("button",t,s).onclick=async()=>{try{await api(a,{name:n.value,password:p.value});open_("Profil")}catch(e){err.textContent=e.message}})}
 };
- const banners={"Bosh sahifa":["Ingliz tilini oson o‘rganing","Video darslar, testlar va so‘z o‘yinlari bitta joyda."],"Grammatika":["Grammatika darslari","Darsni oching va o‘qing"],"Lug‘at":["Lug‘at","So‘zni bosib tarjimasini ko‘ring"],"Test":["Testlar","Bilimingizni sinab ko‘ring"],"So‘z o‘yini":["So‘z o‘yini","Harflardan so‘z tuzing"],"Videolar":["Video darslar","YouTube’da davom eting"],"Profil":["Profil","Natijalaringiz shu yerda"]};
-function open_(name){document.body.classList.toggle("home",name=="Bosh sahifa");scrollTo(0,0);const [t,sub]=banners[name];$("#banner").replaceChildren();el("h1",t,$("#banner"));el("p",sub,$("#banner"));[...$("#nav").children].forEach(b=>b.classList.toggle("on",b.textContent==name));pages[name]()}
+const banners={"Bosh sahifa":["Ingliz tilini A1 dan C1 gacha o‘rganing","Darslar, testlar, so‘z o‘yini va coinlar."],"Darslar":["Darslar","Darajani tanlang va darsni oching"],"Lug‘at":["Lug‘at","Darslardagi so‘zlar"],"So‘z o‘yini":["So‘z o‘yini","Harflardan so‘z tuzing"],"Profil":["Profil","Coin va natijalaringiz"]};
+function open_(name){document.body.classList.toggle("home",name=="Bosh sahifa");scrollTo(0,0);const B=$("#banner");B.replaceChildren();el("h1",banners[name][0],B);el("p",banners[name][1],B);
+  [...$("#nav").children].forEach(b=>b.classList.toggle("on",b.textContent==name));pages[name]()}
 Object.keys(pages).forEach(n=>el("button",n,$("#nav")).onclick=()=>open_(n));
 open_("Bosh sahifa");
-</script>
-</body>
-</html>
+</script></body></html>
